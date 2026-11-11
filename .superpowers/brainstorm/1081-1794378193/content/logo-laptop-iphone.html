@@ -1,0 +1,85 @@
+<style>
+  .card-image{display:block!important;height:auto!important;padding:12px!important;overflow:visible!important}
+  .row{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:8px;margin-top:8px}
+  .row.light{background:#f1f3f4;color:#444}
+  .row.dark{background:#35363a;color:#ccc}
+  .row small{font-size:11px;margin-left:auto;opacity:.75}
+  .big{display:flex;justify-content:center;gap:12px;padding:14px;border-radius:8px;
+       background:repeating-conic-gradient(#e9e9e9 0 25%,#fff 0 50%) 0 0/16px 16px}
+  .big.pair{background:none;padding:0}
+  .big.pair>div{flex:1;display:flex;justify-content:center;padding:14px;border-radius:8px}
+  .notes{font-size:13px;line-height:1.45;margin-top:8px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- The laptop sits behind; the iPhone stands in front, filled, so it hides the laptop's lines. -->
+    <symbol id="V1" viewBox="0 0 128 128">
+      <g fill="none" stroke="#202124" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="10" y="20" width="86" height="60" rx="7"/><path d="M4 94h100"/>
+      </g>
+      <rect x="74" y="38" width="46" height="82" rx="12" fill="#4C8DF6" stroke="#202124" stroke-width="7"/>
+      <rect x="89" y="47" width="16" height="6" rx="3" fill="#202124"/>
+    </symbol>
+
+    <symbol id="V1dark" viewBox="0 0 128 128">
+      <g fill="none" stroke="#E8EAED" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="10" y="20" width="86" height="60" rx="7"/><path d="M4 94h100"/>
+      </g>
+      <rect x="74" y="38" width="46" height="82" rx="12" fill="#4C8DF6" stroke="#E8EAED" stroke-width="7"/>
+      <rect x="89" y="47" width="16" height="6" rx="3" fill="#E8EAED"/>
+    </symbol>
+
+    <symbol id="V3" viewBox="0 0 128 128">
+      <g fill="none" stroke="#3478F6" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="10" y="20" width="86" height="60" rx="7"/><path d="M4 94h100"/>
+      </g>
+      <rect x="74" y="38" width="46" height="82" rx="12" fill="#A8C7FA" stroke="#3478F6" stroke-width="7"/>
+      <rect x="89" y="47" width="16" height="6" rx="3" fill="#3478F6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<h2>Your style, with a laptop and an iPhone</h2>
+<p class="subtitle">Same idea as your reference: an outlined device at the back and a filled blue one in front. The laptop is at the back, and the iPhone in front has the Dynamic Island pill. The strips show real toolbar sizes on Chrome's light and dark themes.</p>
+
+<div class="cards">
+  <div class="card" data-choice="v1-faithful" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="big"><svg width="128" height="128"><use href="#V1"/></svg></div>
+      <div class="row light"><svg width="16" height="16"><use href="#V1"/></svg><svg width="32" height="32"><use href="#V1"/></svg><small>light toolbar</small></div>
+      <div class="row dark"><svg width="16" height="16"><use href="#V1"/></svg><svg width="32" height="32"><use href="#V1"/></svg><small>dark toolbar</small></div>
+    </div>
+    <div class="card-body">
+      <h3>1 · Exactly your style</h3>
+      <p class="notes">Dark outlines with a blue iPhone, matching your reference. It looks sharp on a light toolbar, but on Chrome's dark theme the laptop almost disappears and only the blue phone shows.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="v2-pair" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="big pair">
+        <div style="background:#f1f3f4"><svg width="100" height="100"><use href="#V1"/></svg></div>
+        <div style="background:#35363a"><svg width="100" height="100"><use href="#V1dark"/></svg></div>
+      </div>
+      <div class="row light"><svg width="16" height="16"><use href="#V1"/></svg><svg width="32" height="32"><use href="#V1"/></svg><small>light toolbar</small></div>
+      <div class="row dark"><svg width="16" height="16"><use href="#V1dark"/></svg><svg width="32" height="32"><use href="#V1dark"/></svg><small>dark toolbar</small></div>
+    </div>
+    <div class="card-body">
+      <h3>2 · Your style, light and dark versions</h3>
+      <p class="notes">The same design, with dark lines on light themes and light lines on dark themes. It looks right everywhere, but FrameFit would need code to switch the icon, and I still need to check how reliably an extension can detect Chrome's theme. The Web Store would show the light version.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="v3-blue" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="big"><svg width="128" height="128"><use href="#V3"/></svg></div>
+      <div class="row light"><svg width="16" height="16"><use href="#V3"/></svg><svg width="32" height="32"><use href="#V3"/></svg><small>light toolbar</small></div>
+      <div class="row dark"><svg width="16" height="16"><use href="#V3"/></svg><svg width="32" height="32"><use href="#V3"/></svg><small>dark toolbar</small></div>
+    </div>
+    <div class="card-body">
+      <h3>3 · All blue, one icon</h3>
+      <p class="notes">Your layout drawn in blues: a blue outlined laptop and a light-blue iPhone. One file works on both themes with no extra code. It's a little softer than the dark-outline version.</p>
+    </div>
+  </div>
+</div>

@@ -1538,6 +1538,46 @@
     "source": "https://yesviz.com/devices.php"
   },
   {
+    "id": "apple-studio-display",
+    "name": "Studio Display",
+    "brand": "Apple",
+    "category": "desktop",
+    "platform": "macos",
+    "width": 2560,
+    "height": 1440,
+    "pixelRatio": 2,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15",
+    "frame": {
+      "family": "studio-display",
+      "color": "#c9cacd",
+      "radius": 6,
+      "bezel": 51,
+      "statusBar": 0
+    },
+    "year": 2026,
+    "source": "https://www.apple.com/studio-display/specs/"
+  },
+  {
+    "id": "apple-studio-display-xdr",
+    "name": "Studio Display XDR",
+    "brand": "Apple",
+    "category": "desktop",
+    "platform": "macos",
+    "width": 2560,
+    "height": 1440,
+    "pixelRatio": 2,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15",
+    "frame": {
+      "family": "studio-display-xdr",
+      "color": "#c9cacd",
+      "radius": 6,
+      "bezel": 51,
+      "statusBar": 0
+    },
+    "year": 2026,
+    "source": "https://www.apple.com/studio-display-xdr/specs/"
+  },
+  {
     "id": "laptop-1536x864",
     "name": "Laptop 1536 × 864",
     "brand": "Generic",

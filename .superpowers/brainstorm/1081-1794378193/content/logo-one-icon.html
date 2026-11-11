@@ -1,0 +1,112 @@
+<style>
+  .card-image{display:block!important;height:auto!important;padding:12px!important;overflow:visible!important}
+  .row{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:8px;margin-top:8px}
+  .row.light{background:#f1f3f4;color:#444}
+  .row.dark{background:#35363a;color:#ccc}
+  .row.black{background:#202124;color:#ccc}
+  .row small{font-size:11px;margin-left:auto;opacity:.75}
+  .big{display:flex;justify-content:center;gap:10px}
+  .big>div{flex:1;display:flex;justify-content:center;padding:12px;border-radius:8px}
+  .notes{font-size:13px;line-height:1.45;margin-top:8px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- A: your dark lines, with a thin white outer edge (like a sticker) -->
+    <symbol id="A" viewBox="0 0 128 128">
+      <g fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="10" y="20" width="86" height="60" rx="7"/><path d="M4 94h100"/>
+        <rect x="74" y="38" width="46" height="82" rx="12" stroke-width="15"/>
+      </g>
+      <g fill="none" stroke="#202124" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="10" y="20" width="86" height="60" rx="7"/><path d="M4 94h100"/>
+      </g>
+      <rect x="74" y="38" width="46" height="82" rx="12" fill="#4C8DF6" stroke="#202124" stroke-width="7"/>
+      <rect x="89" y="47" width="16" height="6" rx="3" fill="#202124"/>
+    </symbol>
+
+    <!-- B: your dark lines, laptop screen filled light -->
+    <symbol id="B" viewBox="0 0 128 128">
+      <rect x="10" y="20" width="86" height="60" rx="7" fill="#E8F0FE" stroke="#202124" stroke-width="8" stroke-linejoin="round"/>
+      <rect x="0" y="88" width="108" height="12" rx="6" fill="#E8F0FE" stroke="#202124" stroke-width="6"/>
+      <rect x="74" y="38" width="46" height="82" rx="12" fill="#4C8DF6" stroke="#202124" stroke-width="7"/>
+      <rect x="89" y="47" width="16" height="6" rx="3" fill="#202124"/>
+    </symbol>
+
+    <!-- C: same layout, every line in blue -->
+    <symbol id="C" viewBox="0 0 128 128">
+      <g fill="none" stroke="#3478F6" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="10" y="20" width="86" height="60" rx="7"/><path d="M4 94h100"/>
+      </g>
+      <rect x="74" y="38" width="46" height="82" rx="12" fill="#A8C7FA" stroke="#3478F6" stroke-width="7"/>
+      <rect x="89" y="47" width="16" height="6" rx="3" fill="#3478F6"/>
+    </symbol>
+
+    <!-- D: solid, deep-blue laptop and bright-blue iPhone -->
+    <mask id="cutD" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <rect width="128" height="128" fill="#fff"/><rect x="68" y="32" width="58" height="94" rx="17" fill="#000"/>
+    </mask>
+    <symbol id="D" viewBox="0 0 128 128">
+      <g mask="url(#cutD)">
+        <rect x="8" y="18" width="90" height="64" rx="8" fill="#1A56DB"/>
+        <rect x="16" y="26" width="74" height="48" rx="3" fill="#C9DBFD"/>
+        <rect x="0" y="88" width="110" height="11" rx="5.5" fill="#1A56DB"/>
+      </g>
+      <rect x="74" y="38" width="46" height="82" rx="12" fill="#4C8DF6"/>
+      <rect x="89" y="47" width="16" height="6" rx="3" fill="#1A56DB"/>
+    </symbol>
+  </defs>
+</svg>
+
+<h2>Your design, one icon for every theme</h2>
+<p class="subtitle">No switching code and no extra permission: each version below is a single file that has to read clearly on both a light and a dark Chrome toolbar. Same layout as yours: a laptop at the back and a blue iPhone in front.</p>
+
+<div class="cards">
+  <div class="card" data-choice="a-halo" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="big"><div style="background:#f1f3f4"><svg width="100" height="100"><use href="#A"/></svg></div><div style="background:#35363a"><svg width="100" height="100"><use href="#A"/></svg></div></div>
+      <div class="row light"><svg width="16" height="16"><use href="#A"/></svg><svg width="32" height="32"><use href="#A"/></svg><small>light toolbar</small></div>
+      <div class="row dark"><svg width="16" height="16"><use href="#A"/></svg><svg width="32" height="32"><use href="#A"/></svg><small>dark toolbar</small></div>
+    </div>
+    <div class="card-body">
+      <h3>A · Your design + white edge</h3>
+      <p class="notes">Exactly your design, with a thin white edge around the lines, like a sticker. On light toolbars the edge is invisible; on dark ones it traces the shapes. This stays the closest to your reference.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b-filled-screen" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="big"><div style="background:#f1f3f4"><svg width="100" height="100"><use href="#B"/></svg></div><div style="background:#35363a"><svg width="100" height="100"><use href="#B"/></svg></div></div>
+      <div class="row light"><svg width="16" height="16"><use href="#B"/></svg><svg width="32" height="32"><use href="#B"/></svg><small>light toolbar</small></div>
+      <div class="row dark"><svg width="16" height="16"><use href="#B"/></svg><svg width="32" height="32"><use href="#B"/></svg><small>dark toolbar</small></div>
+    </div>
+    <div class="card-body">
+      <h3>B · Light laptop screen</h3>
+      <p class="notes">Your dark lines, with the laptop's screen and base filled pale blue. On a dark toolbar the laptop shows as a pale shape, so both devices stay visible. It looks a little more "illustrated" than the plain outline.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c-all-blue" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="big"><div style="background:#f1f3f4"><svg width="100" height="100"><use href="#C"/></svg></div><div style="background:#35363a"><svg width="100" height="100"><use href="#C"/></svg></div></div>
+      <div class="row light"><svg width="16" height="16"><use href="#C"/></svg><svg width="32" height="32"><use href="#C"/></svg><small>light toolbar</small></div>
+      <div class="row dark"><svg width="16" height="16"><use href="#C"/></svg><svg width="32" height="32"><use href="#C"/></svg><small>dark toolbar</small></div>
+    </div>
+    <div class="card-body">
+      <h3>C · All blue lines</h3>
+      <p class="notes">Your design with every line in blue and a light-blue iPhone. The blue reads on both themes. It's softer and less contrasty than your dark-line original.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="d-solid-blues" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="big"><div style="background:#f1f3f4"><svg width="100" height="100"><use href="#D"/></svg></div><div style="background:#35363a"><svg width="100" height="100"><use href="#D"/></svg></div></div>
+      <div class="row light"><svg width="16" height="16"><use href="#D"/></svg><svg width="32" height="32"><use href="#D"/></svg><small>light toolbar</small></div>
+      <div class="row dark"><svg width="16" height="16"><use href="#D"/></svg><svg width="32" height="32"><use href="#D"/></svg><small>dark toolbar</small></div>
+    </div>
+    <div class="card-body">
+      <h3>D · Solid blues</h3>
+      <p class="notes">The same two devices as filled shapes: a deep-blue laptop with a pale screen, and a bright-blue iPhone in front with a small gap. It's the boldest and clearest at 16px, and the furthest from the outline look of your reference.</p>
+    </div>
+  </div>
+</div>

@@ -221,8 +221,9 @@ describe('createStage', () => {
     expect(screen.style.paddingLeft).toBe('0px');
   });
 
-  it('notched MacBook pages start below a black menu bar', () => {
-    const MAC: Device = { ...DESKTOP, id: 'm', platform: 'macos', width: 1512, height: 982, frame: { family: 'macbook-notch', style: 'laptop', radius: 10, bezel: 14, statusBar: 0 } };
+  const MAC: Device = { ...DESKTOP, id: 'm', platform: 'macos', width: 1512, height: 982, frame: { family: 'macbook-notch', style: 'laptop', radius: 10, bezel: 14, statusBar: 0 } };
+
+  it('notched MacBook pages start below the menu bar', () => {
     const { stage } = mk();
     stage.update(initialState(MAC, 'https://example.com', PREFS), AVAIL);
     const bar = stage.el.querySelector<HTMLElement>('.screen > .menubar')!;
@@ -232,6 +233,31 @@ describe('createStage', () => {
     expect(stage.frame().style.height).toBe(`${982 - MAC_MENU_BAR}px`);
     stage.update(initialState({ ...MAC, id: 'm2', frame: { ...MAC.frame, family: 'macbook' } }, 'https://example.com', PREFS), AVAIL);
     expect(stage.el.querySelector('.menubar')).toBeNull();
+  });
+
+  it('the notched MacBook menu bar shows menus left of the notch and status items right of it', () => {
+    const { stage } = mk();
+    stage.update(initialState(MAC, 'https://example.com', PREFS), AVAIL);
+    const bar = stage.el.querySelector<HTMLElement>('.menubar')!;
+    const menus = [...bar.querySelectorAll('.menus > span')].map((e) => e.textContent);
+    expect(menus[0]).toBe('Chrome');
+    expect(menus).toEqual(expect.arrayContaining(['File', 'Edit', 'View', 'History', 'Window', 'Help']));
+    expect(bar.querySelector('.menus .app')!.textContent).toBe('Chrome');
+    const right = bar.querySelector('.r')!;
+    expect(right.querySelector('.sg-wifi')).not.toBeNull();
+    expect(right.querySelector('.sg-battery')).not.toBeNull();
+    expect(right.querySelector('.mac-clock')!.textContent).not.toBe('');
+    expect(bar.textContent).not.toMatch(//); // no Apple logo
+  });
+
+  it('the screen carries the light or dark scheme, so the menu bar can follow it', () => {
+    const { stage } = mk();
+    const s = initialState(MAC, 'https://example.com', PREFS);
+    stage.update(s, AVAIL);
+    const screen = stage.el.querySelector<HTMLElement>('.screen')!;
+    expect(screen.dataset.scheme).toBe('light');
+    stage.update(reduce(s, { type: 'toggle-scheme' }), AVAIL);
+    expect(screen.dataset.scheme).toBe('dark');
   });
 
   it('custom Android and iOS phones keep working Back and Reload', () => {

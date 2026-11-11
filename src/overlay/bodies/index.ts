@@ -3,7 +3,7 @@ import type { Device } from '../../devices/types';
 import { canRotate, screenSize, type Orientation } from '../../sim/geometry';
 import { iphoneHome, iphoneIsland, iphoneNotched } from './apple';
 import { drawAndroid, isAndroidFamily } from './android';
-import { drawLaptop, drawMonitor } from './computers';
+import { drawLaptop, drawMonitor, drawStudioDisplay } from './computers';
 import { Ctx, el, rrect, type Layout, type ScreenRect } from './svg';
 import { drawIpad } from './tablets';
 import { drawWatch } from './watch';
@@ -60,6 +60,9 @@ function layout(c: Ctx, d: Device, s: Size): Layout {
       return drawLaptop(c, d, s);
     case 'monitor':
       return drawMonitor(c, d, s);
+    case 'studio-display':
+    case 'studio-display-xdr':
+      return drawStudioDisplay(c, d, s, f === 'studio-display');
     case 'apple-watch':
       return drawWatch(c, d, s);
     default:

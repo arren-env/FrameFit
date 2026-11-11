@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { androidSkin, statusClock } from '../../src/overlay/screenUi';
+import { androidSkin, macMenuClock, statusClock } from '../../src/overlay/screenUi';
 import { createStage } from '../../src/overlay/stage';
 import { initialState, reduce, type Action, type SimState } from '../../src/overlay/state';
 import { CSS } from '../../src/overlay/styles';
@@ -37,6 +37,16 @@ describe('statusClock', () => {
     [23, 59, '11:59'],
   ])('%i:%i reads %s', (h, m, want) => {
     expect(statusClock(t(h, m))).toBe(want);
+  });
+});
+
+describe('macMenuClock', () => {
+  it('shows the weekday, date and time like the macOS menu bar, without commas', () => {
+    const text = macMenuClock(new Date(2026, 10, 11, 9, 5));
+    expect(text).not.toContain(',');
+    expect(text).toMatch(/11/);
+    expect(text).toMatch(/9:05|09:05/);
+    expect(text.length).toBeLessThan(30);
   });
 });
 

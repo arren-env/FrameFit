@@ -26,6 +26,8 @@ const TABLE: Record<FrameFamily, { style: FrameStyle; color: string }> = {
   macbook: { style: 'laptop', color: '#8e8f92' },
   laptop: { style: 'laptop', color: '#3a3b3e' },
   monitor: { style: 'monitor', color: '#2a2a2c' },
+  'studio-display': { style: 'monitor', color: '#c9cacd' },
+  'studio-display-xdr': { style: 'monitor', color: '#c9cacd' },
   'apple-watch': { style: 'watch', color: '#6b6c6e' },
   plain: { style: 'plain', color: '#1b1b1b' },
 };

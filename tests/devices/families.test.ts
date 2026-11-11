@@ -8,7 +8,7 @@ describe('frame families', () => {
     for (const f of ['iphone-pro', 'iphone', 'iphone-notch', 'iphone-home', 'pixel', 'pixel-hole-left',
       'galaxy-ultra', 'galaxy-s', 'galaxy-a', 'galaxy-flip', 'galaxy-fold-open', 'android-hole-left',
       'android-hole-centre', 'android-waterdrop', 'android-notch', 'android-notch-wide', 'android-no-cutout',
-      'ipad-pro', 'ipad', 'ipad-mini', 'macbook-notch', 'macbook', 'laptop', 'monitor', 'apple-watch', 'plain'] as const) {
+      'ipad-pro', 'ipad', 'ipad-mini', 'macbook-notch', 'macbook', 'laptop', 'monitor', 'studio-display', 'studio-display-xdr', 'apple-watch', 'plain'] as const) {
       expect(FAMILIES).toContain(f);
     }
   });
@@ -31,6 +31,8 @@ describe('frame families', () => {
     ['macbook-notch', 'laptop'],
     ['laptop', 'laptop'],
     ['monitor', 'monitor'],
+    ['studio-display', 'monitor'],
+    ['studio-display-xdr', 'monitor'],
     ['apple-watch', 'watch'],
     ['plain', 'plain'],
   ])('%s derives style %s', (family, style) => {

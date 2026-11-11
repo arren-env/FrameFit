@@ -23,6 +23,20 @@ describe('device catalogue', () => {
     }
   });
 
+  it('has both Apple Studio Displays as 27-inch 5K Macs at 2560 x 1440, 2x', () => {
+    for (const [id, family] of [['apple-studio-display', 'studio-display'], ['apple-studio-display-xdr', 'studio-display-xdr']]) {
+      const d = result.devices.find((x) => x.id === id)!;
+      expect(d, id).toBeDefined();
+      expect(d.brand).toBe('Apple');
+      expect(d.category).toBe('desktop');
+      expect(d.platform).toBe('macos');
+      expect([d.width, d.height, d.pixelRatio]).toEqual([2560, 1440, 2]);
+      expect(d.frame.family).toBe(family);
+      expect(d.frame.style).toBe('monitor');
+      expect(d.source).toMatch(/^https:\/\/www\.apple\.com\/studio-display/);
+    }
+  });
+
   it('covers the required frame styles', () => {
     const styles = new Set(result.devices.map((d) => d.frame.style));
     for (const s of ['home-button', 'island', 'laptop', 'monitor', 'punch-hole', 'tablet']) {

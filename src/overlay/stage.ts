@@ -237,6 +237,7 @@ export function createStage(
       iframe.style.width = `${vp.width}px`;
       iframe.style.height = `${vp.height}px`;
       applyPageTheme(screen, s.pageColor, s.pageSource, screenUiFor(s.device));
+      screen.dataset.scheme = s.scheme; // system UI that follows light or dark (the macOS menu bar)
       placeUi(s);
       slideBars(s);
     },

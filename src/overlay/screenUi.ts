@@ -40,6 +40,15 @@ export function androidSkin(device: Device): 'samsung' | 'pixel' {
 const IOS_BATTERY = 1;
 const ANDROID_BATTERY = 0.86;
 
+// The macOS menu bar clock: weekday, date and time in the browser's locale, e.g. "Tue 11 Nov 9:05".
+export function macMenuClock(date: Date): string {
+  const day = date.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' }).replace(/,/g, '');
+  return `${day} ${date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+}
+
+// Pages render in Chrome, so the menus are Chrome's. No Apple logo: it is Apple's trademark.
+const MAC_MENUS = ['Chrome', 'File', 'Edit', 'View', 'History', 'Bookmarks', 'Profiles', 'Tab', 'Window', 'Help'];
+
 function dateText(): string {
   return new Date().toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
 }
@@ -54,9 +63,11 @@ export function createScreenUi(
     clocks.push(el);
     return el;
   };
+  const macClock = h('span', { class: 'mac-clock', text: macMenuClock(new Date()) });
   setInterval(() => {
     const t = clockText();
     for (const c of clocks) c.textContent = t;
+    macClock.textContent = macMenuClock(new Date());
   }, 15000);
 
   // True while the iOS Safari bar is collapsed: its buttons are then inert and a click only expands it.
@@ -190,8 +201,12 @@ export function createScreenUi(
     h('div', { class: 'url' }, [host(), reload(15)]),
   ]);
 
-  // macOS menu bar on notched MacBooks: a black band the notch sits in.
-  const menubar = h('div', { class: 'menubar', ...hidden });
+  // macOS menu bar on notched MacBooks: the app's menus left of the notch, status items right of
+  // it. Each side is kept narrower than the space beside the notch (styles.ts), so nothing sits under it.
+  const menubar = h('div', { class: 'menubar', ...hidden }, [
+    h('span', { class: 'menus' }, MAC_MENUS.map((m, i) => h('span', { class: i === 0 ? 'app' : undefined, text: m }))),
+    h('span', { class: 'r' }, [iosWifi(13), iosBattery(13, IOS_BATTERY), macClock]),
+  ]);
 
   const sized = (el: HTMLElement, height: number, font: number): HTMLElement => {
     el.style.height = `${height}px`;

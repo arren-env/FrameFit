@@ -76,7 +76,12 @@ iframe{border:0;display:block;flex:none;background:#fff}
 .chrome .omni{flex:1;min-width:0;height:40px;border-radius:20px;background:var(--omni-bg,#eef1f6);display:flex;align-items:center;gap:8px;padding:0 14px}
 .chrome .omni .host{flex:1;text-align:left}
 .chrome .tabs{width:20px;height:20px;border:2px solid currentColor;border-radius:4px;font-size:11px;display:grid;place-items:center;font-weight:600;flex:none}
-.menubar{flex:none;background:#000}
+.menubar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;background:#f3f3f4;color:#111;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;white-space:nowrap;overflow:hidden}
+.screen[data-scheme=dark] .menubar{background:#2b2b2d;color:#f2f2f2}
+.menubar .menus,.menubar .r{display:flex;align-items:center;overflow:hidden;max-width:calc(43% - 12px)}
+.menubar .menus{column-gap:19px;row-gap:40px;flex-wrap:wrap;height:15px;line-height:15px} /* a menu that does not fit wraps out of sight, never cut mid-word */
+.menubar .app{font-weight:700}
+.menubar .r{gap:14px}
 .gesture{flex:none;height:24px;background:var(--page-bg,#fff);display:flex;align-items:center;justify-content:center}
 .gesture button{width:140px;height:24px;background:none;border:0;padding:0;display:grid;place-items:center;cursor:pointer}
 .gesture i{width:108px;height:4px;border-radius:2px;background:var(--page-fg,#000);opacity:.85}

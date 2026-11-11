@@ -18,7 +18,7 @@ const KIND: Record<string, [DeviceCategory, Platform, number, number]> = {
 };
 function kindOf(f: FrameFamily): keyof typeof KIND {
   if (f.startsWith('ipad') || f === 'galaxy-fold-open') return 'tablet';
-  if (f.startsWith('macbook') || f === 'laptop' || f === 'monitor') return 'desktop';
+  if (f.startsWith('macbook') || f === 'laptop' || f === 'monitor' || f.startsWith('studio-display')) return 'desktop';
   if (f === 'apple-watch') return 'watch';
   return 'phone';
 }
@@ -57,7 +57,7 @@ describe('drawBody', () => {
   }
 
   it('draws a cut-out for families that have one and none for the rest', () => {
-    const none = new Set<FrameFamily>(['android-no-cutout', 'iphone-home', 'ipad-pro', 'ipad', 'ipad-mini', 'macbook', 'laptop', 'monitor', 'apple-watch', 'plain']);
+    const none = new Set<FrameFamily>(['android-no-cutout', 'iphone-home', 'ipad-pro', 'ipad', 'ipad-mini', 'macbook', 'laptop', 'monitor', 'studio-display', 'studio-display-xdr', 'apple-watch', 'plain']);
     for (const family of FAMILIES) {
       const n = cutouts(drawBody(sample(family), 'portrait').overlay).length;
       if (none.has(family)) expect(n, family).toBe(0);
@@ -148,6 +148,21 @@ describe('drawBody', () => {
     const w = drawBody(sample('apple-watch'), 'portrait').svg;
     expect(w.querySelector('[data-part="crown"]')).not.toBeNull();
     expect(w.querySelector('[data-part="side-button"]')).not.toBeNull();
+  });
+
+  it('draws the Studio Displays with a camera and a stand; only the tilt stand shows its hinge hole', () => {
+    for (const f of ['studio-display', 'studio-display-xdr'] as const) {
+      const b = drawBody(sample(f), 'portrait');
+      expect(b.svg.querySelector('[data-part="stand"]'), f).not.toBeNull();
+      expect(b.svg.querySelector('[data-part="camera"]'), f).not.toBeNull();
+      // An even border on every side of the screen, and the stand hanging below.
+      expect(b.extent.left, f).toBeCloseTo(b.extent.right);
+      expect(b.extent.top, f).toBeCloseTo(b.extent.left);
+      expect(b.extent.bottom, f).toBeGreaterThan(5 * b.extent.top);
+      expect(drawBody(sample(f), 'landscape').extent, f).toEqual(b.extent);
+    }
+    expect(drawBody(sample('studio-display'), 'portrait').svg.querySelector('[data-part="stand-hole"]')).not.toBeNull();
+    expect(drawBody(sample('studio-display-xdr'), 'portrait').svg.querySelector('[data-part="stand-hole"]')).toBeNull();
   });
 
   it('rotates phones in landscape: the cut-out moves to the left edge', () => {

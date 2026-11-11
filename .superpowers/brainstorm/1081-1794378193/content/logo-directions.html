@@ -1,0 +1,97 @@
+<style>
+  .row{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:8px;margin-top:8px}
+  .row.light{background:#f1f3f4;color:#444}
+  .row.dark{background:#35363a;color:#ccc}
+  .row small{font-size:11px;margin-left:auto;opacity:.75}
+  .big{display:flex;justify-content:center;padding:14px;border-radius:8px;
+       background:repeating-conic-gradient(#e9e9e9 0 25%,#fff 0 50%) 0 0/16px 16px}
+  .notes{font-size:13px;line-height:1.45;margin-top:8px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="cutA" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <rect width="128" height="128" fill="#fff"/><rect x="72" y="40" width="52" height="80" rx="13" fill="#000"/>
+    </mask>
+    <mask id="cutB" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <rect width="128" height="128" fill="#fff"/><rect x="73" y="37" width="52" height="84" rx="14" fill="#000"/>
+    </mask>
+    <mask id="cutC" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <rect width="128" height="128" fill="#fff"/><rect x="72" y="40" width="52" height="80" rx="13" fill="#000"/>
+    </mask>
+
+    <!-- A: one-colour outline -->
+    <symbol id="A" viewBox="0 0 128 128">
+      <g mask="url(#cutA)" fill="none" stroke="#3478F6" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="14" y="22" width="84" height="58" rx="6"/><path d="M4 96h104"/>
+      </g>
+      <rect x="82" y="50" width="34" height="62" rx="7" fill="none" stroke="#3478F6" stroke-width="9"/>
+    </symbol>
+
+    <!-- B: solid two-tone -->
+    <symbol id="B" viewBox="0 0 128 128">
+      <g mask="url(#cutB)">
+        <rect x="10" y="18" width="92" height="64" rx="8" fill="#3478F6"/>
+        <rect x="18" y="26" width="76" height="48" rx="3" fill="#A9C8FC"/>
+        <rect x="2" y="86" width="108" height="11" rx="5.5" fill="#3478F6"/>
+      </g>
+      <rect x="80" y="44" width="38" height="70" rx="8" fill="#12A594"/>
+      <rect x="86" y="52" width="26" height="52" rx="3" fill="#98E2D8"/>
+    </symbol>
+
+    <!-- C: the same page on both screens -->
+    <symbol id="C" viewBox="0 0 128 128">
+      <g mask="url(#cutC)">
+        <g fill="none" stroke="#3478F6" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="14" y="22" width="84" height="58" rx="6"/><path d="M4 96h104"/>
+        </g>
+        <rect x="24" y="32" width="46" height="8" rx="4" fill="#FF8A3D"/>
+        <rect x="24" y="46" width="30" height="24" rx="4" fill="#FF8A3D"/>
+      </g>
+      <rect x="82" y="50" width="34" height="62" rx="7" fill="none" stroke="#3478F6" stroke-width="8"/>
+      <rect x="90" y="59" width="18" height="6" rx="3" fill="#FF8A3D"/>
+      <rect x="90" y="70" width="18" height="16" rx="3" fill="#FF8A3D"/>
+    </symbol>
+  </defs>
+</svg>
+
+<h2>Laptop + phone: three directions</h2>
+<p class="subtitle">Each one has a see-through background. The strips show how it looks in Chrome's toolbar at real sizes (16px and 32px), on the light and the dark Chrome theme. Click the one closest to what you want.</p>
+
+<div class="cards">
+  <div class="card" data-choice="a-outline" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="big"><svg width="128" height="128"><use href="#A"/></svg></div>
+      <div class="row light"><svg width="16" height="16"><use href="#A"/></svg><svg width="32" height="32"><use href="#A"/></svg><small>light toolbar</small></div>
+      <div class="row dark"><svg width="16" height="16"><use href="#A"/></svg><svg width="32" height="32"><use href="#A"/></svg><small>dark toolbar</small></div>
+    </div>
+    <div class="card-body">
+      <h3>A · Clean outline</h3>
+      <p class="notes">One blue line style, with the phone standing in front of the laptop. Close to Chrome's own icon style, and the cleanest look. It's the quietest of the three in a busy toolbar.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b-solid" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="big"><svg width="128" height="128"><use href="#B"/></svg></div>
+      <div class="row light"><svg width="16" height="16"><use href="#B"/></svg><svg width="32" height="32"><use href="#B"/></svg><small>light toolbar</small></div>
+      <div class="row dark"><svg width="16" height="16"><use href="#B"/></svg><svg width="32" height="32"><use href="#B"/></svg><small>dark toolbar</small></div>
+    </div>
+    <div class="card-body">
+      <h3>B · Solid two-tone</h3>
+      <p class="notes">Filled shapes: a blue laptop and a teal phone. It reads best at 16px and stands out in the toolbar and the Web Store. It's a bit more "app-like" than refined.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c-same-page" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="big"><svg width="128" height="128"><use href="#C"/></svg></div>
+      <div class="row light"><svg width="16" height="16"><use href="#C"/></svg><svg width="32" height="32"><use href="#C"/></svg><small>light toolbar</small></div>
+      <div class="row dark"><svg width="16" height="16"><use href="#C"/></svg><svg width="32" height="32"><use href="#C"/></svg><small>dark toolbar</small></div>
+    </div>
+    <div class="card-body">
+      <h3>C · Same page, two screens</h3>
+      <p class="notes">The same page (orange blocks) shown on both screens. It tells the FrameFit story best: your site fitted to each device. At 16px the orange detail turns into specks, so the small size would need a simpler version.</p>
+    </div>
+  </div>
+</div>

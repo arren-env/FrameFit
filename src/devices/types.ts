@@ -39,6 +39,8 @@ export type FrameFamily =
   | 'macbook'
   | 'laptop'
   | 'monitor'
+  | 'studio-display'
+  | 'studio-display-xdr'
   | 'apple-watch'
   | 'plain';
 

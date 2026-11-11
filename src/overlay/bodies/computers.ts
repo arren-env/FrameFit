@@ -125,3 +125,62 @@ export function drawMonitor(c: Ctx, d: Device, s: Size): Layout {
   el('circle', { cx: w - shell - b - 10, cy: h - shell - chin / 2, r: 1.8, fill: '#3b3d42' }, c.body);
   return { width: w, height: h + neckH + footH - 1, screen };
 }
+
+// Apple Studio Display and Studio Display XDR: an even black glass border inside a thin aluminium
+// edge, the camera at top centre, and an aluminium arm down to a flat foot. Proportions follow
+// Apple's specs (62.3 cm wide, 47.8 cm tall on the stand, 27-inch 16:9 panel). The tilt stand
+// shows its round hinge opening just below the display; the height-adjustable stand (XDR) does not.
+export function drawStudioDisplay(c: Ctx, d: Device, s: Size, tiltStand: boolean): Layout {
+  const rim = 3;
+  const b = d.frame.bezel;
+  const w = s.width + 2 * (b + rim);
+  const h = s.height + 2 * (b + rim);
+  const standH = Math.round(h * 0.32);
+  const neckW = Math.round(w * 0.245);
+  const footW = Math.round(neckW * 1.06);
+  const footH = Math.max(8, Math.round(h * 0.012));
+  const screen: ScreenRect = { x: rim + b, y: rim + b, width: s.width, height: s.height, radius: d.frame.radius };
+  const alu = c.color;
+
+  const stand = el('g', { 'data-part': 'stand' }, c.body);
+  const nx = (w - neckW) / 2;
+  const neckTop = h - Math.round(h * 0.05);
+  const neckBottom = h + standH - footH;
+  el('rect', {
+    x: nx, y: neckTop, width: neckW, height: neckBottom - neckTop,
+    fill: c.linear('neck', [[0, darken(alu, 0.18)], [0.12, lighten(alu, 0.18)], [0.5, lighten(alu, 0.3)], [0.88, lighten(alu, 0.12)], [1, darken(alu, 0.22)]], [0, 0, 1, 0]),
+  }, stand);
+  // The arm's lower bend catches the light above the foot.
+  el('rect', { x: nx, y: neckBottom - Math.round(footH * 1.4), width: neckW, height: Math.round(footH * 1.4),
+    fill: c.linear('bend', [[0, '#ffffff', 0], [1, darken(alu, 0.25), 0.55]], [0, 0, 0, 1]) }, stand);
+  el('path', {
+    d: rrect((w - footW) / 2, neckBottom, footW, footH, Math.min(4, footH / 2)),
+    fill: c.linear('foot', [[0, lighten(alu, 0.35)], [0.5, alu], [1, darken(alu, 0.4)]], [0, 0, 0, 1]),
+  }, stand);
+  for (const fx of [(w - footW) / 2 + footW * 0.04, (w + footW) / 2 - footW * 0.04 - footW * 0.07]) {
+    el('rect', { x: fx, y: neckBottom + footH - 1, width: footW * 0.07, height: 3, rx: 1.5, fill: '#2a2b2e' }, stand);
+  }
+  if (tiltStand) {
+    const r = Math.round(neckW * 0.12);
+    el('circle', {
+      cx: w / 2, cy: h + Math.round(r * 0.15), r,
+      fill: lighten(alu, 0.55), stroke: darken(alu, 0.2), 'stroke-width': 3, 'data-part': 'stand-hole',
+    }, stand);
+  }
+
+  // Display: aluminium edge, black glass, the screen well, the camera.
+  el('path', {
+    d: rrect(0, 0, w, h, 12),
+    fill: c.linear('edge', [[0, lighten(alu, 0.3)], [0.5, alu], [1, darken(alu, 0.3)]], [0, 0, 1, 1]),
+    'data-part': 'shell',
+  }, c.body);
+  el('path', { d: rrect(rim, rim, w - 2 * rim, h - 2 * rim, 10), fill: '#050506' }, c.body);
+  el('path', {
+    d: rrect(rim, rim, w - 2 * rim, h - 2 * rim, 10),
+    fill: c.linear('sheen', [[0, '#ffffff', 0.06], [0.4, '#ffffff', 0]], [0, 0, 1, 1]),
+  }, c.body);
+  el('path', { d: rrect(screen.x - 0.5, screen.y - 0.5, s.width + 1, s.height + 1, screen.radius + 0.5), fill: '#000000' }, c.body);
+  const cam = el('g', { 'data-part': 'camera' }, c.body);
+  lens(cam, w / 2, rim + b / 2, 4);
+  return { width: w, height: neckBottom + footH + 2, screen };
+}
