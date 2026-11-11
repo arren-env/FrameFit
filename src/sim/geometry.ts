@@ -1,0 +1,101 @@
+import type { Device, ScreenUi } from '../devices/types';
+
+export type Orientation = 'portrait' | 'landscape';
+export interface Size {
+  width: number;
+  height: number;
+}
+
+const MIN_SCALE = 0.25;
+
+// The one touch rule: the frame config (stage) and the worker's am-i-sim reply both use it.
+const TOUCH_CATEGORIES: ReadonlySet<Device['category']> = new Set(['phone', 'tablet', 'watch']);
+export function isTouchDevice(device: Device): boolean {
+  return TOUCH_CATEGORIES.has(device.category);
+}
+
+export function canRotate(device: Device): boolean {
+  return device.category !== 'desktop';
+}
+
+export function screenSize(device: Device, o: Orientation): Size {
+  if (o === 'landscape' && canRotate(device)) return { width: device.height, height: device.width };
+  return { width: device.width, height: device.height };
+}
+
+// Status bar height; a custom device that leaves it at 0 gets the platform default.
+const DEFAULT_STATUS_BAR: Partial<Record<Device['platform'], number>> = { ios: 47, android: 32, wearos: 32 };
+export function statusBarFor(device: Device): number {
+  return device.frame.statusBar || (DEFAULT_STATUS_BAR[device.platform] ?? 0);
+}
+
+const ANDROID_CHROME_BAR = 56;
+const ANDROID_GESTURE_BAR = 24;
+export const IPADOS_STATUS_BAR = 24;
+export const IPADOS_TOP_BAR = 50;
+// The macOS menu bar on notched MacBooks: the page starts below it, clear of the notch.
+export const MAC_MENU_BAR = 32;
+
+export function screenUiFor(device: Device): ScreenUi {
+  const { category, platform, frame } = device;
+  if (category === 'desktop' || category === 'watch') return 'none';
+  if (platform === 'ipados') return 'ipados';
+  if (platform === 'android' || platform === 'wearos') return 'android';
+  if (platform === 'ios') return frame.style === 'home-button' ? 'ios-home' : 'ios';
+  return 'none';
+}
+
+export interface Insets {
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+}
+
+// Pixels the page loses to platform UI and safe areas. Safari's iOS bar floats over the page,
+// so it costs nothing. In landscape an island or notch iPhone keeps the page clear of the
+// cut-out on both sides, like Safari's default safe-area insets. `collapsed`: Android Chrome's
+// toolbar has slid away after a scroll down, so the page gets its height back; the status bar stays.
+export function uiInsets(device: Device, o: Orientation, collapsed = false): Insets {
+  const portrait = o === 'portrait';
+  const none: Insets = { top: 0, bottom: 0, left: 0, right: 0 };
+  switch (screenUiFor(device)) {
+    case 'ios': {
+      const sb = statusBarFor(device);
+      if (portrait) return { ...none, top: sb };
+      const cut = device.frame.style === 'island' || device.frame.style === 'notch';
+      return cut ? { ...none, left: sb, right: sb } : none;
+    }
+    case 'ios-home':
+      return portrait ? { ...none, top: statusBarFor(device) } : none;
+    case 'ipados':
+      return { ...none, top: IPADOS_STATUS_BAR + IPADOS_TOP_BAR };
+    case 'android': {
+      const bar = collapsed ? 0 : ANDROID_CHROME_BAR;
+      return portrait
+        ? { ...none, top: statusBarFor(device) + bar, bottom: ANDROID_GESTURE_BAR }
+        : { ...none, top: bar };
+    }
+    default:
+      return device.frame.family === 'macbook-notch' ? { ...none, top: MAC_MENU_BAR } : none;
+  }
+}
+
+export function pageViewport(device: Device, o: Orientation, collapsed = false): Size {
+  const s = screenSize(device, o);
+  const i = uiInsets(device, o, collapsed);
+  return { width: s.width - i.left - i.right, height: s.height - i.top - i.bottom };
+}
+
+export function fitScale(outer: Size, available: Size, padding = 20): number {
+  const usableW = available.width - 2 * padding;
+  const usableH = available.height - 2 * padding;
+  const scale = Math.min(usableW / outer.width, usableH / outer.height);
+  if (!Number.isFinite(scale)) return MIN_SCALE;
+  return Math.min(1, Math.max(MIN_SCALE, scale));
+}
+
+export function clampZoom(z: unknown): number {
+  if (typeof z !== 'number' || !Number.isFinite(z)) return 1;
+  return Math.min(2, Math.max(0.25, z));
+}
