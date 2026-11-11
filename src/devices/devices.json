@@ -118,6 +118,86 @@
     "source": "https://gs.statcounter.com/screen-resolution-stats/desktop/worldwide"
   },
   {
+    "id": "iphone-duo-folded",
+    "name": "iPhone Duo (folded)",
+    "brand": "Apple",
+    "category": "phone",
+    "platform": "ios",
+    "width": 466,
+    "height": 678,
+    "pixelRatio": 3,
+    "frame": {
+      "family": "iphone-duo-folded",
+      "color": "#1f2433",
+      "radius": 44,
+      "bezel": 6,
+      "statusBar": 49
+    },
+    "year": 2026,
+    "source": "https://www.apple.com/iphone-duo/specs/",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1"
+  },
+  {
+    "id": "iphone-duo-unfolded",
+    "name": "iPhone Duo (unfolded)",
+    "brand": "Apple",
+    "category": "phone",
+    "platform": "ios",
+    "width": 951,
+    "height": 669,
+    "pixelRatio": 3,
+    "frame": {
+      "family": "iphone-duo-open",
+      "color": "#1f2433",
+      "radius": 40,
+      "bezel": 6,
+      "statusBar": 49
+    },
+    "year": 2026,
+    "source": "https://www.apple.com/iphone-duo/specs/",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1"
+  },
+  {
+    "id": "iphone-18-pro-max",
+    "name": "iPhone 18 Pro Max",
+    "brand": "Apple",
+    "category": "phone",
+    "platform": "ios",
+    "width": 440,
+    "height": 956,
+    "pixelRatio": 3,
+    "frame": {
+      "family": "iphone-pro",
+      "color": "#5a2a33",
+      "radius": 62,
+      "bezel": 6,
+      "statusBar": 54
+    },
+    "year": 2026,
+    "source": "https://www.apple.com/iphone-18-pro/specs/",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1"
+  },
+  {
+    "id": "iphone-18-pro",
+    "name": "iPhone 18 Pro",
+    "brand": "Apple",
+    "category": "phone",
+    "platform": "ios",
+    "width": 402,
+    "height": 874,
+    "pixelRatio": 3,
+    "frame": {
+      "family": "iphone-pro",
+      "color": "#c8d6de",
+      "radius": 62,
+      "bezel": 6,
+      "statusBar": 54
+    },
+    "year": 2026,
+    "source": "https://www.apple.com/iphone-18-pro/specs/",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1"
+  },
+  {
     "id": "iphone-17-pro-max",
     "name": "iPhone 17 Pro Max",
     "brand": "Apple",
@@ -816,6 +896,126 @@
     },
     "year": 2023,
     "source": "https://yesviz.com/devices.php"
+  },
+  {
+    "id": "galaxy-z-fold-8-ultra-folded",
+    "name": "Galaxy Z Fold8 Ultra (folded)",
+    "brand": "Samsung",
+    "category": "phone",
+    "platform": "android",
+    "width": 411,
+    "height": 960,
+    "pixelRatio": 2.625,
+    "frame": {
+      "family": "galaxy-fold-cover",
+      "color": "#5e5a72",
+      "radius": 26,
+      "bezel": 6,
+      "statusBar": 32
+    },
+    "year": 2026,
+    "source": "https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8",
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36"
+  },
+  {
+    "id": "galaxy-z-fold-8-ultra-unfolded",
+    "name": "Galaxy Z Fold8 Ultra (unfolded)",
+    "brand": "Samsung",
+    "category": "phone",
+    "platform": "android",
+    "width": 859,
+    "height": 954,
+    "pixelRatio": 2.625,
+    "frame": {
+      "family": "galaxy-fold-open",
+      "color": "#5e5a72",
+      "radius": 18,
+      "bezel": 8,
+      "statusBar": 24
+    },
+    "year": 2026,
+    "source": "https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8",
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36"
+  },
+  {
+    "id": "galaxy-z-fold-8-folded",
+    "name": "Galaxy Z Fold8 (folded)",
+    "brand": "Samsung",
+    "category": "phone",
+    "platform": "android",
+    "width": 475,
+    "height": 751,
+    "pixelRatio": 2.625,
+    "frame": {
+      "family": "galaxy-fold-cover",
+      "color": "#3c3e44",
+      "radius": 26,
+      "bezel": 6,
+      "statusBar": 32
+    },
+    "year": 2026,
+    "source": "https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8",
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36"
+  },
+  {
+    "id": "galaxy-z-fold-8-unfolded",
+    "name": "Galaxy Z Fold8 (unfolded)",
+    "brand": "Samsung",
+    "category": "phone",
+    "platform": "android",
+    "width": 933,
+    "height": 704,
+    "pixelRatio": 2.625,
+    "frame": {
+      "family": "galaxy-fold-open",
+      "color": "#3c3e44",
+      "radius": 18,
+      "bezel": 8,
+      "statusBar": 24
+    },
+    "year": 2026,
+    "source": "https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8",
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36"
+  },
+  {
+    "id": "galaxy-z-flip-8",
+    "name": "Galaxy Z Flip8",
+    "brand": "Samsung",
+    "category": "phone",
+    "platform": "android",
+    "width": 411,
+    "height": 960,
+    "pixelRatio": 2.625,
+    "frame": {
+      "family": "galaxy-flip",
+      "color": "#e5bfc8",
+      "radius": 30,
+      "bezel": 7,
+      "statusBar": 32
+    },
+    "year": 2026,
+    "source": "https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8",
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36"
+  },
+  {
+    "id": "galaxy-z-flip-8-cover",
+    "name": "Galaxy Z Flip8 (cover)",
+    "brand": "Samsung",
+    "category": "phone",
+    "platform": "android",
+    "width": 361,
+    "height": 399,
+    "pixelRatio": 2.625,
+    "frame": {
+      "family": "galaxy-flip-cover",
+      "color": "#e5bfc8",
+      "radius": 40,
+      "bezel": 5,
+      "statusBar": 28
+    },
+    "year": 2026,
+    "source": "https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8",
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36"
   },
   {
     "id": "galaxy-z-fold-7-unfolded",

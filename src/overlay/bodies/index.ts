@@ -1,7 +1,7 @@
 import { defaultColor } from '../../devices/families';
 import type { Device } from '../../devices/types';
 import { canRotate, screenSize, type Orientation } from '../../sim/geometry';
-import { iphoneHome, iphoneIsland, iphoneNotched } from './apple';
+import { iphoneDuo, iphoneHome, iphoneIsland, iphoneNotched } from './apple';
 import { drawAndroid, isAndroidFamily } from './android';
 import { drawLaptop, drawMonitor, drawStudioDisplay } from './computers';
 import { Ctx, el, rrect, type Layout, type ScreenRect } from './svg';
@@ -50,6 +50,9 @@ function layout(c: Ctx, d: Device, s: Size): Layout {
       return iphoneNotched(c, d, s);
     case 'iphone-home':
       return iphoneHome(c, d, s);
+    case 'iphone-duo-folded':
+    case 'iphone-duo-open':
+      return iphoneDuo(c, d, s, f === 'iphone-duo-open');
     case 'ipad-pro':
     case 'ipad':
     case 'ipad-mini':

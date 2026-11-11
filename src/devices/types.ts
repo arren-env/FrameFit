@@ -19,6 +19,8 @@ export type FrameFamily =
   | 'iphone'
   | 'iphone-notch'
   | 'iphone-home'
+  | 'iphone-duo-folded'
+  | 'iphone-duo-open'
   | 'pixel'
   | 'pixel-hole-left'
   | 'galaxy-ultra'
@@ -26,6 +28,8 @@ export type FrameFamily =
   | 'galaxy-a'
   | 'galaxy-flip'
   | 'galaxy-fold-open'
+  | 'galaxy-fold-cover'
+  | 'galaxy-flip-cover'
   | 'android-hole-left'
   | 'android-hole-centre'
   | 'android-waterdrop'
@@ -74,4 +78,4 @@ export interface Device {
 export type ValidationResult = { ok: true; device: Device } | { ok: false; errors: string[] };
 
 // Which platform chrome (status bar, browser bars, gesture bar) is drawn inside the screen.
-export type ScreenUi = 'ios' | 'ios-home' | 'ipados' | 'android' | 'none';
+export type ScreenUi = 'ios' | 'ios-home' | 'ios-duo' | 'ipados' | 'android' | 'none';

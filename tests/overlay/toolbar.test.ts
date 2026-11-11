@@ -74,6 +74,15 @@ describe('createToolbar', () => {
     expect(t.el.querySelectorAll('.popover li')).toHaveLength(4);
   });
 
+  it('info popover says which values are estimates, only for devices that have some', () => {
+    const t = createToolbar(vi.fn(), vi.fn());
+    const duo = { ...PHONE, id: 'iphone-duo-folded', name: 'iPhone Duo (folded)' };
+    t.update(reduce(initialState(duo, 'https://example.com', PREFS), { type: 'toggle-popover', popover: 'info' }));
+    expect(t.el.querySelector('.popover .estimate')!.textContent).toMatch(/estimate/i);
+    t.update(reduce(phone(), { type: 'toggle-popover', popover: 'info' }));
+    expect(t.el.querySelector('.popover .estimate')).toBeNull();
+  });
+
   it('zoom popover offers the six options and dispatches set-zoom', () => {
     const dispatch = vi.fn();
     const t = createToolbar(dispatch, vi.fn());

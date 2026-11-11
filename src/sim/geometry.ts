@@ -35,12 +35,19 @@ export const IPADOS_STATUS_BAR = 24;
 export const IPADOS_TOP_BAR = 50;
 // The macOS menu bar on notched MacBooks: the page starts below it, clear of the notch.
 export const MAC_MENU_BAR = 32;
+// iPhone Duo, from WebKit's Safari 27.1 viewport table: folded, Safari's controls and the status
+// bar sit in a column along the camera edge (466 - 382) and the address bar below the page
+// (678 - 618); unfolded, the status bar is on top (951 - 902, 669 - 620).
+export const DUO_RAIL = 84;
+export const DUO_BOTTOM = 60;
+export const DUO_STATUS = 49;
 
 export function screenUiFor(device: Device): ScreenUi {
   const { category, platform, frame } = device;
   if (category === 'desktop' || category === 'watch') return 'none';
   if (platform === 'ipados') return 'ipados';
   if (platform === 'android' || platform === 'wearos') return 'android';
+  if (platform === 'ios' && frame.family.startsWith('iphone-duo')) return 'ios-duo';
   if (platform === 'ios') return frame.style === 'home-button' ? 'ios-home' : 'ios';
   return 'none';
 }
@@ -68,6 +75,12 @@ export function uiInsets(device: Device, o: Orientation, collapsed = false): Ins
     }
     case 'ios-home':
       return portrait ? { ...none, top: statusBarFor(device) } : none;
+    case 'ios-duo':
+      // Folded, the column follows the camera: the right edge in portrait, the left once turned.
+      if (device.frame.family === 'iphone-duo-folded') {
+        return portrait ? { ...none, right: DUO_RAIL, bottom: DUO_BOTTOM } : { ...none, left: DUO_RAIL, bottom: DUO_BOTTOM };
+      }
+      return { ...none, top: DUO_STATUS };
     case 'ipados':
       return { ...none, top: IPADOS_STATUS_BAR + IPADOS_TOP_BAR };
     case 'android': {

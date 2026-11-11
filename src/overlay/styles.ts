@@ -60,6 +60,22 @@ iframe{border:0;display:block;flex:none;background:#fff}
 .safari.collapsed .url{width:60%;height:30px;gap:0;padding:0 10px;font-size:12px;cursor:pointer}
 .safari.collapsed .url .lines,.safari.collapsed .reload{width:0;opacity:0;pointer-events:none}
 .home-ind{transition:opacity 250ms ease-out}
+.safari.duo{left:12px;right:12px;bottom:14px}
+.safari.duo .btn{display:none}
+.safari.duo .url{height:36px;border-radius:18px}
+.safari.duo.collapsed{transform:none}
+.safari.duo-top{top:55px;bottom:auto;left:12px;right:12px}
+.safari.duo-top .btn,.safari.duo-top .url{height:38px;border-radius:19px}
+.safari.duo-top .btn{width:38px}
+.safari.duo-top.collapsed{transform:translateY(-8px)}
+.duo-base{flex:none;background:var(--bar-bg,#fff)}
+.duo-rail{position:absolute;top:0;bottom:0;right:0;width:84px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;padding:44px 0 18px;background:var(--bar-bg,#fff);color:var(--bar-fg,#000);z-index:3}
+.duo-rail.left{right:auto;left:0}
+.duo-rail .duo-status{display:flex;flex-direction:column;align-items:center;gap:7px;margin-bottom:6px;font:600 15px/1 -apple-system,"SF Pro Text",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.duo-rail .icons{display:flex;gap:4px;align-items:center}
+.duo-rail .grow{flex:1}
+.duo-rail .btn{width:42px;height:42px;border-radius:21px;border:0;padding:0;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+.duo-rail .btn[aria-disabled=true]{cursor:default}
 .home-ind.collapsed{opacity:0}
 .stage.shooting .fit,.stage.shooting .device{transition:none}
 .stage.shooting svg.body{filter:none}
@@ -97,7 +113,7 @@ iframe{border:0;display:block;flex:none;background:#fff}
 .tools button{width:46px;height:46px;border:0;border-radius:6px;background:transparent;color:#bdbdbd;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .tools button:hover:not(:disabled){color:#fff;background:rgba(255,255,255,.08)}
 .tools button:disabled{opacity:.35;cursor:default}
-.tools button:focus-visible,.safari button:focus-visible,.chrome button:focus-visible,.ipad-bar button:focus-visible,.gesture button:focus-visible,.opt:focus-visible{outline:2px solid #4aa3ff;outline-offset:2px}
+.tools button:focus-visible,.safari button:focus-visible,.duo-rail button:focus-visible,.chrome button:focus-visible,.ipad-bar button:focus-visible,.gesture button:focus-visible,.opt:focus-visible{outline:2px solid #4aa3ff;outline-offset:2px}
 .tools button.on{background:#2f8cf0;color:#fff}
 .tools hr{width:40px;border:0;border-top:1px solid #555;margin:2px 0}
 .popover{position:fixed;right:70px;top:60px;background:#fff;color:#333;border-radius:6px;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5);font-size:13px}

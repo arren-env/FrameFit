@@ -1,6 +1,6 @@
 import type { Device, FrameFamily } from '../../devices/types';
 import { androidNotch, crease, drawPhone, hole, waterdrop, type Button, type Finish } from './phone';
-import { Ctx, darken, el, type Layout, type ScreenRect } from './svg';
+import { Ctx, darken, el, lens, type Layout, type ScreenRect } from './svg';
 
 // Pixel, Galaxy and other Android families. Cut-out positions follow docs/device-sources.md.
 
@@ -27,11 +27,23 @@ interface Spec {
   cutout: (c: Ctx, s: ScreenRect) => void;
   antenna?: number[];
   fold?: 'h' | 'v';
+  hinge?: 'L' | 'B'; // a folded device: the closed hinge along the left (Fold) or bottom (Flip) edge
+  earpiece?: false;
   maxRadius?: number; // the family's corner shape wins over the device value
 }
 
 const centre = (r: number, top: number) => (c: Ctx, s: ScreenRect) => hole(c, s.x + s.width / 2, s.y + top, r);
 const left = (r: number, top: number, inset: number) => (c: Ctx, s: ScreenRect) => hole(c, s.x + inset, s.y + top, r);
+
+function flipCameras(c: Ctx, s: ScreenRect): void {
+  const g = el('g', { 'data-cutout': 'cameras' }, c.over);
+  const r = 15;
+  const cy = s.y + s.height - 30;
+  for (const cx of [s.x + 30, s.x + 72]) {
+    el('circle', { cx, cy, r: r + 3.5, fill: '#0d0e10', stroke: '#2a2c31', 'stroke-width': 1, 'data-part': 'lens' }, g);
+    lens(g, cx, cy, r);
+  }
+}
 
 const SPECS: Partial<Record<FrameFamily, Spec>> = {
   pixel: { edge: 3.5, finish: 'satin', buttons: PIXEL_BUTTONS, cutout: centre(6.5, 19), antenna: [0.06, 0.94] },
@@ -47,6 +59,14 @@ const SPECS: Partial<Record<FrameFamily, Spec>> = {
     edge: 3.5, finish: 'satin', fold: 'v',
     cutout: (c, s) => hole(c, s.x + s.width * 0.75, s.y + 16, 6),
     buttons: [{ side: 'R', at: 0.1, len: 0.1 }, { side: 'R', at: 0.23, len: 0.06 }],
+  },
+  // Folded Galaxy Z Fold (cover screen): centred hole, the closed hinge along the left edge.
+  'galaxy-fold-cover': { edge: 3.5, finish: 'satin', hinge: 'L', buttons: GALAXY_BUTTONS, cutout: centre(5, 14), antenna: [0.06, 0.94] },
+  // Galaxy Z Flip cover screen: the screen runs round the two rear cameras in its lower-left
+  // corner (as on the Flip 7; Samsung gives no positions), the hinge along the bottom edge.
+  'galaxy-flip-cover': {
+    edge: 3.5, finish: 'satin', hinge: 'B', earpiece: false, cutout: flipCameras,
+    buttons: [{ side: 'R', at: 0.5, len: 0.2 }, { side: 'R', at: 0.74, len: 0.12 }],
   },
   'android-hole-left': { edge: 3, finish: 'satin', buttons: OTHER_BUTTONS, cutout: left(6, 17, 26), antenna: [0.06, 0.94] },
   'android-hole-centre': { edge: 3, finish: 'satin', buttons: OTHER_BUTTONS, cutout: centre(6, 17), antenna: [0.06, 0.94] },
@@ -74,7 +94,17 @@ export function drawAndroid(c: Ctx, d: Device, s: Size): Layout {
     antenna: spec.antenna,
     front(cc, b) {
       // A thin earpiece slit in the top edge of the glass.
-      el('rect', { x: b.x + b.w / 2 - 22, y: b.y + spec.edge + 1, width: 44, height: 1.6, rx: 0.8, fill: '#1d1e22' }, cc.body);
+      if (spec.earpiece !== false) {
+        el('rect', { x: b.x + b.w / 2 - 22, y: b.y + spec.edge + 1, width: 44, height: 1.6, rx: 0.8, fill: '#1d1e22' }, cc.body);
+      }
+      if (spec.hinge) {
+        // The closed hinge: a rounded spine just outside the frame.
+        const inset = Math.min(b.w, b.h) * 0.12;
+        const fill = cc.linear('hinge', [[0, darken(cc.color, 0.55)], [0.5, darken(cc.color, 0.25)], [1, darken(cc.color, 0.6)]], spec.hinge === 'L' ? [0, 0, 1, 0] : [0, 0, 0, 1]);
+        el('rect', spec.hinge === 'L'
+          ? { x: b.x - 3, y: b.y + inset, width: 5, height: b.h - 2 * inset, rx: 2.5, fill, 'data-part': 'hinge' }
+          : { x: b.x + inset, y: b.y + b.h - 2, width: b.w - 2 * inset, height: 5, rx: 2.5, fill, 'data-part': 'hinge' }, cc.body);
+      }
       if (spec.fold) {
         // Hinge gaps where the frame splits.
         const g = darken(cc.color, 0.6);

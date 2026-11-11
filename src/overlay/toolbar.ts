@@ -1,3 +1,4 @@
+import { ESTIMATES } from '../devices/estimates';
 import { canRotate, pageViewport } from '../sim/geometry';
 import { h, svgIcon } from './dom';
 import { ICON } from './icons';
@@ -49,6 +50,7 @@ function infoPopover(s: SimState): HTMLElement {
     h('h2', { text: d.name }),
     dl,
     h('p', { text: 'Shown for reference. Not emulated.' }),
+    ESTIMATES[d.id] ? h('p', { class: 'estimate', text: ESTIMATES[d.id] }) : null,
     h('h2', { class: 'gap', text: 'User-Agent' }),
     h('div', { text: d.userAgent }),
     h('h2', { class: 'gap', text: 'Known limits' }),

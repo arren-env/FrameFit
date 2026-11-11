@@ -57,7 +57,7 @@ describe('drawBody', () => {
   }
 
   it('draws a cut-out for families that have one and none for the rest', () => {
-    const none = new Set<FrameFamily>(['android-no-cutout', 'iphone-home', 'ipad-pro', 'ipad', 'ipad-mini', 'macbook', 'laptop', 'monitor', 'studio-display', 'studio-display-xdr', 'apple-watch', 'plain']);
+    const none = new Set<FrameFamily>(['android-no-cutout', 'iphone-home', 'iphone-duo-open', 'ipad-pro', 'ipad', 'ipad-mini', 'macbook', 'laptop', 'monitor', 'studio-display', 'studio-display-xdr', 'apple-watch', 'plain']);
     for (const family of FAMILIES) {
       const n = cutouts(drawBody(sample(family), 'portrait').overlay).length;
       if (none.has(family)) expect(n, family).toBe(0);
@@ -84,6 +84,39 @@ describe('drawBody', () => {
     expect(pill.getAttribute('width')).toBe('126');
     expect(pill.getAttribute('height')).toBe('37');
     expect(island.querySelector('circle')).not.toBeNull();
+  });
+
+  it('draws a folded Galaxy Fold with its hinge on the left edge and a centred camera hole', () => {
+    const b = drawBody(sample('galaxy-fold-cover'), 'portrait');
+    const hinge = b.svg.querySelector('[data-part="hinge"]')!;
+    expect(hinge).not.toBeNull();
+    expect(Number(hinge.getAttribute('x'))).toBeLessThan(b.screen.x);
+    const hole = b.overlay.querySelector('[data-cutout="hole"] circle')!;
+    expect(Number(hole.getAttribute('cx'))).toBeCloseTo(b.screen.x + b.screen.width / 2);
+  });
+
+  it('draws the Flip cover screen with two camera lenses in the lower-left corner and the hinge below', () => {
+    const b = drawBody(sample('galaxy-flip-cover'), 'portrait');
+    const lenses = [...b.overlay.querySelectorAll('[data-cutout="cameras"] [data-part="lens"]')];
+    expect(lenses).toHaveLength(2);
+    for (const l of lenses) {
+      expect(Number(l.getAttribute('cx'))).toBeLessThan(b.screen.x + b.screen.width / 2);
+      expect(Number(l.getAttribute('cy'))).toBeGreaterThan(b.screen.y + b.screen.height / 2);
+    }
+    const hinge = b.svg.querySelector('[data-part="hinge"]')!;
+    expect(Number(hinge.getAttribute('y'))).toBeGreaterThan(b.screen.y + b.screen.height);
+  });
+
+  it('draws the smaller iPhone 18 Pro island (2026 Pro models), still centred', () => {
+    const d = { ...sample('iphone-pro'), year: 2026 };
+    const b = drawBody(d, 'portrait');
+    const pill = b.overlay.querySelector('[data-cutout="island"] rect')!;
+    const w = Number(pill.getAttribute('width'));
+    expect(w).toBeLessThan(126 * 0.8);
+    expect(w).toBeGreaterThan(126 * 0.6);
+    expect(Number(pill.getAttribute('x')) + w / 2).toBeCloseTo(b.screen.x + b.screen.width / 2);
+    const plain = drawBody({ ...sample('iphone'), year: 2026 }, 'portrait');
+    expect(plain.overlay.querySelector('[data-cutout="island"] rect')!.getAttribute('width')).toBe('126');
   });
 
   it('puts the top-left hole left of centre and the centre hole on the centre line', () => {

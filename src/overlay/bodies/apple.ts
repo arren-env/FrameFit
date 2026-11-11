@@ -1,6 +1,7 @@
 import type { Device } from '../../devices/types';
-import { drawPhone, iphoneNotch, island, type Button } from './phone';
-import { Ctx, el, lens, mix, type Layout } from './svg';
+import { DUO_RAIL } from '../../sim/geometry';
+import { crease, drawPhone, iphoneNotch, island, type Button } from './phone';
+import { Ctx, darken, el, lens, mix, type Layout, type ScreenRect } from './svg';
 
 // iPhone families. Button positions are typical of each generation, chosen by eye.
 
@@ -24,7 +25,12 @@ function rightButtons(d: Device): Button[] {
   return out;
 }
 
+// iPhone 18 Pro (2026): Apple says the Dynamic Island is "smaller" and publishes no size. Launch
+// reports put the reduction at about 25-35%; 88 of 126 is 30% narrower. An estimate.
+const SMALL_ISLAND = 88;
+
 export function iphoneIsland(c: Ctx, d: Device, s: Size, pro: boolean): Layout {
+  const iw = pro && year(d) >= 2026 ? SMALL_ISLAND : 126;
   return drawPhone(c, {
     screen: s,
     radius: d.frame.radius,
@@ -33,7 +39,7 @@ export function iphoneIsland(c: Ctx, d: Device, s: Size, pro: boolean): Layout {
     finish: pro && year(d) <= 2022 ? 'polished' : 'satin',
     buttons: [...leftButtons(d, pro), ...rightButtons(d)],
     antenna: [0.085, 0.915],
-    cutout: island,
+    cutout: (cc, sr) => island(cc, sr, iw),
   });
 }
 
@@ -88,5 +94,50 @@ export function iphoneHome(c: Ctx, d: Device, s: Size): Layout {
         stroke: mix(cc.color, '#ffffff', 0.15), 'stroke-width': 1.2, 'stroke-opacity': 0.8,
       }, g);
     },
+  });
+}
+
+// iPhone Duo (2026), Apple's book-style foldable, drawn from Apple's product photos and its
+// "Designing for iPhone Duo" guidelines: a thin metal frame round an even black border.
+// Folded (outer display, held upright): the front camera is a small round lens "in the corner",
+// "vertically aligned with controls on the side" (the column runs down the right edge, per WebKit),
+// and it grows into the Dynamic Island only for Live Activities. The spine is a thin edge on the
+// left, as on a closed book. Unfolded: naturally wide like an open book, the fold running top to
+// bottom down the middle, the camera hidden under the display. Touch ID is in the side button.
+// Button positions are estimates: Apple's photos show them only partly.
+function duoCamera(c: Ctx, s: ScreenRect): void {
+  const g = el('g', { 'data-cutout': 'camera' }, c.over);
+  const cx = s.x + s.width - DUO_RAIL / 2;
+  const cy = s.y + 22;
+  el('circle', { cx, cy, r: 7.2, fill: '#0b0c0f' }, g);
+  lens(g, cx, cy, 6);
+}
+
+export function iphoneDuo(c: Ctx, d: Device, s: Size, open: boolean): Layout {
+  return drawPhone(c, {
+    screen: s,
+    radius: d.frame.radius,
+    bezel: d.frame.bezel,
+    edge: 4,
+    finish: 'satin',
+    buttons: open
+      ? [{ side: 'T', at: 0.62, len: 0.07, part: 'touch-id' }, { side: 'T', at: 0.73, len: 0.045 }, { side: 'T', at: 0.79, len: 0.045 }]
+      : [{ side: 'R', at: 0.16, len: 0.1, part: 'touch-id' }, { side: 'R', at: 0.31, len: 0.065 }, { side: 'R', at: 0.4, len: 0.065 }],
+    antenna: [0.12, 0.88],
+    front(cc, b) {
+      if (open) {
+        // Where the two halves meet: a hairline seam in the frame, top and bottom.
+        const seam = darken(cc.color, 0.45);
+        for (const y of [b.y, b.y + b.h - 4]) el('rect', { x: b.x + b.w / 2 - 0.75, y, width: 1.5, height: 4, fill: seam }, cc.body);
+      } else {
+        // The closed spine: a slightly darker rounded edge along the left side of the frame.
+        const inset = b.h * 0.06;
+        el('rect', {
+          x: b.x - 1, y: b.y + inset, width: 3, height: b.h - 2 * inset, rx: 1.5,
+          fill: darken(cc.color, 0.3), 'data-part': 'hinge',
+        }, cc.body);
+      }
+    },
+    cutout: open ? (cc, sr) => crease(cc, sr, true) : duoCamera,
   });
 }

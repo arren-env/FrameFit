@@ -1,5 +1,7 @@
 import type { Device } from '../devices/types';
-import { IPADOS_STATUS_BAR, MAC_MENU_BAR, screenUiFor, statusBarFor, uiInsets, type Orientation } from '../sim/geometry';
+import {
+  DUO_BOTTOM, DUO_RAIL, DUO_STATUS, IPADOS_STATUS_BAR, MAC_MENU_BAR, screenUiFor, statusBarFor, uiInsets, type Orientation,
+} from '../sim/geometry';
 import { normalizeAddress } from '../sim/url';
 import { h, svgIcon } from './dom';
 import { ICON } from './icons';
@@ -173,6 +175,22 @@ export function createScreenUi(
   };
   const homeInd = h('div', { class: 'home-ind', ...hidden });
 
+  // iPhone Duo, folded: the side column on the camera edge, in the order Apple's guidelines and
+  // photos show: the status bar under the camera, primary navigation (Back, Forward) next, then a
+  // gap, and the overflow (More) at the foot. Below the page sits the strip that holds the address
+  // bar. Safari fills both with the page's colour.
+  const duoForward = h('button', {
+    class: 'btn glass', title: 'Forward', 'aria-label': 'Forward', onclick: () => { if (!collapsed) onGo('forward'); },
+  }, [svgIcon([...ICON.forward], 22)]);
+  const duoRail = h('div', { class: 'duo-rail' }, [
+    h('span', { class: 'duo-status', ...hidden }, [clock(), h('span', { class: 'icons' }, [iosWifi(15), iosBattery(15, IOS_BATTERY)])]),
+    back('btn glass'),
+    duoForward,
+    h('span', { class: 'grow' }),
+    more('btn glass', ICON.more),
+  ]);
+  const duoBase = h('div', { class: 'duo-base', ...hidden });
+
   // Chrome top bar and gesture bar (Android). The gesture pill doubles as Back, like the system
   // back gesture; the omnibox carries Reload. Landscape has no gesture bar, so the Chrome bar
   // gets its own Back button there.
@@ -215,7 +233,7 @@ export function createScreenUi(
   };
 
   return {
-    all: [iosStatus, ipadStatus, pixelStatus, samsungStatus, safari, homeInd, chrome, gesture, ipadBar, menubar],
+    all: [iosStatus, ipadStatus, pixelStatus, samsungStatus, safari, homeInd, chrome, gesture, ipadBar, menubar, duoRail, duoBase],
     layout(device, o, hostText, barsCollapsed = false, pageUrl = '') {
       for (const el of hosts) {
         el.dataset.host = hostText;
@@ -225,14 +243,19 @@ export function createScreenUi(
       const ui = screenUiFor(device);
       const portrait = o === 'portrait';
       const out: ScreenUiLayout = { top: [], bottom: [], overlay: [] };
-      setCollapsed(barsCollapsed && (ui === 'ios' || ui === 'ios-home'));
+      setCollapsed(barsCollapsed && (ui === 'ios' || ui === 'ios-home' || ui === 'ios-duo'));
       // Android Chrome's toolbar slides away whole; while it is away its controls are out of reach.
       const chromeAway = barsCollapsed && ui === 'android';
       chrome.classList.toggle('collapsed', chromeAway);
       chrome.toggleAttribute('inert', chromeAway);
       if (chromeAway) chrome.setAttribute('aria-hidden', 'true');
       else chrome.removeAttribute('aria-hidden');
-      safari.classList.toggle('compact', !portrait);
+      safari.classList.toggle('compact', !portrait && ui !== 'ios-duo');
+      // The iPhone Duo moves Safari's bar; any other device gets it back where iOS puts it.
+      safari.classList.remove('duo', 'duo-top');
+      safari.style.left = '';
+      safari.style.right = '';
+      homeInd.style.marginLeft = '';
       iosStatus.classList.toggle('home', ui === 'ios-home');
       chromeBack.hidden = portrait;
       chromeForward.hidden = portrait;
@@ -240,6 +263,22 @@ export function createScreenUi(
         if (portrait) out.top.push(sized(iosStatus, uiInsets(device, o).top, ui === 'ios' ? 17 : 15));
         out.overlay.push(safari);
         if (ui === 'ios' && portrait) out.overlay.push(homeInd);
+      } else if (ui === 'ios-duo') {
+        if (device.frame.family === 'iphone-duo-folded') {
+          const clear = `${DUO_RAIL + 12}px`;
+          safari.classList.add('duo');
+          if (portrait) safari.style.right = clear;
+          else safari.style.left = clear;
+          // The home indicator centres under the page, not under the whole screen.
+          homeInd.style.marginLeft = `${-70 + (portrait ? -DUO_RAIL / 2 : DUO_RAIL / 2)}px`;
+          duoRail.classList.toggle('left', !portrait);
+          out.bottom.push(sized(duoBase, DUO_BOTTOM, 15));
+          out.overlay.push(duoRail, safari, homeInd);
+        } else {
+          safari.classList.add('duo-top');
+          out.top.push(sized(iosStatus, DUO_STATUS, 17));
+          out.overlay.push(safari, homeInd);
+        }
       } else if (ui === 'ipados') {
         out.top.push(sized(ipadStatus, IPADOS_STATUS_BAR, 13), ipadBar);
       } else if (ui === 'android') {

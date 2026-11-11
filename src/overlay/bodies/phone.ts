@@ -107,8 +107,9 @@ export function drawPhone(c: Ctx, o: PhoneOptions): Layout {
 
 // ---- Cut-outs, drawn over the screen. Each group carries data-cutout. ----
 
-export function island(c: Ctx, s: ScreenRect): void {
-  const iw = 126;
+// iw: the island's width. 126 until the iPhone 18 Pro, whose island Apple calls "smaller"
+// without giving a size; see SMALL_ISLAND in apple.ts.
+export function island(c: Ctx, s: ScreenRect, iw = 126): void {
   const ih = 37;
   const x = s.x + (s.width - iw) / 2;
   const y = s.y + 11;
