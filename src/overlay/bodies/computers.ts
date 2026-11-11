@@ -148,7 +148,8 @@ export function drawStudioDisplay(c: Ctx, d: Device, s: Size, tiltStand: boolean
   const neckBottom = h + standH - footH;
   el('rect', {
     x: nx, y: neckTop, width: neckW, height: neckBottom - neckTop,
-    fill: c.linear('neck', [[0, darken(alu, 0.18)], [0.12, lighten(alu, 0.18)], [0.5, lighten(alu, 0.3)], [0.88, lighten(alu, 0.12)], [1, darken(alu, 0.22)]], [0, 0, 1, 0]),
+    // A flat aluminium slab, not a round post: an even face with narrow chamfers at its edges.
+    fill: c.linear('neck', [[0, darken(alu, 0.3)], [0.015, lighten(alu, 0.35)], [0.04, lighten(alu, 0.12)], [0.96, lighten(alu, 0.06)], [0.985, darken(alu, 0.12)], [1, darken(alu, 0.35)]], [0, 0, 1, 0]),
   }, stand);
   // The arm's lower bend catches the light above the foot.
   el('rect', { x: nx, y: neckBottom - Math.round(footH * 1.4), width: neckW, height: Math.round(footH * 1.4),

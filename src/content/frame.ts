@@ -1,4 +1,5 @@
 // Isolated-world content script for all frames. Does nothing unless this is a simulated frame.
+import { bufferAsks } from './asks';
 import type { ToFrame, ToWorker } from '../shared/messages';
 import { ASK_KIND, BRIDGE_MARKER, encodeInherit, isAsk, parseFrameConfig, parseInherit } from './frameConfig';
 import { frameRole, parseAmISim, touchWanted, type FrameRole } from './gate';
@@ -7,6 +8,7 @@ import { needsSwap, swapScheme } from './scheme';
 import { pickThemeColor } from './themeColor';
 import type { Rgba } from '../overlay/pageTheme';
 import { INITIAL_SCROLL, isAtBottom, nextScrollState, rebaseScroll, scrollStateAt } from './scrollDir';
+import { watchTitle } from './title';
 import { attachTouch } from './touch';
 
 (() => {
@@ -194,6 +196,11 @@ import { attachTouch } from './touch';
     const kind = (e.data as Record<string, unknown>)[BRIDGE_MARKER];
     if (kind === 'ready' || kind === 'nav') report();
   });
+  // A title set after the route change (single-page apps) updates the tab's title too.
+  void replyP.then((r) => {
+    if (!r.sim) return;
+    watchTitle(document, (title) => void send({ type: 'frame/navigated', url: location.href, title, top: true }));
+  });
   // Capturing: scroll does not bubble from elements, and the document scroller must be caught.
   window.addEventListener('scroll', () => {
     const el = document.scrollingElement;
@@ -215,27 +222,20 @@ import { attachTouch } from './touch';
   window.addEventListener('popstate', report);
   window.addEventListener('hashchange', report);
 
-  const pending = new Set<Window>();
-  window.addEventListener('message', (e) => {
-    if (!isAsk(e.data) || e.source === window || !e.source) return;
-    pending.add(e.source as Window);
-  });
+  const asks = bufferAsks(window, isAsk);
 
   void replyP.then((r) => {
-    if (!r.sim) return;
+    if (!r.sim) {
+      asks.drop();
+      return;
+    }
 
-    const tell = (source: Window): void => {
+    asks.answer((source) => {
       try {
         source.postMessage(encodeInherit(r.touch), '*');
       } catch {
         /* ignore */
       }
-    };
-    for (const source of pending) tell(source);
-    pending.clear();
-    window.addEventListener('message', (e) => {
-      if (!isAsk(e.data) || e.source === window || !e.source) return;
-      tell(e.source as Window);
     });
 
     armTouch(touchWanted(role, name, r));

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import devicesJson from '../../src/devices/devices.json';
 import { validateCatalogue } from '../../src/devices/validate';
-import { userAgentFor } from '../../src/devices/userAgents';
+import { catalogueUserAgent, userAgentFor } from '../../src/devices/userAgents';
 import { FAMILIES } from '../../src/devices/families';
 
 describe('device catalogue', () => {
@@ -44,8 +44,18 @@ describe('device catalogue', () => {
     }
   });
 
-  it('every device userAgent equals userAgentFor(platform)', () => {
-    for (const d of result.devices) expect(d.userAgent, d.id).toBe(userAgentFor(d.platform));
+  it('every device userAgent equals catalogueUserAgent(device)', () => {
+    for (const d of result.devices) expect(d.userAgent, d.id).toBe(catalogueUserAgent(d));
+  });
+
+  it('iPhones that run iOS 27 report Safari 27; older ones keep their last iOS', () => {
+    const ua = (id: string): string => result.devices.find((d) => d.id === id)!.userAgent;
+    for (const id of ['iphone-11', 'iphone-se', 'iphone-17-pro', 'iphone-duo-folded']) {
+      expect(ua(id), id).toContain('Version/27.2 ');
+    }
+    expect(ua('iphone-xr')).toContain('Version/18.7 ');
+    for (const id of ['iphone-x', 'iphone-8', 'iphone-8-plus']) expect(ua(id), id).toContain('iPhone OS 16_7 ');
+    expect(userAgentFor('ios')).toContain('Version/27.2 ');
   });
 
   it('Generic devices have no year; every other device has one', () => {

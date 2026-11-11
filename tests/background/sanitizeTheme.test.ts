@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { sanitizeTheme, themeRelay } from '../../src/background/lifecycle';
 
 describe('sanitizeTheme', () => {
-  it.each(['#fff', '#A0B1C2', '#a0b1c2ff', 'rgb(1, 2, 3)', 'rgba(255,255,255,0.5)', 'rgba(1, 2, 3, 1)', 'rgb(1.5, 2, 3)'])(
+  it.each(['#fff', '#ffff', '#000c', '#A0B1C2', '#a0b1c2ff', 'rgb(1, 2, 3)', 'rgba(255,255,255,0.5)', 'rgba(1, 2, 3, 1)', 'rgb(1.5, 2, 3)'])(
     'keeps %s',
     (c) => {
       expect(sanitizeTheme(c)).toBe(c);
@@ -10,7 +10,7 @@ describe('sanitizeTheme', () => {
   );
 
   it.each([
-    'red', 'transparent', '#ff', '#ffff', '#12345', '#1234567', 'rgb(1,2)', 'rgb(a, b, c)', 'rgb(1, 2, 3);background:url(x)',
+    'red', 'transparent', '#ff', '#12345', '#1234567', 'rgb(1,2)', 'rgb(a, b, c)', 'rgb(1, 2, 3);background:url(x)',
     'url(https://x.test)', 'var(--x)', 'hsl(0, 0%, 0%)', 'rgb(1, 2, 3) ', `rgb(${'1'.repeat(3)}, ${' '.repeat(40)}2, 3)`,
     '', null, undefined, 5, {}, ['#fff'],
   ])('drops %s', (c) => {

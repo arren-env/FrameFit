@@ -1,4 +1,5 @@
 import type { ToFrame, ToOverlay } from '../shared/messages';
+import { canSimulate } from '../sim/url';
 import { amISimReply, themeRelay, type TabEntry } from './lifecycle';
 
 // What the worker does with a message from a tab, decided without touching Chrome.
@@ -8,6 +9,7 @@ import { amISimReply, themeRelay, type TabEntry } from './lifecycle';
 //   exit:         close the device view.
 //   go:           send this rebuilt message to every frame of the tab.
 //   capture:      capture the visible tab of this window (the sender's tab, checked active).
+//   open-tab:     open this http(s) page in a normal, unsimulated tab beside the sender's.
 export type Route =
   | { kind: 'ignore' }
   | { kind: 'reply'; reply: unknown }
@@ -15,7 +17,8 @@ export type Route =
   | { kind: 'apply-device'; device: unknown }
   | { kind: 'exit'; url?: string }
   | { kind: 'go'; message: ToFrame }
-  | { kind: 'capture'; windowId: number };
+  | { kind: 'capture'; windowId: number }
+  | { kind: 'open-tab'; url: string };
 
 // What the worker knows about the sender: its frame and, for a tab, whether it is the active tab.
 export interface RouteSender {
@@ -72,6 +75,8 @@ export function route(msg: unknown, sender: RouteSender, entry: TabEntry | null)
     case 'sim/go':
       if (msg.action !== 'back' && msg.action !== 'forward' && msg.action !== 'reload') return IGNORE;
       return { kind: 'go', message: { type: 'sim/go', action: msg.action } };
+    case 'sim/open-tab':
+      return typeof msg.url === 'string' && canSimulate(msg.url) ? { kind: 'open-tab', url: msg.url } : IGNORE;
     case 'sim/capture': {
       const windowId = sender.tab?.windowId;
       if (sender.tab?.active !== true || typeof windowId !== 'number') return { kind: 'reply', reply: { ok: false, error: NOT_VISIBLE } };

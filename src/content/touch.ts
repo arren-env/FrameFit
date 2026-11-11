@@ -56,7 +56,8 @@ export function attachTouch(win: Window, opts: { friction?: number } = {}): () =
         isPrimary: true,
         clientX: ev.clientX,
         clientY: ev.clientY,
-        button: 0,
+        // A move changes no button: the spec's -1. Down and up are the primary (left) button.
+        button: type === 'pointermove' ? -1 : 0,
         buttons: type === 'pointerup' ? 0 : 1,
       }));
     } catch {

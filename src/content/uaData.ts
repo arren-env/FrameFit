@@ -35,6 +35,18 @@ export function uaDataFor(platform: Platform, category: DeviceCategory = 'phone'
   });
 }
 
+// Puts the simulated userAgentData on the Navigator prototype. With none (Safari), the property
+// is removed, so 'userAgentData' in navigator is false as in real Safari: a getter returning
+// undefined would pass that check and break the page on .brands.
+export function installUaData(proto: object, data: UAData | undefined): void {
+  try {
+    if (data === undefined) delete (proto as { userAgentData?: unknown }).userAgentData;
+    else Object.defineProperty(proto, 'userAgentData', { get: () => data, configurable: true });
+  } catch {
+    /* leave this property alone */
+  }
+}
+
 export function appVersionFor(ua: string): string {
   return ua.replace(/^Mozilla\//, '');
 }

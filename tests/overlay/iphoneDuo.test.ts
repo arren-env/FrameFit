@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Device } from '../../src/devices/types';
-import { styleForFamily } from '../../src/devices/families';
+import { defaultColor, styleForFamily } from '../../src/devices/families';
+import { luminance } from '../../src/overlay/bodies/svg';
 import { drawBody } from '../../src/overlay/bodies';
 import { createStage } from '../../src/overlay/stage';
 import { initialState, type Action } from '../../src/overlay/state';
@@ -12,7 +13,8 @@ import { PHONE, PREFS } from './fixtures';
 // held open like a book (its natural, wide shape) and 669 x 902 turned upright.
 const duo = (family: 'iphone-duo-folded' | 'iphone-duo-open', width: number, height: number): Device => ({
   ...PHONE, id: family, name: family, width, height, pixelRatio: 3, year: 2026,
-  frame: { family, style: styleForFamily(family), radius: 40, bezel: 6, statusBar: 49 },
+  // Folded: the catalogue's radius and bezel (measured from the reference mockup); unfolded as before.
+  frame: { family, style: styleForFamily(family), radius: family === 'iphone-duo-folded' ? 55 : 40, bezel: family === 'iphone-duo-folded' ? 9 : 6, statusBar: 49 },
 });
 const FOLDED = duo('iphone-duo-folded', 466, 678);
 const OPEN = duo('iphone-duo-open', 951, 669);
@@ -39,23 +41,93 @@ describe('iPhone Duo geometry', () => {
   });
 });
 
+describe('iPhone Duo finish', () => {
+  it('is light titanium, folded and unfolded, as in the reference frame', () => {
+    for (const f of ['iphone-duo-folded', 'iphone-duo-open'] as const) expect(luminance(defaultColor(f)), f).toBeGreaterThan(0.45);
+  });
+});
+
 describe('iPhone Duo body', () => {
-  it('folded: a small round camera in the top-right corner, centred on the side column (Apple: in the corner, aligned with the controls)', () => {
+  // Apple's published sizes: folded 84.1 x 117.8 mm, unfolded 164.6 x 117.8 mm. The body (the
+  // drawing less its 6px margin for the buttons) keeps those proportions, and both share a scale.
+  const bodyOf = (d: Device) => {
+    const b = drawBody(d, 'portrait');
+    return { w: b.width - 12, h: b.height - 12 };
+  };
+
+  it('matches Apple’s proportions folded and unfolded, at one scale', () => {
+    const f = bodyOf(FOLDED);
+    const o = bodyOf(OPEN);
+    expect(f.h / f.w).toBeCloseTo(117.8 / 84.1, 2);
+    expect(o.w / o.h).toBeCloseTo(164.6 / 117.8, 1);
+    expect(f.h / 117.8).toBeCloseTo(o.h / 117.8, 0); // px per mm, folded vs unfolded
+  });
+
+  it('folded: a punch-hole camera in the top-right corner, centred on the side column (Apple: in the corner, aligned with the controls)', () => {
     const b = drawBody(FOLDED, 'portrait');
     const cam = b.overlay.querySelector('[data-cutout="camera"] circle')!;
     const cx = Number(cam.getAttribute('cx'));
     const cy = Number(cam.getAttribute('cy'));
-    expect(Number(cam.getAttribute('r'))).toBeLessThan(10);
-    expect(cx).toBeCloseTo(b.screen.x + b.screen.width - DUO_RAIL / 2);
-    expect(cy - b.screen.y).toBeLessThan(DUO_RAIL / 2); // in the corner, so it stays inside the column when turned
+    // About 7.7% of the screen's width across, as in the reference frame.
+    const r = Number(cam.getAttribute('r'));
+    expect(2 * r / FOLDED.width).toBeGreaterThan(0.07);
+    expect(2 * r / FOLDED.width).toBeLessThan(0.085);
+    // Measured from the reference: 50px in from the screen's right edge and 50px down.
+    expect(b.screen.x + b.screen.width - cx).toBeCloseTo(50, 0);
+    expect(cy - b.screen.y).toBeCloseTo(50, 0);
+    expect(b.screen.x + b.screen.width - cx + r).toBeLessThan(DUO_RAIL); // inside the side column
     expect(b.overlay.querySelector('[data-cutout="island"]')).toBeNull();
   });
 
-  it('folded: the spine is a thin edge on the left, not a bar across the front', () => {
+  it('folded: shaped like a closed book, a metal spine down the left and tight corners on that side', () => {
     const b = drawBody(FOLDED, 'portrait');
     const spine = b.svg.querySelector('[data-part="hinge"]')!;
+    // The spine is the left edge itself: outside the glass, and wider than the other edges.
     expect(Number(spine.getAttribute('x')) + Number(spine.getAttribute('width'))).toBeLessThanOrEqual(b.screen.x - FOLDED.frame.bezel);
-    expect(Number(spine.getAttribute('width'))).toBeLessThanOrEqual(3);
+    expect(Number(spine.getAttribute('width'))).toBeGreaterThanOrEqual(15);
+    // Flush with the body: the hinge does not stand out past the frame (PAD = 6).
+    expect(Number(spine.getAttribute('x'))).toBeGreaterThanOrEqual(6);
+    // Borders on the other three sides, measured from the reference: about 12px.
+    expect(b.screen.y - 6).toBe(12);
+    expect(b.width - 6 - (b.screen.x + b.screen.width)).toBe(12);
+    // Screen corners, clockwise from top-left: tight on the spine side, round on the opening side.
+    const [tl, tr, br, bl] = b.screen.radii!;
+    expect(tl).toBe(bl);
+    expect(tr).toBe(FOLDED.frame.radius);
+    expect(br).toBe(FOLDED.frame.radius);
+    expect(tl).toBeLessThanOrEqual(2); // square on the spine side, as in the reference
+  });
+
+  it('folded: volume buttons on the top edge, one long side button on the right, none on the spine', () => {
+    const b = drawBody(FOLDED, 'portrait');
+    const parts = [...b.svg.querySelectorAll('[data-part="button"] , [data-part="touch-id"], rect[data-part="button"], rect[data-part="touch-id"]')];
+    const boxes = parts.map((p) => (p.tagName === 'g' ? p.querySelector('rect')! : p)).map((r) => ({
+      x: Number(r.getAttribute('x')), y: Number(r.getAttribute('y')), w: Number(r.getAttribute('width')), h: Number(r.getAttribute('height')),
+    }));
+    const top = boxes.filter((r) => r.y < b.screen.y - FOLDED.frame.bezel && r.w > r.h);
+    const right = boxes.filter((r) => r.x > b.screen.x + b.screen.width);
+    const left = boxes.filter((r) => r.x + r.w < b.screen.x - FOLDED.frame.bezel - 8);
+    expect(top).toHaveLength(2);
+    expect(right).toHaveLength(1);
+    expect(right[0].h / b.screen.height).toBeGreaterThan(0.12);
+    expect(left).toHaveLength(0);
+  });
+
+  it('folded, turned: the tight corners turn with the spine to the bottom', () => {
+    const [tl, tr, br, bl] = drawBody(FOLDED, 'landscape').screen.radii!;
+    expect([tl, tr]).toEqual([FOLDED.frame.radius, FOLDED.frame.radius]);
+    expect(br).toBeLessThanOrEqual(2);
+    expect(bl).toBe(br);
+  });
+
+  it('folded: the screen element gets the four corners', () => {
+    const stage = createStage(vi.fn<(a: Action) => void>(), vi.fn());
+    document.body.append(stage.el);
+    stage.update(initialState(FOLDED, 'https://example.com', PREFS), { width: 1200, height: 900 });
+    const r = stage.el.querySelector<HTMLElement>('.screen')!.style.borderRadius.split(' ');
+    expect(r).toHaveLength(4);
+    expect(r[1]).toBe(`${FOLDED.frame.radius}px`);
+    expect(r[0]).not.toBe(r[1]);
   });
 
   it('unfolded: wide like an open book, no visible camera, the fold running top to bottom down the middle', () => {
@@ -75,16 +147,18 @@ describe('iPhone Duo screen UI', () => {
     return stage;
   };
 
-  it('folded: the side column follows Apple’s order: status, then Back and Forward, then More at the foot', () => {
+  it('folded: the side column as Safari draws it: time and one status ring, Back and Bookmarks, New Tab and Tabs at the foot', () => {
     const stage = mk();
     stage.update(initialState(FOLDED, 'https://example.com', PREFS), { width: 1200, height: 900 });
     const rail = stage.el.querySelector<HTMLElement>('.duo-rail')!;
-    const order = [...rail.querySelectorAll('.clock, .sg-battery, [aria-label="Back"], [aria-label="Forward"], [aria-label="More"]')]
-      .map((e) => e.getAttribute('aria-label') ?? (e.classList.contains('clock') ? 'clock' : 'battery'));
-    expect(order).toEqual(['clock', 'battery', 'Back', 'Forward', 'More']);
+    expect(rail.querySelector('.clock')).not.toBeNull();
+    expect(rail.querySelector('.duo-ring')).not.toBeNull(); // Wi-Fi inside a battery ring
+    const labels = [...rail.querySelectorAll('button')].map((b) => b.getAttribute('aria-label'));
+    expect(labels).toEqual(['Back', 'Bookmarks', 'New tab', 'Tabs']);
+    const foot = rail.querySelector('.duo-foot')!;
+    expect([...foot.querySelectorAll('button')].map((b) => b.getAttribute('aria-label'))).toEqual(['New tab', 'Tabs']);
     const spacer = rail.querySelector('.grow')!;
-    expect(spacer.compareDocumentPosition(rail.querySelector('[aria-label="Forward"]')!) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
-    expect(spacer.compareDocumentPosition(rail.querySelector('[aria-label="More"]')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(spacer.compareDocumentPosition(foot) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('folded: a side column with the clock, status icons, Back and More; the address bar below the page', () => {
@@ -94,9 +168,7 @@ describe('iPhone Duo screen UI', () => {
     expect(rail).not.toBeNull();
     expect(rail.classList.contains('left')).toBe(false);
     expect(rail.querySelector('.clock')!.textContent).toMatch(/\d:\d\d/);
-    expect(rail.querySelector('.sg-battery')).not.toBeNull();
     expect(rail.querySelector('[aria-label="Back"]')).not.toBeNull();
-    expect(rail.querySelector('[aria-label="More"]')).not.toBeNull();
     const safari = stage.el.querySelector<HTMLElement>('.safari')!;
     expect(safari.classList.contains('duo')).toBe(true);
     expect(safari.querySelector('.host')!.textContent).toBe('example.com');
@@ -112,12 +184,14 @@ describe('iPhone Duo screen UI', () => {
     expect(stage.frame().style.width).toBe('594px');
   });
 
-  it('unfolded: a status bar and Safari’s bar at the top, no side column', () => {
+  it('unfolded: a status bar on top, Safari’s bar floating at the bottom, no side column', () => {
     const stage = mk();
     stage.update(initialState(OPEN, 'https://example.com', PREFS), { width: 1200, height: 900 });
     expect(stage.el.querySelector('.duo-rail')).toBeNull();
     expect(stage.el.querySelector<HTMLElement>('.status.ios')!.style.height).toBe('49px');
-    expect(stage.el.querySelector('.safari')!.classList.contains('duo-top')).toBe(true);
+    const safari = stage.el.querySelector('.safari')!;
+    expect(safari.classList.contains('duo-open')).toBe(true);
+    expect(safari.classList.contains('compact')).toBe(true);
     expect(stage.frame().style.width).toBe('951px');
     expect(stage.frame().style.height).toBe('620px');
   });

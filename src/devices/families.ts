@@ -5,8 +5,9 @@ const TABLE: Record<FrameFamily, { style: FrameStyle; color: string }> = {
   'iphone-pro': { style: 'island', color: '#a7a29a' },
   iphone: { style: 'island', color: '#2f3135' },
   'iphone-notch': { style: 'notch', color: '#2f3337' },
-  'iphone-duo-folded': { style: 'island', color: '#1f2433' },
-  'iphone-duo-open': { style: 'no-cutout', color: '#1f2433' },
+  // Light titanium, as in the reference frame.
+  'iphone-duo-folded': { style: 'island', color: '#c9c6c0' },
+  'iphone-duo-open': { style: 'no-cutout', color: '#c9c6c0' },
   'iphone-home': { style: 'home-button', color: '#34373c' },
   pixel: { style: 'punch-hole', color: '#3a3b3d' },
   'pixel-hole-left': { style: 'punch-hole', color: '#2c2c2c' },

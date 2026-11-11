@@ -2,10 +2,12 @@
 // or, for a same-origin child, in an ancestor frame's name).
 // Must not reference chrome.*: it runs in the page's own world.
 import { BRIDGE_MARKER, firstConfig, navigatorPlatformFor, parseFrameConfig } from './frameConfig';
+import { keepLinksInFrame } from './links';
 import { installMediaOverride } from './media';
 import { installSchemeSwap, needsSwap } from './scheme';
+import { installScreen } from './screen';
 import { signalTouch } from './touch';
-import { appVersionFor, uaDataFor } from './uaData';
+import { appVersionFor, installUaData, uaDataFor } from './uaData';
 import { installViewportFallback } from './viewport';
 
 function ancestorNames(start: Window): unknown[] {
@@ -53,11 +55,12 @@ function ancestorNames(start: Window): unknown[] {
     define('platform', () => platform);
     define('vendor', () => vendor);
     define('appVersion', () => appVersion);
-    define('userAgentData', () => uaData);
+    installUaData(Navigator.prototype, uaData);
     define('maxTouchPoints', function (this: Navigator) {
       return cfg.ffTouch ? 5 : realTouchPoints ? realTouchPoints.call(this) : 0;
     });
 
+    if (cfg.ffScreen) installScreen(window, cfg.ffPlatform, cfg.ffScreen);
     if (cfg.ffTouch) signalTouch(window);
     // Read the computer's scheme before matchMedia is wrapped. If it changes while the frame is
     // open, reload, so the page is swapped (or not) from the start again.
@@ -69,6 +72,7 @@ function ancestorNames(start: Window): unknown[] {
     installViewportFallback(document);
 
     if (!ownsConfig) return;
+    keepLinksInFrame(document);
 
     const post = (kind: string): void => {
       try {

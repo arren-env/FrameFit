@@ -5,8 +5,8 @@
   "description": "See any page on phone, tablet and desktop screens, inside a device frame.",
   "minimum_chrome_version": "111",
   "action": {
-    "default_title": "FrameFit: toggle device view",
-    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" }
+    "default_title": "FrameFit: show device view",
+    "default_icon": { "16": "icons/icon-16.png", "24": "icons/icon-24.png", "32": "icons/icon-32.png" }
   },
   "commands": {
     "rotate": {

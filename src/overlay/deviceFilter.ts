@@ -32,9 +32,11 @@ function byYearThenName(a: Device, b: Device): number {
   return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
 }
 
+// Name, brand, kind (phone, tablet, desktop, watch) or platform (ios, android, ...); a bare
+// number matches either side of the screen.
 function matches(d: Device, q: string): boolean {
-  if (d.name.toLowerCase().includes(q) || d.brand.toLowerCase().includes(q)) return true;
-  return /^\d+$/.test(q) && d.width === Number(q);
+  if ([d.name, d.brand, d.category, d.platform].some((s) => s.toLowerCase().includes(q))) return true;
+  return /^\d+$/.test(q) && (d.width === Number(q) || d.height === Number(q));
 }
 
 export function groupDevices(all: Device[], opts: { query: string; favourites: string[]; recents: string[] }): Group[] {

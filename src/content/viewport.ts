@@ -8,6 +8,17 @@ export function installViewportFallback(doc: Document): void {
   meta.setAttribute('content', 'width=980');
   meta.setAttribute('data-framefit', 'viewport');
   const parent = doc.head || doc.documentElement;
+  if (!parent) {
+    // Too early: the parser has not made the root element yet. Try again once it has.
+    const Wait = doc.defaultView?.MutationObserver ?? globalThis.MutationObserver;
+    const wait = new Wait(() => {
+      if (!doc.documentElement) return;
+      wait.disconnect();
+      installViewportFallback(doc);
+    });
+    wait.observe(doc, { childList: true });
+    return;
+  }
   parent.insertBefore(meta, parent.firstChild);
   const drop = (): void => {
     if ([...doc.querySelectorAll(named)].some((m) => m !== meta)) meta.remove();

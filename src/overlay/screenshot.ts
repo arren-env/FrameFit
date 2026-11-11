@@ -16,7 +16,7 @@ export interface Box {
 // What a capture needs from the stage, read after the UI is hidden and the scale applied.
 export interface Measured {
   box: Box; // device (frame) or screen (screen) rect, CSS px
-  radius: number; // screen corner radius, CSS px at the current scale
+  radius: number | number[]; // screen corner radius (or four, clockwise from top-left), CSS px at the current scale
   parts: SVGSVGElement[]; // the body and cut-out SVGs, for the frame mask
   view: Size; // the drawing's own size (the SVGs' viewBox)
   viewport: Size; // the window in CSS px; the capture covers exactly this
@@ -105,8 +105,11 @@ export function composeFrame(ctx: Draw, shot: CanvasImageSource, crop: Box, mask
   ctx.globalCompositeOperation = 'source-over';
 }
 
+export const scaleRadius = (r: number | number[], k: number): number | number[] =>
+  Array.isArray(r) ? r.map((v) => v * k) : r * k;
+
 // Screen only: the crop, cut to the screen's rounded rectangle.
-export function composeScreen(ctx: DrawPath, shot: CanvasImageSource, crop: Box, screen: Box, radius: number): void {
+export function composeScreen(ctx: DrawPath, shot: CanvasImageSource, crop: Box, screen: Box, radius: number | number[]): void {
   ctx.drawImage(shot, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height);
   ctx.globalCompositeOperation = 'destination-in';
   ctx.fillStyle = '#000';
@@ -194,7 +197,7 @@ export async function renderShot(kind: ShotKind, dataUrl: string, m: Measured): 
       const mask = await svgImage(maskSvg(m.parts, m.view, out));
       composeFrame(ctx, shot, crop, mask, px);
     } else {
-      composeScreen(ctx, shot, crop, px, m.radius * k);
+      composeScreen(ctx, shot, crop, px, scaleRadius(m.radius, k));
     }
     return await toPng(canvas);
   } finally {

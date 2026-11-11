@@ -6,6 +6,7 @@ export type ToWorker =
   | { type: 'sim/exit'; url: string } // overlay
   | { type: 'sim/go'; action: 'back' | 'forward' | 'reload' } // overlay → relayed to all frames of the tab
   | { type: 'sim/capture' } // overlay → reply CaptureReply
+  | { type: 'sim/open-tab'; url: string } // overlay: open this page in a normal tab beside this one
   | { type: 'frame/am-i-sim' } // frame script → reply AmISimReply
   | { type: 'frame/navigated'; url: string; title: string; top: boolean } // simulated frame only → relayed to frameId 0
   | { type: 'frame/scrolled'; dir: 'up' | 'down'; atTop: boolean } // simulated frame only → relayed to frameId 0

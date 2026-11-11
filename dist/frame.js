@@ -1,4 +1,26 @@
 (function() {
+	// src/content/asks.ts
+	function bufferAsks(win, isAsk) {
+		const pending = /* @__PURE__ */ new Set();
+		let tell = null;
+		const onMessage = (e) => {
+			if (!isAsk(e.data) || e.source === win || !e.source) return;
+			if (tell) tell(e.source);
+			else pending.add(e.source);
+		};
+		win.addEventListener("message", onMessage);
+		return {
+			answer(fn) {
+				tell = fn;
+				for (const source of pending) fn(source);
+				pending.clear();
+			},
+			drop() {
+				win.removeEventListener("message", onMessage);
+				pending.clear();
+			}
+		};
+	}
 	// src/content/frameConfig.ts
 	var BRIDGE_MARKER = "__framefit_bridge__";
 	var PLATFORMS = [
@@ -24,12 +46,15 @@
 		if (typeof o.ffPlatform !== "string" || !PLATFORMS.includes(o.ffPlatform)) return null;
 		if (typeof o.ffTouch !== "boolean") return null;
 		if (o.ffScheme !== "light" && o.ffScheme !== "dark") return null;
-		return {
+		const cfg = {
 			ffUA: o.ffUA,
 			ffPlatform: o.ffPlatform,
 			ffTouch: o.ffTouch,
 			ffScheme: o.ffScheme
 		};
+		const side = (n) => Number.isInteger(n) && n > 0 && n <= 1e4;
+		if (Array.isArray(o.ffScreen) && o.ffScreen.length === 2 && o.ffScreen.every(side)) cfg.ffScreen = [o.ffScreen[0], o.ffScreen[1]];
+		return cfg;
 	}
 	var INHERIT_KIND = "inherit";
 	function encodeInherit(touch) {
@@ -200,6 +225,25 @@
 			}
 		};
 	}
+	// src/content/title.ts
+	function watchTitle(doc, onChange) {
+		let last = doc.title;
+		const obs = new ((doc.defaultView?.MutationObserver) ?? globalThis.MutationObserver)(() => {
+			if (doc.title === last) return;
+			last = doc.title;
+			onChange(last);
+		});
+		const start = () => {
+			if (doc.head) obs.observe(doc.head, {
+				childList: true,
+				subtree: true,
+				characterData: true
+			});
+		};
+		if (doc.head) start();
+		else doc.addEventListener("DOMContentLoaded", start, { once: true });
+		return () => obs.disconnect();
+	}
 	// src/content/touch.ts
 	var EDITABLE = "input,textarea,select,[contenteditable=\"\"],[contenteditable=\"true\"]";
 	var DRAG_THRESHOLD = 5;
@@ -240,7 +284,7 @@
 					isPrimary: true,
 					clientX: ev.clientX,
 					clientY: ev.clientY,
-					button: 0,
+					button: type === "pointermove" ? -1 : 0,
 					buttons: type === "pointerup" ? 0 : 1
 				}));
 			} catch {}
@@ -529,6 +573,15 @@
 			const kind = e.data[BRIDGE_MARKER];
 			if (kind === "ready" || kind === "nav") report();
 		});
+		replyP.then((r) => {
+			if (!r.sim) return;
+			watchTitle(document, (title) => void send({
+				type: "frame/navigated",
+				url: location.href,
+				title,
+				top: true
+			}));
+		});
 		window.addEventListener("scroll", () => {
 			const el = document.scrollingElement;
 			const y = scrollTop();
@@ -553,23 +606,16 @@
 		window.addEventListener("pageshow", report);
 		window.addEventListener("popstate", report);
 		window.addEventListener("hashchange", report);
-		const pending = /* @__PURE__ */ new Set();
-		window.addEventListener("message", (e) => {
-			if (!isAsk(e.data) || e.source === window || !e.source) return;
-			pending.add(e.source);
-		});
+		const asks = bufferAsks(window, isAsk);
 		replyP.then((r) => {
-			if (!r.sim) return;
-			const tell = (source) => {
+			if (!r.sim) {
+				asks.drop();
+				return;
+			}
+			asks.answer((source) => {
 				try {
 					source.postMessage(encodeInherit(r.touch), "*");
 				} catch {}
-			};
-			for (const source of pending) tell(source);
-			pending.clear();
-			window.addEventListener("message", (e) => {
-				if (!isAsk(e.data) || e.source === window || !e.source) return;
-				tell(e.source);
 			});
 			armTouch(touchWanted(role, name, r));
 			hideScrollbars();

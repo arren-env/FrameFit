@@ -1,7 +1,6 @@
 import type { Device } from '../../devices/types';
-import { DUO_RAIL } from '../../sim/geometry';
 import { crease, drawPhone, iphoneNotch, island, type Button } from './phone';
-import { Ctx, darken, el, lens, mix, type Layout, type ScreenRect } from './svg';
+import { Ctx, darken, el, lens, lighten, mix, type Layout, type ScreenRect } from './svg';
 
 // iPhone families. Button positions are typical of each generation, chosen by eye.
 
@@ -107,22 +106,37 @@ export function iphoneHome(c: Ctx, d: Device, s: Size): Layout {
 // Button positions are estimates: Apple's photos show them only partly.
 function duoCamera(c: Ctx, s: ScreenRect): void {
   const g = el('g', { 'data-cutout': 'camera' }, c.over);
-  const cx = s.x + s.width - DUO_RAIL / 2;
-  const cy = s.y + 22;
-  el('circle', { cx, cy, r: 7.2, fill: '#0b0c0f' }, g);
-  lens(g, cx, cy, 6);
+  // A punch-hole 34px across, 50px in from the screen's right edge and 50px down (measured from
+  // the reference mockup at this screen size), inside the side column.
+  const r = DUO_CAMERA_R;
+  const cx = s.x + s.width - 50;
+  const cy = s.y + 50;
+  // A plain black hole with a faint rim, as in the reference: no lens glint.
+  el('circle', { cx, cy, r, fill: '#050506', stroke: '#2a2b2e', 'stroke-width': 1 }, g);
 }
+
+// Folded, the screen's spine-side corners are nearly square and the outer ones round (Apple's
+// renders). Estimates, like the radius itself.
+export const DUO_SPINE_RADIUS = 2;
+export const DUO_CAMERA_R = 17;
+// The hinge on the spine side, outside the glass: Apple's folded size (84.1 x 117.8 mm) needs about
+// 12px more width than the screen and even borders give.
+const DUO_HINGE = 12;
+const SPINE_OUT = 0; // the hinge is flush with the frame (reference mockup)
 
 export function iphoneDuo(c: Ctx, d: Device, s: Size, open: boolean): Layout {
   return drawPhone(c, {
     screen: s,
     radius: d.frame.radius,
+    spineRadius: open ? undefined : DUO_SPINE_RADIUS,
+    spineWidth: open ? 0 : DUO_HINGE,
     bezel: d.frame.bezel,
-    edge: 4,
+    edge: open ? 4 : 3, // folded: a thin silver rim, as in the reference mockup
     finish: 'satin',
     buttons: open
       ? [{ side: 'T', at: 0.62, len: 0.07, part: 'touch-id' }, { side: 'T', at: 0.73, len: 0.045 }, { side: 'T', at: 0.79, len: 0.045 }]
-      : [{ side: 'R', at: 0.16, len: 0.1, part: 'touch-id' }, { side: 'R', at: 0.31, len: 0.065 }, { side: 'R', at: 0.4, len: 0.065 }],
+      // Folded: the volume buttons sit on the top edge, the side button (Touch ID) alone on the right.
+      : [{ side: 'T', at: 0.469, len: 0.115 }, { side: 'T', at: 0.622, len: 0.112 }, { side: 'R', at: 0.26, len: 0.19, part: 'touch-id' }],
     antenna: [0.12, 0.88],
     front(cc, b) {
       if (open) {
@@ -130,12 +144,20 @@ export function iphoneDuo(c: Ctx, d: Device, s: Size, open: boolean): Layout {
         const seam = darken(cc.color, 0.45);
         for (const y of [b.y, b.y + b.h - 4]) el('rect', { x: b.x + b.w / 2 - 0.75, y, width: 1.5, height: 4, fill: seam }, cc.body);
       } else {
-        // The closed spine: a slightly darker rounded edge along the left side of the frame.
-        const inset = b.h * 0.06;
+        // The closed spine: the hinge's rounded metal back, the full height of the left side and a
+        // little proud of it, shaded as a cylinder, with the seam where the halves close.
+        const width = SPINE_OUT + 3 + DUO_HINGE; // ends where the glass begins (edge = 3, then the hinge)
+        const shade = cc.linear('spine', [
+          [0, darken(cc.color, 0.35)], [0.3, lighten(cc.color, 0.55)], [0.55, lighten(cc.color, 0.2)], [1, darken(cc.color, 0.25)],
+        ], [0, 0, 1, 0]);
+        const g = el('g', { 'data-part': 'spine' }, cc.body);
         el('rect', {
-          x: b.x - 1, y: b.y + inset, width: 3, height: b.h - 2 * inset, rx: 1.5,
-          fill: darken(cc.color, 0.3), 'data-part': 'hinge',
-        }, cc.body);
+          x: b.x - SPINE_OUT, y: b.y + 3, width, height: b.h - 6, rx: width / 2,
+          fill: shade, stroke: '#000000', 'stroke-opacity': 0.4, 'stroke-width': 0.6, 'data-part': 'hinge',
+        }, g);
+        el('rect', { x: b.x - SPINE_OUT + width / 2 - 0.4, y: b.y + 10, width: 0.8, height: b.h - 20, fill: darken(cc.color, 0.5), 'fill-opacity': 0.6 }, g);
+        // The seam where the hinge barrel meets the frame: a dark hairline down its inner edge.
+        el('rect', { x: b.x - SPINE_OUT + width - 1.2, y: b.y + 2, width: 1.2, height: b.h - 4, fill: '#000000', 'fill-opacity': 0.55 }, g);
       }
     },
     cutout: open ? (cc, sr) => crease(cc, sr, true) : duoCamera,

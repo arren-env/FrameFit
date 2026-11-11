@@ -15,6 +15,7 @@ function fakeChrome(opts: { session?: Record<string, unknown>; failRegister?: bo
   const registered = new Set<string>();
   const rules = new Map<number, chrome.declarativeNetRequest.Rule>();
   const badge: Record<number, string> = {};
+  const icon: Record<number, string> = {};
   const chromeFake = {
     runtime: { id: 'ext', onMessage: event(), onStartup: event(), onInstalled: event() },
     action: {
@@ -22,6 +23,7 @@ function fakeChrome(opts: { session?: Record<string, unknown>; failRegister?: bo
       setBadgeText: async ({ tabId, text }: { tabId: number; text: string }) => void (badge[tabId] = text),
       setBadgeBackgroundColor: async () => undefined,
       setTitle: async () => undefined,
+      setIcon: async ({ tabId, path }: { tabId: number; path: Record<string, string> }) => void (icon[tabId] = path['16']),
     },
     commands: { onCommand: event() },
     tabs: {
@@ -76,7 +78,7 @@ function fakeChrome(opts: { session?: Record<string, unknown>; failRegister?: bo
       executeScript: async () => [],
     },
   };
-  return { chrome: chromeFake, log, session, registered, rules, badge };
+  return { chrome: chromeFake, log, session, registered, rules, badge, icon };
 }
 
 const settle = async () => {
@@ -107,11 +109,13 @@ describe('service worker wiring', () => {
     expect(f.registered.size).toBe(2);
     expect(f.log.indexOf('register')).toBeGreaterThanOrEqual(0);
     expect(f.log.indexOf('register')).toBeLessThan(f.log.indexOf('reload:7'));
-    expect(f.badge[7]).toBe('ON');
+    expect(f.badge[7]).toBe('');
+    expect(f.icon[7]).toBe('icons/icon-close-16.png');
 
     await click({ id: 7, url: 'https://example.com/' });
     expect(f.registered.size).toBe(0);
     expect(tracked(f)).toEqual([]);
+    expect(f.icon[7]).toBe('icons/icon-16.png');
   });
 
   it('does not reload and leaves nothing on when registering fails', async () => {

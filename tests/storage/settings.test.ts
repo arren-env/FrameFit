@@ -142,13 +142,13 @@ describe('favourites and recents', () => {
 describe('prefs', () => {
   it('returns defaults', async () => {
     const s = createSettings(memStore());
-    expect(await s.getPrefs()).toEqual({ lastDeviceId: null, zoom: 'fit', orientation: 'portrait', scheme: null });
+    expect(await s.getPrefs()).toEqual({ lastDeviceId: null, zoom: 'fit', orientation: 'portrait', scheme: null, frameless: false });
   });
 
   it('setPrefs merges and persists', async () => {
     const s = createSettings(memStore());
     const p = await s.setPrefs({ zoom: 0.5, lastDeviceId: 'x' });
-    expect(p).toEqual({ lastDeviceId: 'x', zoom: 0.5, orientation: 'portrait', scheme: null });
+    expect(p).toEqual({ lastDeviceId: 'x', zoom: 0.5, orientation: 'portrait', scheme: null, frameless: false });
     expect(await s.getPrefs()).toEqual(p);
   });
 });
@@ -168,13 +168,13 @@ describe('corrupted data', () => {
 
   it('bad prefs fields fall back to defaults', async () => {
     const s = createSettings(memStore({ prefs: { zoom: 'banana', theme: 7, orientation: 'sideways' } }));
-    expect(await s.getPrefs()).toEqual({ lastDeviceId: null, zoom: 'fit', orientation: 'portrait', scheme: null });
+    expect(await s.getPrefs()).toEqual({ lastDeviceId: null, zoom: 'fit', orientation: 'portrait', scheme: null, frameless: false });
   });
 
   it('tolerates and drops a stored theme from older versions', async () => {
     const s = createSettings(memStore({ prefs: { theme: 'light', zoom: 0.75, orientation: 'landscape', scheme: null } }));
-    expect(await s.getPrefs()).toEqual({ lastDeviceId: null, zoom: 0.75, orientation: 'landscape', scheme: null });
-    expect(await s.setPrefs({ zoom: 1 })).toEqual({ lastDeviceId: null, zoom: 1, orientation: 'landscape', scheme: null });
+    expect(await s.getPrefs()).toEqual({ lastDeviceId: null, zoom: 0.75, orientation: 'landscape', scheme: null, frameless: false });
+    expect(await s.setPrefs({ zoom: 1 })).toEqual({ lastDeviceId: null, zoom: 1, orientation: 'landscape', scheme: null, frameless: false });
   });
 
   it('clamps numeric zoom', async () => {
@@ -184,7 +184,7 @@ describe('corrupted data', () => {
 
   it('prefs as a non-object gives defaults', async () => {
     const s = createSettings(memStore({ prefs: 'x' }));
-    expect(await s.getPrefs()).toEqual({ lastDeviceId: null, zoom: 'fit', orientation: 'portrait', scheme: null });
+    expect(await s.getPrefs()).toEqual({ lastDeviceId: null, zoom: 'fit', orientation: 'portrait', scheme: null, frameless: false });
   });
 
   it('favourites as an object gives []', async () => {

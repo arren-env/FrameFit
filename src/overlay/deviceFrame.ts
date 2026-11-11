@@ -35,6 +35,6 @@ export function applyBody(deviceEl: HTMLElement, screenEl: HTMLElement, device: 
   screenEl.style.top = `${s.y}px`;
   screenEl.style.width = `${s.width}px`;
   screenEl.style.height = `${s.height}px`;
-  screenEl.style.borderRadius = `${s.radius}px`;
+  screenEl.style.borderRadius = s.radii ? s.radii.map((r) => `${r}px`).join(' ') : `${s.radius}px`;
   return body;
 }

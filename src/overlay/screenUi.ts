@@ -1,6 +1,6 @@
 import type { Device } from '../devices/types';
 import {
-  DUO_BOTTOM, DUO_RAIL, DUO_STATUS, IPADOS_STATUS_BAR, MAC_MENU_BAR, screenUiFor, statusBarFor, uiInsets, type Orientation,
+  DUO_BOTTOM, DUO_RAIL, DUO_STATUS, HOME_STRIP, IPADOS_STATUS_BAR, MAC_MENU_BAR, screenUiFor, statusBarFor, uiInsets, type Orientation,
 } from '../sim/geometry';
 import { normalizeAddress } from '../sim/url';
 import { h, svgIcon } from './dom';
@@ -53,6 +53,36 @@ const MAC_MENUS = ['Chrome', 'File', 'Edit', 'View', 'History', 'Bookmarks', 'Pr
 
 function dateText(): string {
   return new Date().toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+}
+
+// The folded Duo's status glyph: a ring that fills with the battery level, Wi-Fi inside it.
+// FrameFit's own drawing, sized for the 84px column.
+function duoRing(level: number): SVGSVGElement {
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag: string, attrs: Record<string, string | number>, parent: Element): SVGElement => {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+    parent.appendChild(e);
+    return e;
+  };
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'duo-ring');
+  svg.setAttribute('viewBox', '0 0 30 30');
+  svg.setAttribute('width', '30');
+  svg.setAttribute('height', '30');
+  const r = 13;
+  const length = 2 * Math.PI * r;
+  mk('circle', { cx: 15, cy: 15, r, fill: 'none', stroke: 'currentColor', 'stroke-opacity': 0.22, 'stroke-width': 2.4 }, svg);
+  mk('circle', {
+    cx: 15, cy: 15, r, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.4, 'stroke-linecap': 'round',
+    'stroke-dasharray': `${(length * level).toFixed(2)} ${length.toFixed(2)}`, transform: 'rotate(-90 15 15)',
+  }, svg);
+  mk('path', {
+    d: 'M9.6 13.6a7.6 7.6 0 0 1 10.8 0M11.9 16a4.3 4.3 0 0 1 6.2 0',
+    fill: 'none', stroke: 'currentColor', 'stroke-width': 1.9, 'stroke-linecap': 'round',
+  }, svg);
+  mk('circle', { cx: 15, cy: 18.6, r: 1.35, fill: 'currentColor' }, svg);
+  return svg;
 }
 
 export function createScreenUi(
@@ -152,44 +182,76 @@ export function createScreenUi(
     },
   }, [lines, host(), safariReload]);
   const safari = h('div', { class: 'safari' }, [safariBack, pill, safariMore]);
-  const fadeable = [safariBack, safariReload, safariMore];
+  const fadeable: HTMLElement[] = [safariBack, safariReload, safariMore];
   const setCollapsed = (on: boolean): void => {
     collapsed = on;
     for (const el of hosts) el.setAttribute('contenteditable', on ? 'false' : 'true');
     safari.classList.toggle('collapsed', on);
+    legacy.classList.toggle('collapsed', on);
+    legacyRow.toggleAttribute('inert', on);
+    for (const btn of legacyField.querySelectorAll('.reload')) btn.toggleAttribute('inert', on);
     homeInd.classList.toggle('collapsed', on);
     for (const el of fadeable) {
       el.toggleAttribute('inert', on);
       if (on) el.setAttribute('aria-hidden', 'true');
       else el.removeAttribute('aria-hidden');
     }
-    if (on) {
-      pill.setAttribute('role', 'button');
-      pill.setAttribute('tabindex', '0');
-      pill.setAttribute('aria-label', 'Show toolbar');
-    } else {
-      pill.removeAttribute('role');
-      pill.removeAttribute('tabindex');
-      pill.removeAttribute('aria-label');
+    for (const f of [pill, legacyField]) {
+      if (on) {
+        f.setAttribute('role', 'button');
+        f.setAttribute('tabindex', '0');
+        f.setAttribute('aria-label', 'Show toolbar');
+      } else {
+        f.removeAttribute('role');
+        f.removeAttribute('tabindex');
+        f.removeAttribute('aria-label');
+      }
     }
   };
   const homeInd = h('div', { class: 'home-ind', ...hidden });
 
-  // iPhone Duo, folded: the side column on the camera edge, in the order Apple's guidelines and
-  // photos show: the status bar under the camera, primary navigation (Back, Forward) next, then a
-  // gap, and the overflow (More) at the foot. Below the page sits the strip that holds the address
-  // bar. Safari fills both with the page's colour.
-  const duoForward = h('button', {
-    class: 'btn glass', title: 'Forward', 'aria-label': 'Forward', onclick: () => { if (!collapsed) onGo('forward'); },
-  }, [svgIcon([...ICON.forward], 22)]);
+  // iPhone Duo, folded: the side column on the camera edge, as Safari draws it on the device: under
+  // the camera the time and a single status glyph (Wi-Fi inside a battery ring), then Back and
+  // Bookmarks, a gap, and New Tab and Tabs sharing one pill at the foot. Below the page sits the
+  // strip that holds the address bar. Safari fills both with the page's colour. Bookmarks, New Tab
+  // and Tabs are drawn but inert: FrameFit has one page and no bookmarks.
+  const inertBtn = (cls: string, label: string, paths: readonly string[]): HTMLButtonElement =>
+    h('button', { class: cls, title: label, 'aria-label': label, 'aria-disabled': 'true', disabled: true }, [svgIcon([...paths], 22)]);
   const duoRail = h('div', { class: 'duo-rail' }, [
-    h('span', { class: 'duo-status', ...hidden }, [clock(), h('span', { class: 'icons' }, [iosWifi(15), iosBattery(15, IOS_BATTERY)])]),
+    h('span', { class: 'duo-status', ...hidden }, [clock(), duoRing(IOS_BATTERY)]),
     back('btn glass'),
-    duoForward,
+    inertBtn('btn glass', 'Bookmarks', ICON.book),
     h('span', { class: 'grow' }),
-    more('btn glass', ICON.more),
+    h('div', { class: 'duo-foot glass' }, [inertBtn('btn', 'New tab', ICON.plus), inertBtn('btn', 'Tabs', ICON.tabs)]),
   ]);
   const duoBase = h('div', { class: 'duo-base', ...hidden });
+
+  // Safari on iOS 15-18, for iPhones Apple left on an older iOS: a solid bar at the foot, the
+  // address field (the "AA" page menu, the host, Reload) over Back, Forward, Share, Bookmarks and
+  // Tabs. Landscape lays the same controls in one row along the top. Share, Bookmarks and Tabs
+  // are drawn but inert, like More on the floating bar. A tap on the shrunk bar expands it.
+  const inert = (label: string, paths: readonly string[]): HTMLButtonElement =>
+    h('button', { class: 'tb', title: label, 'aria-label': label, 'aria-disabled': 'true', disabled: true }, [svgIcon([...paths], 22)]);
+  const legacyField = h('div', {
+    class: 'field',
+    onclick: expand,
+    onkeydown: (e: KeyboardEvent) => {
+      if (collapsed && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        expand();
+      }
+    },
+  }, [h('span', { class: 'aa', ...hidden }, [h('small', { text: 'A' }), document.createTextNode('A')]), host(), reload(15)]);
+  const legacyRow = h('div', { class: 'lrow' }, [
+    back('tb'),
+    h('button', { class: 'tb', title: 'Forward', 'aria-label': 'Forward', onclick: () => { if (!collapsed) onGo('forward'); } }, [
+      svgIcon([...ICON.forward], 22),
+    ]),
+    inert('Share', ICON.share),
+    inert('Bookmarks', ICON.book),
+    inert('Tabs', ICON.tabs),
+  ]);
+  const legacy = h('div', { class: 'legacy' }, [legacyField, legacyRow]);
 
   // Chrome top bar and gesture bar (Android). The gesture pill doubles as Back, like the system
   // back gesture; the omnibox carries Reload. Landscape has no gesture bar, so the Chrome bar
@@ -233,7 +295,7 @@ export function createScreenUi(
   };
 
   return {
-    all: [iosStatus, ipadStatus, pixelStatus, samsungStatus, safari, homeInd, chrome, gesture, ipadBar, menubar, duoRail, duoBase],
+    all: [iosStatus, ipadStatus, pixelStatus, samsungStatus, safari, legacy, homeInd, chrome, gesture, ipadBar, menubar, duoRail, duoBase],
     layout(device, o, hostText, barsCollapsed = false, pageUrl = '') {
       for (const el of hosts) {
         el.dataset.host = hostText;
@@ -243,26 +305,42 @@ export function createScreenUi(
       const ui = screenUiFor(device);
       const portrait = o === 'portrait';
       const out: ScreenUiLayout = { top: [], bottom: [], overlay: [] };
-      setCollapsed(barsCollapsed && (ui === 'ios' || ui === 'ios-home' || ui === 'ios-duo'));
+      setCollapsed(barsCollapsed && (ui === 'ios' || ui === 'ios-home' || ui === 'ios-legacy' || ui === 'ios-duo'));
       // Android Chrome's toolbar slides away whole; while it is away its controls are out of reach.
       const chromeAway = barsCollapsed && ui === 'android';
       chrome.classList.toggle('collapsed', chromeAway);
       chrome.toggleAttribute('inert', chromeAway);
       if (chromeAway) chrome.setAttribute('aria-hidden', 'true');
       else chrome.removeAttribute('aria-hidden');
-      safari.classList.toggle('compact', !portrait && ui !== 'ios-duo');
+      // The unfolded Duo is wide like a landscape iPhone, so it gets the same short, centred bar.
+      const duoOpen = ui === 'ios-duo' && device.frame.family !== 'iphone-duo-folded';
+      safari.classList.toggle('compact', (!portrait && ui !== 'ios-duo') || duoOpen);
       // The iPhone Duo moves Safari's bar; any other device gets it back where iOS puts it.
-      safari.classList.remove('duo', 'duo-top');
+      safari.classList.remove('duo', 'duo-open');
       safari.style.left = '';
       safari.style.right = '';
       homeInd.style.marginLeft = '';
-      iosStatus.classList.toggle('home', ui === 'ios-home');
+      const homeButton = device.frame.style === 'home-button';
+      iosStatus.classList.toggle('home', ui === 'ios-home' || (ui === 'ios-legacy' && homeButton));
       chromeBack.hidden = portrait;
       chromeForward.hidden = portrait;
       if (ui === 'ios' || ui === 'ios-home') {
         if (portrait) out.top.push(sized(iosStatus, uiInsets(device, o).top, ui === 'ios' ? 17 : 15));
         out.overlay.push(safari);
         if (ui === 'ios' && portrait) out.overlay.push(homeInd);
+      } else if (ui === 'ios-legacy') {
+        // In flow: the page ends where the bar starts. Its height is the inset the page gives up.
+        const ins = uiInsets(device, o, barsCollapsed);
+        legacy.classList.toggle('land', !portrait);
+        legacy.style.height = `${portrait ? ins.bottom : ins.top}px`;
+        legacy.style.paddingBottom = portrait && !homeButton ? `${HOME_STRIP}px` : '';
+        if (portrait) {
+          out.top.push(sized(iosStatus, statusBarFor(device), homeButton ? 15 : 17));
+          out.bottom.push(legacy);
+          if (!homeButton) out.overlay.push(homeInd);
+        } else {
+          out.top.push(legacy);
+        }
       } else if (ui === 'ios-duo') {
         if (device.frame.family === 'iphone-duo-folded') {
           const clear = `${DUO_RAIL + 12}px`;
@@ -275,7 +353,9 @@ export function createScreenUi(
           out.bottom.push(sized(duoBase, DUO_BOTTOM, 15));
           out.overlay.push(duoRail, safari, homeInd);
         } else {
-          safari.classList.add('duo-top');
+          // Unfolded: the status bar on top and Safari's floating bar at the foot, within thumb
+          // reach, as on every other iPhone. The page runs under it (WebKit's viewport table).
+          safari.classList.add('duo-open');
           out.top.push(sized(iosStatus, DUO_STATUS, 17));
           out.overlay.push(safari, homeInd);
         }

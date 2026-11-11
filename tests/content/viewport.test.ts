@@ -10,6 +10,15 @@ describe('installViewportFallback', () => {
     expect(meta?.getAttribute('content')).toBe('width=980');
   });
 
+  it('waits for the root element when the document has none yet', async () => {
+    const doc = document.implementation.createHTMLDocument('');
+    doc.documentElement.remove();
+    expect(() => installViewportFallback(doc)).not.toThrow();
+    doc.appendChild(doc.createElement('html')).appendChild(doc.createElement('head'));
+    await Promise.resolve();
+    expect(doc.querySelector('meta[data-framefit="viewport"]')?.getAttribute('content')).toBe('width=980');
+  });
+
   it('does nothing when the page already has a viewport', () => {
     document.head.innerHTML = '<meta name="viewport" content="width=device-width">';
     installViewportFallback(document);

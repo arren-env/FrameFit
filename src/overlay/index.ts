@@ -9,6 +9,8 @@ import type { Size } from '../sim/geometry';
 import { h, sheet } from './dom';
 import { createCloser, recheckOnRestore, safeSend, stopThenTakeOver } from './runtime';
 import { overlayKeyHandler } from './keys';
+import { outsideClick } from './outside';
+import { createNavBar, NAV_SPACE, needsNavBar } from './navBar';
 import { initialState, reduce, type Action, type SimState } from './state';
 import { createStage } from './stage';
 import { CSS, STAGE_BG } from './styles';
@@ -61,6 +63,7 @@ async function main(): Promise<void> {
       void settings.setPrefs({ zoom: state.zoom, orientation: state.orientation }).catch(() => undefined);
     }
     if (state.scheme !== prev.scheme) void settings.setPrefs({ scheme: state.scheme }).catch(() => undefined);
+    if (state.frameless !== prev.frameless) void settings.setPrefs({ frameless: state.frameless }).catch(() => undefined);
   };
 
   const dispatch = (a: Action): void => {
@@ -81,7 +84,13 @@ async function main(): Promise<void> {
   };
 
   const stage = createStage(dispatch, (action) => void safeSend({ type: 'sim/go', action }), onClose);
-  const toolbar = createToolbar(dispatch, onClose, (choice, hiRes) => shoot(choice, hiRes));
+  const navBar = createNavBar(dispatch, (action) => void safeSend({ type: 'sim/go', action }));
+  const toolbar = createToolbar(
+    dispatch,
+    onClose,
+    (choice, hiRes) => shoot(choice, hiRes),
+    () => void safeSend({ type: 'sim/open-tab', url: state.url }),
+  );
 
   const catalogue = validateCatalogue(devicesJson).devices;
   const panel = createPanel({
@@ -93,7 +102,11 @@ async function main(): Promise<void> {
   });
 
   function render(): void {
-    const available: Size = { width: window.innerWidth - TOOLBAR_SPACE, height: window.innerHeight };
+    // Devices with no browser of their own get the address bar on top; the device fits below it.
+    const nav = needsNavBar(state.device) ? NAV_SPACE : 0;
+    stage.el.style.paddingTop = nav ? `${nav}px` : '';
+    const available: Size = { width: window.innerWidth - TOOLBAR_SPACE, height: window.innerHeight - nav };
+    navBar.update(state);
     stage.update(state, available);
     toolbar.update(state);
     panel.update(state).catch(() => toast('Could not load your devices.'));
@@ -112,12 +125,12 @@ async function main(): Promise<void> {
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), 3200);
   };
-  root.append(stage.el, toolbar.el, panel.el, toastEl);
+  root.append(stage.el, navBar.el, toolbar.el, panel.el, toastEl);
 
   // Screenshots: the page never sees the image, and the download anchor stays in the closed root.
   const shooter = createShooter({
     stage,
-    hide: [toolbar.el, panel.el, toastEl],
+    hide: [navBar.el, toolbar.el, panel.el, toastEl],
     rerender: render,
     current: () => ({ deviceId: state.device.id, host: state.host }),
     toast,
@@ -138,15 +151,10 @@ async function main(): Promise<void> {
   }
 
   window.addEventListener('resize', render);
-  // Clicking outside the panel closes it. The Devices button toggles on its own.
+  // Clicking outside the panel or a popover closes it (outside.ts says what counts as inside).
   // Listen on the shadow root: a closed root hides its nodes from composedPath() seen at window level.
   root.addEventListener('pointerdown', (e) => {
-    if (!state.panelOpen) return;
-    const path = e.composedPath();
-    const inside = path.some(
-      (n) => n === panel.el || (n instanceof Element && (n.classList.contains('dlg') || n.classList.contains('scrim') || n.getAttribute('aria-label') === 'Devices')),
-    );
-    if (!inside) dispatch({ type: 'close-panel' });
+    for (const a of outsideClick(state, e.composedPath(), { panel: panel.el, toolbar: toolbar.el })) dispatch(a);
   });
   // Clicking into the framed page closes the panel and any popover.
   watchFrameFocus(window, host, root, () => {
@@ -185,6 +193,7 @@ async function main(): Promise<void> {
         return;
       }
       if (msg?.type !== 'frame/navigated' || !msg.top) return;
+      stage.pageArrived();
       dispatch({ type: 'frame-navigated', url: msg.url });
       if (msg.title) document.title = msg.title;
     });

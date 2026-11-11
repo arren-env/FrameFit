@@ -78,4 +78,4 @@ export interface Device {
 export type ValidationResult = { ok: true; device: Device } | { ok: false; errors: string[] };
 
 // Which platform chrome (status bar, browser bars, gesture bar) is drawn inside the screen.
-export type ScreenUi = 'ios' | 'ios-home' | 'ios-duo' | 'ipados' | 'android' | 'none';
+export type ScreenUi = 'ios' | 'ios-home' | 'ios-legacy' | 'ios-duo' | 'ipados' | 'android' | 'none';

@@ -19,6 +19,7 @@ export interface SimState {
   pageColor: string | null; // the page's theme colour as the frame reported it; null until it does
   pageSource: ThemeSource | null; // where pageColor came from: a theme-color meta or the background
   scheme: Scheme; // the device's light or dark appearance, which the page's prefers-color-scheme follows
+  frameless: boolean; // only the page's viewport is shown, without the drawn device
 }
 
 export type Popover = 'info' | 'zoom' | 'shot';
@@ -31,6 +32,7 @@ export type Action =
   | { type: 'frame-navigated'; url: string }
   | { type: 'reload-frame' }
   | { type: 'toggle-scheme' }
+  | { type: 'toggle-frame' }
   | { type: 'bars-collapse' }
   | { type: 'bars-expand' }
   | { type: 'page-theme'; color: string; source: ThemeSource }
@@ -62,6 +64,7 @@ export function initialState(device: Device, url: string, prefs: Prefs, computer
     pageColor: null,
     pageSource: null,
     scheme: prefs.scheme ?? (computerDark ? 'dark' : 'light'),
+    frameless: prefs.frameless ?? false,
   };
 }
 
@@ -103,6 +106,8 @@ export function reduce(s: SimState, a: Action): SimState {
         pageColor: null,
         pageSource: null,
       };
+    case 'toggle-frame':
+      return { ...s, frameless: !s.frameless };
     case 'bars-collapse':
       return s.barsCollapsed ? s : { ...s, barsCollapsed: true };
     case 'bars-expand':

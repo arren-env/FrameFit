@@ -24,6 +24,7 @@ const simMessages: Record<string, unknown> = {
   'sim/apply-device': { type: 'sim/apply-device', device },
   'sim/exit': { type: 'sim/exit', url: 'https://example.com/a' },
   'sim/go': { type: 'sim/go', action: 'back' },
+  'sim/open-tab': { type: 'sim/open-tab', url: 'https://a.test/' },
 };
 
 describe('route', () => {
@@ -104,6 +105,14 @@ describe('route', () => {
   it('sim/exit carries a string url only', () => {
     expect(route({ type: 'sim/exit', url: 'https://a.test/' }, TOP, entry)).toEqual({ kind: 'exit', url: 'https://a.test/' });
     expect(route({ type: 'sim/exit', url: 7 }, TOP, entry)).toEqual({ kind: 'exit' });
+  });
+
+  it('sim/open-tab opens only an http(s) page', () => {
+    expect(route({ type: 'sim/open-tab', url: 'https://a.test/x' }, TOP, entry)).toEqual({ kind: 'open-tab', url: 'https://a.test/x' });
+    expect(route({ type: 'sim/open-tab', url: 'http://localhost:3000/' }, TOP, entry)).toEqual({ kind: 'open-tab', url: 'http://localhost:3000/' });
+    for (const url of ['javascript:alert(1)', 'chrome://settings', 'file:///c:/x', 7, undefined]) {
+      expect(route({ type: 'sim/open-tab', url }, TOP, entry), String(url)).toEqual(IGNORE);
+    }
   });
 
   it('sim/go is rebuilt and checks the action', () => {

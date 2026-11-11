@@ -6,6 +6,7 @@ export interface FrameConfig {
   ffPlatform: Platform;
   ffTouch: boolean;
   ffScheme: Scheme; // the light or dark appearance chosen in the toolbar
+  ffScreen?: [number, number]; // the device's screen, CSS px, portrait (desktops: as sold)
 }
 
 export const BRIDGE_MARKER = '__framefit_bridge__';
@@ -13,7 +14,7 @@ export const BRIDGE_MARKER = '__framefit_bridge__';
 const PLATFORMS: readonly Platform[] = ['ios', 'ipados', 'android', 'macos', 'windows', 'wearos', 'watchos'];
 
 export function encodeFrameConfig(c: FrameConfig): string {
-  return JSON.stringify({ ffUA: c.ffUA, ffPlatform: c.ffPlatform, ffTouch: c.ffTouch, ffScheme: c.ffScheme });
+  return JSON.stringify({ ffUA: c.ffUA, ffPlatform: c.ffPlatform, ffTouch: c.ffTouch, ffScheme: c.ffScheme, ffScreen: c.ffScreen });
 }
 
 export function firstConfig(names: readonly unknown[]): FrameConfig | null {
@@ -38,7 +39,12 @@ export function parseFrameConfig(name: unknown): FrameConfig | null {
   if (typeof o.ffPlatform !== 'string' || !PLATFORMS.includes(o.ffPlatform as Platform)) return null;
   if (typeof o.ffTouch !== 'boolean') return null;
   if (o.ffScheme !== 'light' && o.ffScheme !== 'dark') return null;
-  return { ffUA: o.ffUA, ffPlatform: o.ffPlatform as Platform, ffTouch: o.ffTouch, ffScheme: o.ffScheme };
+  const cfg: FrameConfig = { ffUA: o.ffUA, ffPlatform: o.ffPlatform as Platform, ffTouch: o.ffTouch, ffScheme: o.ffScheme };
+  const side = (n: unknown): boolean => Number.isInteger(n) && (n as number) > 0 && (n as number) <= 10000;
+  if (Array.isArray(o.ffScreen) && o.ffScreen.length === 2 && o.ffScreen.every(side)) {
+    cfg.ffScreen = [o.ffScreen[0] as number, o.ffScreen[1] as number];
+  }
+  return cfg;
 }
 
 export const INHERIT_KIND = 'inherit';

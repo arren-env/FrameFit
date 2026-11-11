@@ -12,13 +12,24 @@ import { route, type RouteSender } from './route';
 
 const SESSION_KEY = 'ff';
 const HIDE_CSS = 'html{visibility:hidden!important}';
-const BADGE_ON = '#2f8cf0';
 const BADGE_NO = '#a33b32';
 
 async function paintBadge(tabId: number, text: string): Promise<void> {
   try {
     await chrome.action.setBadgeText({ tabId, text });
-    await chrome.action.setBadgeBackgroundColor({ tabId, color: text === '!' ? BADGE_NO : BADGE_ON });
+    await chrome.action.setBadgeBackgroundColor({ tabId, color: BADGE_NO });
+  } catch {
+    /* tab already gone */
+  }
+}
+
+const iconSet = (name: string): Record<string, string> =>
+  Object.fromEntries([16, 24, 32].map((n) => [String(n), `icons/${name}-${n}.png`]));
+
+// While device view is on, the toolbar button wears a red cross: clicking it closes the view.
+async function paintIcon(tabId: number, on: boolean): Promise<void> {
+  try {
+    await chrome.action.setIcon({ tabId, path: iconSet(on ? 'icon-close' : 'icon') });
   } catch {
     /* tab already gone */
   }
@@ -93,9 +104,10 @@ async function leave(tabId: number, entry: TabEntry, messageUrl?: string): Promi
   await disable(deps, tabId);
   await syncScripts();
   await paintBadge(tabId, '');
+  await paintIcon(tabId, false);
   await unhidePage(tabId);
   try {
-    await chrome.action.setTitle({ tabId, title: 'FrameFit: toggle device view' });
+    await chrome.action.setTitle({ tabId, title: 'FrameFit: show device view' });
   } catch {
     /* tab already gone */
   }
@@ -123,9 +135,10 @@ async function toggle(tab: chrome.tabs.Tab): Promise<void> {
       await forget(tab.id);
       throw e;
     }
-    await paintBadge(tab.id, 'ON');
+    await paintBadge(tab.id, '');
+    await paintIcon(tab.id, true);
     try {
-      await chrome.action.setTitle({ tabId: tab.id, title: 'FrameFit: device view is on' });
+      await chrome.action.setTitle({ tabId: tab.id, title: 'FrameFit: close device view' });
     } catch {
       /* ignore */
     }
@@ -240,6 +253,12 @@ async function handle(
       return undefined;
     case 'capture':
       return capture(tabId, r.windowId);
+    case 'open-tab': {
+      // Beside this tab and in front: the point is to inspect the page with DevTools at once.
+      const here = await chrome.tabs.get(tabId).catch(() => null);
+      await chrome.tabs.create({ url: r.url, ...(here ? { index: here.index + 1, windowId: here.windowId } : {}) }).catch(() => undefined);
+      return undefined;
+    }
   }
 }
 

@@ -100,8 +100,13 @@ export function drawBody(device: Device, o: Orientation): BodyDrawing {
   const extent: Extent = turn
     ? { left: portraitExtent.top, right: portraitExtent.bottom, top: portraitExtent.right, bottom: portraitExtent.left }
     : portraitExtent;
+  // Turned a quarter anticlockwise, each corner moves one place back: the portrait top-right
+  // becomes the top-left, and so on.
   const screen: ScreenRect = turn
-    ? { x: ps.y, y: p.width - ps.x - ps.width, width: ps.height, height: ps.width, radius: ps.radius }
+    ? {
+      x: ps.y, y: p.width - ps.x - ps.width, width: ps.height, height: ps.width, radius: ps.radius,
+      ...(ps.radii ? { radii: [ps.radii[1], ps.radii[2], ps.radii[3], ps.radii[0]] as ScreenRect['radii'] } : {}),
+    }
     : ps;
   return {
     svg: root('body', width, height, c.bodyDefs, c.body, transform),

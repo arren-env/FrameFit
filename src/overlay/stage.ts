@@ -14,6 +14,10 @@ import type { Action, SimState } from './state';
 export const IFRAME_SANDBOX =
   'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads allow-presentation allow-pointer-lock';
 
+// How long an unreadable frame has, after its load event, for its content script to report in
+// before it counts as Chrome's error page (see watchLoad).
+export const LOAD_GRACE_MS = 3000;
+
 const ALLOW_FEATURES = ['geolocation', 'camera', 'microphone', 'clipboard-write', 'fullscreen'];
 
 // Pins powerful features to one origin. A later navigation inside the frame does not inherit them.
@@ -58,7 +62,7 @@ export interface ShotParts {
   screen: HTMLElement;
   svgs: SVGSVGElement[]; // body, then cut-outs
   view: Size; // the drawing's unscaled size
-  radius: number; // screen corner radius, unscaled
+  radius: number | number[]; // screen corner radius, or four clockwise from top-left; unscaled
 }
 
 export interface StageHandle {
@@ -69,6 +73,7 @@ export interface StageHandle {
   scale(): number;
   bodySize(): Size;
   shotParts(): ShotParts;
+  pageArrived(): void; // the framed page's content script reported in (frame/navigated)
 }
 
 export function createStage(
@@ -97,6 +102,8 @@ export function createStage(
   let lastBars: boolean | null = null; // Android toolbar state last drawn; null off Android
   let lastScale = 1;
   let lastBody: BodyDrawing | null = null;
+  let frameless = false;
+  let lastView: Size = { width: 0, height: 0 };
 
   const pulse = (el: HTMLElement, cls: string): void => {
     el.classList.remove(cls);
@@ -126,14 +133,25 @@ export function createStage(
     lastBars = s.barsCollapsed;
   }
 
+  // A readable location is a same-origin page or, recognisably, an error page. An unreadable one
+  // is either a healthy cross-origin page or Chrome's error page, which is opaque too: wait for
+  // the page's content script to report in (every real http(s) page does, after its load), and
+  // show the banner only if it never does. A late report hides it again.
+  let arrived = true;
+  let loadWait = 0;
   function watchLoad(frame: HTMLIFrameElement): void {
     fail.hidden = true;
     frame.addEventListener('load', () => {
+      window.clearTimeout(loadWait);
       let href = '';
       try {
         href = frame.contentWindow?.location.href ?? '';
       } catch {
         fail.hidden = true;
+        arrived = false;
+        loadWait = window.setTimeout(() => {
+          if (!arrived) fail.hidden = false;
+        }, LOAD_GRACE_MS);
         return;
       }
       fail.hidden = !frameLooksFailed(href);
@@ -144,7 +162,10 @@ export function createStage(
   // Attach only the platform UI this device needs. Elements move only when the set changes, so
   // the iframe is never reloaded and a focused control keeps focus across updates.
   function placeUi(s: SimState): void {
-    const l = ui.layout(s.device, s.orientation, s.host, s.barsCollapsed, s.url);
+    // Frameless shows the page alone: no status bar, browser bars or home indicator.
+    const l = frameless
+      ? { top: [], bottom: [], overlay: [] }
+      : ui.layout(s.device, s.orientation, s.host, s.barsCollapsed, s.url);
     const key = [l.top, l.bottom, l.overlay].map((g) => g.map((e) => ui.all.indexOf(e)).join(',')).join('|');
     if (key === uiKey) return;
     uiKey = key;
@@ -168,6 +189,7 @@ export function createStage(
     // The page reads this at document start, so it must be in place before the iframe is attached.
     f.name = encodeFrameConfig({
       ffUA: s.device.userAgent,
+      ffScreen: [s.device.width, s.device.height],
       ffPlatform: s.device.platform,
       ffTouch: isTouchDevice(s.device),
       ffScheme: s.scheme,
@@ -183,27 +205,46 @@ export function createStage(
       forced = scale;
     },
     scale: () => lastScale,
-    bodySize: () => (lastBody ? { width: lastBody.width, height: lastBody.height } : { width: 0, height: 0 }),
+    pageArrived() {
+      arrived = true;
+      window.clearTimeout(loadWait);
+      fail.hidden = true;
+    },
+    bodySize: () => (frameless ? lastView : lastBody ? { width: lastBody.width, height: lastBody.height } : { width: 0, height: 0 }),
     shotParts() {
+      if (frameless) return { device, screen, svgs: [], view: lastView, radius: 0 };
       const b = lastBody;
       return {
         device,
         screen,
         svgs: b ? [b.svg, b.overlay] : [],
         view: b ? { width: b.width, height: b.height } : { width: 0, height: 0 },
-        radius: b ? b.screen.radius : 0,
+        radius: b ? (b.screen.radii ?? b.screen.radius) : 0,
       };
     },
     update(s, available) {
-      // The device element is sized to the drawn body (buttons, base, stand and bands included).
-      const body = applyBody(device, screen, s.device, s.orientation);
-      const total = { width: body.width, height: body.height };
+      const vp = pageViewport(s.device, s.orientation, s.barsCollapsed);
+      // The device element is sized to the drawn body (buttons, base, stand and bands included);
+      // frameless, to the page's viewport alone, with the body hidden and the screen at its origin.
+      frameless = s.frameless;
+      device.classList.toggle('frameless', frameless);
+      let total: Size;
+      if (frameless) {
+        total = vp;
+        device.style.width = `${vp.width}px`;
+        device.style.height = `${vp.height}px`;
+        Object.assign(screen.style, { left: '0px', top: '0px', width: `${vp.width}px`, height: `${vp.height}px`, borderRadius: '0px' });
+      } else {
+        const body = applyBody(device, screen, s.device, s.orientation);
+        total = { width: body.width, height: body.height };
+        lastBody = body;
+      }
       // Fit with the shadow's reach on every side, so Fit mode never clips it.
       const reach = BODY_SHADOW.y + BODY_SHADOW.blur;
       const fitBox = { width: total.width + 2 * reach, height: total.height + 2 * reach };
       const scale = forced ?? (s.zoom === 'fit' ? fitScale(fitBox, available) : clampZoom(s.zoom));
       lastScale = scale;
-      lastBody = body;
+      lastView = total;
       fit.style.width = `${total.width * scale}px`;
       fit.style.height = `${total.height * scale}px`;
       device.style.transform = `scale(${scale})`;
@@ -230,10 +271,9 @@ export function createStage(
       }
       // Side safe areas (iPhone landscape): the screen's padding keeps the bars and the page
       // clear of the cut-out; absolutely placed UI (Safari's floating bar) is centred as before.
-      const ins = uiInsets(s.device, s.orientation);
+      const ins = frameless ? { left: 0, right: 0 } : uiInsets(s.device, s.orientation);
       screen.style.paddingLeft = `${ins.left}px`;
       screen.style.paddingRight = `${ins.right}px`;
-      const vp = pageViewport(s.device, s.orientation, s.barsCollapsed);
       iframe.style.width = `${vp.width}px`;
       iframe.style.height = `${vp.height}px`;
       applyPageTheme(screen, s.pageColor, s.pageSource, screenUiFor(s.device));

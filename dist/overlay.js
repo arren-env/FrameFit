@@ -15,11 +15,11 @@
 		},
 		"iphone-duo-folded": {
 			style: "island",
-			color: "#1f2433"
+			color: "#c9c6c0"
 		},
 		"iphone-duo-open": {
 			style: "no-cutout",
-			color: "#1f2433"
+			color: "#c9c6c0"
 		},
 		"iphone-home": {
 			style: "home-button",
@@ -305,7 +305,7 @@
 		};
 	}
 	// src/devices/devices.json
-	var devices_default = /*#__PURE__*/ JSON.parse("[{\"id\":\"iphone-15-pro\",\"name\":\"iPhone 15 Pro\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":393,\"height\":852,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#a7a29a\",\"radius\":55,\"bezel\":7,\"statusBar\":54},\"year\":2023,\"source\":\"https://raw.githubusercontent.com/ChromeDevTools/devtools-frontend/main/front_end/models/emulation/EmulatedDevices.ts\"},{\"id\":\"pixel-7\",\"name\":\"Pixel 7\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":915,\"pixelRatio\":2.625,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel\",\"color\":\"#3a3b3d\",\"radius\":40,\"bezel\":9,\"statusBar\":36},\"year\":2022,\"source\":\"https://raw.githubusercontent.com/ChromeDevTools/devtools-frontend/main/front_end/models/emulation/EmulatedDevices.ts\"},{\"id\":\"iphone-se\",\"name\":\"iPhone SE\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":375,\"height\":667,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-home\",\"color\":\"#34373c\",\"radius\":0,\"bezel\":22,\"statusBar\":20},\"year\":2022,\"source\":\"https://raw.githubusercontent.com/ChromeDevTools/devtools-frontend/main/front_end/models/emulation/EmulatedDevices.ts\"},{\"id\":\"ipad-pro-13\",\"name\":\"iPad Pro 13-inch\",\"brand\":\"Apple\",\"category\":\"tablet\",\"platform\":\"ipados\",\"width\":1032,\"height\":1376,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPad; CPU OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"ipad-pro\",\"color\":\"#2e2e30\",\"radius\":18,\"bezel\":16,\"statusBar\":24},\"year\":2024,\"source\":\"https://raw.githubusercontent.com/ChromeDevTools/devtools-frontend/main/front_end/models/emulation/EmulatedDevices.ts\"},{\"id\":\"laptop-hidpi\",\"name\":\"Laptop (HiDPI)\",\"brand\":\"Generic\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":1440,\"height\":900,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15\",\"frame\":{\"family\":\"laptop\",\"color\":\"#c9cacc\",\"radius\":6,\"bezel\":14,\"statusBar\":0},\"source\":\"https://raw.githubusercontent.com/ChromeDevTools/devtools-frontend/main/front_end/models/emulation/EmulatedDevices.ts\"},{\"id\":\"monitor-full-hd\",\"name\":\"Monitor (Full HD)\",\"brand\":\"Generic\",\"category\":\"desktop\",\"platform\":\"windows\",\"width\":1920,\"height\":1080,\"pixelRatio\":1,\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\",\"frame\":{\"family\":\"monitor\",\"color\":\"#2a2a2c\",\"radius\":4,\"bezel\":10,\"statusBar\":0},\"source\":\"https://gs.statcounter.com/screen-resolution-stats/desktop/worldwide\"},{\"id\":\"iphone-duo-folded\",\"name\":\"iPhone Duo (folded)\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":466,\"height\":678,\"pixelRatio\":3,\"frame\":{\"family\":\"iphone-duo-folded\",\"color\":\"#1f2433\",\"radius\":44,\"bezel\":6,\"statusBar\":49},\"year\":2026,\"source\":\"https://www.apple.com/iphone-duo/specs/\",\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\"},{\"id\":\"iphone-duo-unfolded\",\"name\":\"iPhone Duo (unfolded)\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":951,\"height\":669,\"pixelRatio\":3,\"frame\":{\"family\":\"iphone-duo-open\",\"color\":\"#1f2433\",\"radius\":40,\"bezel\":6,\"statusBar\":49},\"year\":2026,\"source\":\"https://www.apple.com/iphone-duo/specs/\",\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\"},{\"id\":\"iphone-18-pro-max\",\"name\":\"iPhone 18 Pro Max\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":440,\"height\":956,\"pixelRatio\":3,\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#5a2a33\",\"radius\":62,\"bezel\":6,\"statusBar\":54},\"year\":2026,\"source\":\"https://www.apple.com/iphone-18-pro/specs/\",\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\"},{\"id\":\"iphone-18-pro\",\"name\":\"iPhone 18 Pro\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":402,\"height\":874,\"pixelRatio\":3,\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#c8d6de\",\"radius\":62,\"bezel\":6,\"statusBar\":54},\"year\":2026,\"source\":\"https://www.apple.com/iphone-18-pro/specs/\",\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\"},{\"id\":\"iphone-17-pro-max\",\"name\":\"iPhone 17 Pro Max\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":440,\"height\":956,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#3a4a63\",\"radius\":62,\"bezel\":6,\"statusBar\":54},\"year\":2025,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-17-pro\",\"name\":\"iPhone 17 Pro\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":402,\"height\":874,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#d3d5d7\",\"radius\":62,\"bezel\":6,\"statusBar\":54},\"year\":2025,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-air\",\"name\":\"iPhone Air\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":420,\"height\":912,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone\",\"color\":\"#c9d6e2\",\"radius\":62,\"bezel\":7,\"statusBar\":54},\"year\":2025,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-17\",\"name\":\"iPhone 17\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":402,\"height\":874,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone\",\"color\":\"#bcaed3\",\"radius\":62,\"bezel\":7,\"statusBar\":54},\"year\":2025,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-16-pro-max\",\"name\":\"iPhone 16 Pro Max\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":440,\"height\":956,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#bfa892\",\"radius\":62,\"bezel\":6,\"statusBar\":54},\"year\":2024,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-16-pro\",\"name\":\"iPhone 16 Pro\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":402,\"height\":874,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#aca69e\",\"radius\":62,\"bezel\":6,\"statusBar\":54},\"year\":2024,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-16-plus\",\"name\":\"iPhone 16 Plus\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":430,\"height\":932,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone\",\"color\":\"#6fa59f\",\"radius\":55,\"bezel\":8,\"statusBar\":54},\"year\":2024,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-16\",\"name\":\"iPhone 16\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":393,\"height\":852,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone\",\"color\":\"#6f80d2\",\"radius\":55,\"bezel\":8,\"statusBar\":54},\"year\":2024,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-16e\",\"name\":\"iPhone 16e\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":390,\"height\":844,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#e9e7e3\",\"radius\":47,\"bezel\":9,\"statusBar\":44},\"year\":2025,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-15-pro-max\",\"name\":\"iPhone 15 Pro Max\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":430,\"height\":932,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#3f4756\",\"radius\":55,\"bezel\":7,\"statusBar\":54},\"year\":2023,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-15-plus\",\"name\":\"iPhone 15 Plus\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":430,\"height\":932,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone\",\"color\":\"#36383b\",\"radius\":55,\"bezel\":8,\"statusBar\":54},\"year\":2023,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-15\",\"name\":\"iPhone 15\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":393,\"height\":852,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone\",\"color\":\"#e6c9cc\",\"radius\":55,\"bezel\":8,\"statusBar\":54},\"year\":2023,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-14-pro-max\",\"name\":\"iPhone 14 Pro Max\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":430,\"height\":932,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#3b3a3c\",\"radius\":55,\"bezel\":8,\"statusBar\":54},\"year\":2022,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-14-pro\",\"name\":\"iPhone 14 Pro\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":393,\"height\":852,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#5a4f63\",\"radius\":55,\"bezel\":8,\"statusBar\":54},\"year\":2022,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-14-plus\",\"name\":\"iPhone 14 Plus\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":428,\"height\":926,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#c9bed8\",\"radius\":53,\"bezel\":9,\"statusBar\":44},\"year\":2022,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-14\",\"name\":\"iPhone 14\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":390,\"height\":844,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#2f3337\",\"radius\":47,\"bezel\":9,\"statusBar\":44},\"year\":2022,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-13-pro-max\",\"name\":\"iPhone 13 Pro Max\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":428,\"height\":926,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#9fb3c8\",\"radius\":53,\"bezel\":9,\"statusBar\":44},\"year\":2021,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-13-pro\",\"name\":\"iPhone 13 Pro\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":390,\"height\":844,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#4b4a48\",\"radius\":47,\"bezel\":9,\"statusBar\":44},\"year\":2021,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-13\",\"name\":\"iPhone 13\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":390,\"height\":844,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#2f3337\",\"radius\":47,\"bezel\":9,\"statusBar\":44},\"year\":2021,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-12-pro-max\",\"name\":\"iPhone 12 Pro Max\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":428,\"height\":926,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#2e4a5a\",\"radius\":53,\"bezel\":9,\"statusBar\":44},\"year\":2020,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-12-pro\",\"name\":\"iPhone 12 Pro\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":390,\"height\":844,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#e3cfae\",\"radius\":47,\"bezel\":9,\"statusBar\":44},\"year\":2020,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-12\",\"name\":\"iPhone 12\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":390,\"height\":844,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#2b4a6f\",\"radius\":47,\"bezel\":9,\"statusBar\":44},\"year\":2020,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-11-pro-max\",\"name\":\"iPhone 11 Pro Max\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":414,\"height\":896,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#4d5b53\",\"radius\":39,\"bezel\":9,\"statusBar\":44},\"year\":2019,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-11\",\"name\":\"iPhone 11\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":414,\"height\":896,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#2f3032\",\"radius\":41,\"bezel\":12,\"statusBar\":44},\"year\":2019,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-xr\",\"name\":\"iPhone XR\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":414,\"height\":896,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#a8232c\",\"radius\":41,\"bezel\":12,\"statusBar\":44},\"year\":2018,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-x\",\"name\":\"iPhone X\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":375,\"height\":812,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#d4d4d2\",\"radius\":39,\"bezel\":9,\"statusBar\":44},\"year\":2017,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-8-plus\",\"name\":\"iPhone 8 Plus\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":414,\"height\":736,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-home\",\"color\":\"#d8d9db\",\"radius\":0,\"bezel\":22,\"statusBar\":20},\"year\":2017,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-8\",\"name\":\"iPhone 8\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":375,\"height\":667,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-home\",\"color\":\"#6d6e70\",\"radius\":0,\"bezel\":22,\"statusBar\":20},\"year\":2017,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"galaxy-s25-ultra\",\"name\":\"Galaxy S25 Ultra\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":891,\"pixelRatio\":3.5,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-ultra\",\"color\":\"#8e9aa8\",\"radius\":14,\"bezel\":6,\"statusBar\":36},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-s25-plus\",\"name\":\"Galaxy S25+\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":891,\"pixelRatio\":3.5,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-s\",\"color\":\"#2f3a52\",\"radius\":40,\"bezel\":7,\"statusBar\":36},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-s25\",\"name\":\"Galaxy S25\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":780,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-s\",\"color\":\"#b8c7d6\",\"radius\":40,\"bezel\":7,\"statusBar\":36},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-s24\",\"name\":\"Galaxy S24\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":780,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-s\",\"color\":\"#2d2e30\",\"radius\":40,\"bezel\":7,\"statusBar\":36},\"year\":2024,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-s23\",\"name\":\"Galaxy S23\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":780,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-s\",\"color\":\"#2b2b2d\",\"radius\":38,\"bezel\":7,\"statusBar\":36},\"year\":2023,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-a36\",\"name\":\"Galaxy A36\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":918,\"pixelRatio\":2.625,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-a\",\"color\":\"#2d2d30\",\"radius\":34,\"bezel\":10,\"statusBar\":36},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-a54\",\"name\":\"Galaxy A54\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":892,\"pixelRatio\":2.625,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-a\",\"color\":\"#3a3b3f\",\"radius\":34,\"bezel\":10,\"statusBar\":36},\"year\":2023,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-z-fold-8-ultra-folded\",\"name\":\"Galaxy Z Fold8 Ultra (folded)\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":411,\"height\":960,\"pixelRatio\":2.625,\"frame\":{\"family\":\"galaxy-fold-cover\",\"color\":\"#5e5a72\",\"radius\":26,\"bezel\":6,\"statusBar\":32},\"year\":2026,\"source\":\"https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8\",\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"},{\"id\":\"galaxy-z-fold-8-ultra-unfolded\",\"name\":\"Galaxy Z Fold8 Ultra (unfolded)\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":859,\"height\":954,\"pixelRatio\":2.625,\"frame\":{\"family\":\"galaxy-fold-open\",\"color\":\"#5e5a72\",\"radius\":18,\"bezel\":8,\"statusBar\":24},\"year\":2026,\"source\":\"https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8\",\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"},{\"id\":\"galaxy-z-fold-8-folded\",\"name\":\"Galaxy Z Fold8 (folded)\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":475,\"height\":751,\"pixelRatio\":2.625,\"frame\":{\"family\":\"galaxy-fold-cover\",\"color\":\"#3c3e44\",\"radius\":26,\"bezel\":6,\"statusBar\":32},\"year\":2026,\"source\":\"https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8\",\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"},{\"id\":\"galaxy-z-fold-8-unfolded\",\"name\":\"Galaxy Z Fold8 (unfolded)\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":933,\"height\":704,\"pixelRatio\":2.625,\"frame\":{\"family\":\"galaxy-fold-open\",\"color\":\"#3c3e44\",\"radius\":18,\"bezel\":8,\"statusBar\":24},\"year\":2026,\"source\":\"https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8\",\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"},{\"id\":\"galaxy-z-flip-8\",\"name\":\"Galaxy Z Flip8\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":411,\"height\":960,\"pixelRatio\":2.625,\"frame\":{\"family\":\"galaxy-flip\",\"color\":\"#e5bfc8\",\"radius\":30,\"bezel\":7,\"statusBar\":32},\"year\":2026,\"source\":\"https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8\",\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"},{\"id\":\"galaxy-z-flip-8-cover\",\"name\":\"Galaxy Z Flip8 (cover)\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":361,\"height\":399,\"pixelRatio\":2.625,\"frame\":{\"family\":\"galaxy-flip-cover\",\"color\":\"#e5bfc8\",\"radius\":40,\"bezel\":5,\"statusBar\":28},\"year\":2026,\"source\":\"https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8\",\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"},{\"id\":\"galaxy-z-fold-7-unfolded\",\"name\":\"Galaxy Z Fold 7 (unfolded)\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":984,\"height\":1092,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-fold-open\",\"color\":\"#a7acb2\",\"radius\":18,\"bezel\":8,\"statusBar\":24},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-z-flip-7\",\"name\":\"Galaxy Z Flip 7\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":840,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-flip\",\"color\":\"#2d3d5c\",\"radius\":30,\"bezel\":7,\"statusBar\":36},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-z-fold-2-unfolded\",\"name\":\"Galaxy Z Fold2 (unfolded)\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":884,\"height\":1104,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-fold-open\",\"color\":\"#b79c83\",\"radius\":18,\"bezel\":8,\"statusBar\":24},\"year\":2020,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"pixel-9-pro-xl\",\"name\":\"Pixel 9 Pro XL\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":448,\"height\":997,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel\",\"color\":\"#3a3b3d\",\"radius\":48,\"bezel\":7,\"statusBar\":36},\"year\":2024,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"pixel-8-pro\",\"name\":\"Pixel 8 Pro\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":448,\"height\":997,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel\",\"color\":\"#a9c3d8\",\"radius\":44,\"bezel\":7,\"statusBar\":36},\"year\":2023,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"pixel-8\",\"name\":\"Pixel 8\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":915,\"pixelRatio\":2.625,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel\",\"color\":\"#2e2f31\",\"radius\":44,\"bezel\":9,\"statusBar\":36},\"year\":2023,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"pixel-8a\",\"name\":\"Pixel 8a\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":915,\"pixelRatio\":2.625,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel\",\"color\":\"#b7d1b2\",\"radius\":40,\"bezel\":12,\"statusBar\":36},\"year\":2024,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"pixel-7-pro\",\"name\":\"Pixel 7 Pro\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":892,\"pixelRatio\":3.5,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel\",\"color\":\"#8a8b7c\",\"radius\":40,\"bezel\":7,\"statusBar\":36},\"year\":2022,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"pixel-7a\",\"name\":\"Pixel 7a\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":915,\"pixelRatio\":2.625,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel\",\"color\":\"#3d3f42\",\"radius\":36,\"bezel\":12,\"statusBar\":36},\"year\":2023,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"pixel-6\",\"name\":\"Pixel 6\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":915,\"pixelRatio\":2.625,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel\",\"color\":\"#393a3c\",\"radius\":40,\"bezel\":9,\"statusBar\":36},\"year\":2021,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"pixel-5\",\"name\":\"Pixel 5\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":393,\"height\":851,\"pixelRatio\":2.75,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel-hole-left\",\"color\":\"#2c2c2c\",\"radius\":30,\"bezel\":8,\"statusBar\":36},\"year\":2020,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"oneplus-13\",\"name\":\"OnePlus 13\",\"brand\":\"OnePlus\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":905,\"pixelRatio\":3.5,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-centre\",\"color\":\"#252628\",\"radius\":36,\"bezel\":7,\"statusBar\":36},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"oneplus-12\",\"name\":\"OnePlus 12\",\"brand\":\"OnePlus\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":905,\"pixelRatio\":3.5,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-centre\",\"color\":\"#2f4a44\",\"radius\":36,\"bezel\":7,\"statusBar\":36},\"year\":2024,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"oneplus-nord-4\",\"name\":\"OnePlus Nord 4\",\"brand\":\"OnePlus\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":924,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-centre\",\"color\":\"#2b2c30\",\"radius\":36,\"bezel\":8,\"statusBar\":36},\"year\":2024,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"oneplus-10-pro\",\"name\":\"OnePlus 10 Pro\",\"brand\":\"OnePlus\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":919,\"pixelRatio\":3.5,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-left\",\"color\":\"#2b2b2d\",\"radius\":34,\"bezel\":6,\"statusBar\":36},\"year\":2022,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"oneplus-9\",\"name\":\"OnePlus 9\",\"brand\":\"OnePlus\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":915,\"pixelRatio\":2.625,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-left\",\"color\":\"#b9d3dc\",\"radius\":34,\"bezel\":7,\"statusBar\":36},\"year\":2021,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"xiaomi-mi-10\",\"name\":\"Xiaomi Mi 10\",\"brand\":\"Xiaomi\",\"category\":\"phone\",\"platform\":\"android\",\"width\":393,\"height\":851,\"pixelRatio\":2.75,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-left\",\"color\":\"#6b8a86\",\"radius\":34,\"bezel\":6,\"statusBar\":36},\"year\":2020,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"xiaomi-mi-10t-pro\",\"name\":\"Xiaomi Mi 10T Pro\",\"brand\":\"Xiaomi\",\"category\":\"phone\",\"platform\":\"android\",\"width\":393,\"height\":873,\"pixelRatio\":2.75,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-left\",\"color\":\"#2a2b2e\",\"radius\":30,\"bezel\":8,\"statusBar\":36},\"year\":2020,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"xiaomi-redmi-note-9-pro\",\"name\":\"Redmi Note 9 Pro\",\"brand\":\"Xiaomi\",\"category\":\"phone\",\"platform\":\"android\",\"width\":393,\"height\":873,\"pixelRatio\":2.75,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-centre\",\"color\":\"#3a3d42\",\"radius\":30,\"bezel\":9,\"statusBar\":36},\"year\":2020,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"xiaomi-redmi-note-8-pro\",\"name\":\"Redmi Note 8 Pro\",\"brand\":\"Xiaomi\",\"category\":\"phone\",\"platform\":\"android\",\"width\":393,\"height\":851,\"pixelRatio\":2.75,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-waterdrop\",\"color\":\"#4a4d52\",\"radius\":26,\"bezel\":9,\"statusBar\":36},\"year\":2019,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"huawei-mate-30-pro\",\"name\":\"Huawei Mate 30 Pro\",\"brand\":\"Huawei\",\"category\":\"phone\",\"platform\":\"android\",\"width\":392,\"height\":800,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-notch-wide\",\"color\":\"#c7c9cc\",\"radius\":34,\"bezel\":4,\"statusBar\":36},\"year\":2019,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"huawei-mate-20-pro\",\"name\":\"Huawei Mate 20 Pro\",\"brand\":\"Huawei\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":780,\"pixelRatio\":4,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-notch-wide\",\"color\":\"#4b3d6b\",\"radius\":34,\"bezel\":6,\"statusBar\":36},\"year\":2018,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"huawei-nova-7i\",\"name\":\"Huawei Nova 7i\",\"brand\":\"Huawei\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":770,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-left\",\"color\":\"#2a2a2c\",\"radius\":30,\"bezel\":9,\"statusBar\":36},\"year\":2020,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"honor-9x\",\"name\":\"Honor 9X\",\"brand\":\"Honor\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":780,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-no-cutout\",\"color\":\"#2b2c2f\",\"radius\":26,\"bezel\":8,\"statusBar\":36},\"year\":2019,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"honor-8x\",\"name\":\"Honor 8X\",\"brand\":\"Honor\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":780,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-notch\",\"color\":\"#2d4f8e\",\"radius\":26,\"bezel\":8,\"statusBar\":36},\"year\":2018,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"vivo-y20\",\"name\":\"vivo Y20\",\"brand\":\"vivo\",\"category\":\"phone\",\"platform\":\"android\",\"width\":385,\"height\":854,\"pixelRatio\":1.875,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-waterdrop\",\"color\":\"#2c2c30\",\"radius\":26,\"bezel\":9,\"statusBar\":36},\"year\":2020,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"ipad-pro-11-m4\",\"name\":\"iPad Pro 11-inch (M4)\",\"brand\":\"Apple\",\"category\":\"tablet\",\"platform\":\"ipados\",\"width\":834,\"height\":1210,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPad; CPU OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"ipad-pro\",\"color\":\"#d6d7d9\",\"radius\":18,\"bezel\":16,\"statusBar\":24},\"year\":2024,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"ipad-air-11-m2\",\"name\":\"iPad Air 11-inch (M2)\",\"brand\":\"Apple\",\"category\":\"tablet\",\"platform\":\"ipados\",\"width\":820,\"height\":1180,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPad; CPU OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"ipad\",\"color\":\"#9fb1c6\",\"radius\":18,\"bezel\":20,\"statusBar\":24},\"year\":2024,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"ipad-mini-7\",\"name\":\"iPad mini (7th gen)\",\"brand\":\"Apple\",\"category\":\"tablet\",\"platform\":\"ipados\",\"width\":744,\"height\":1133,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPad; CPU OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"ipad-mini\",\"color\":\"#ded6c8\",\"radius\":20,\"bezel\":18,\"statusBar\":24},\"year\":2024,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"ipad-11th-gen\",\"name\":\"iPad (11th gen)\",\"brand\":\"Apple\",\"category\":\"tablet\",\"platform\":\"ipados\",\"width\":820,\"height\":1180,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPad; CPU OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"ipad\",\"color\":\"#d9dadc\",\"radius\":18,\"bezel\":20,\"statusBar\":24},\"year\":2025,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"macbook-air-13-m4\",\"name\":\"MacBook Air 13-inch (M4)\",\"brand\":\"Apple\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":1280,\"height\":832,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15\",\"frame\":{\"family\":\"macbook-notch\",\"color\":\"#c7d3dc\",\"radius\":10,\"bezel\":14,\"statusBar\":0},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"macbook-air-15-m4\",\"name\":\"MacBook Air 15-inch (M4)\",\"brand\":\"Apple\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":1440,\"height\":932,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15\",\"frame\":{\"family\":\"macbook-notch\",\"color\":\"#2e3440\",\"radius\":10,\"bezel\":14,\"statusBar\":0},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"macbook-pro-14-m4\",\"name\":\"MacBook Pro 14-inch (M4)\",\"brand\":\"Apple\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":1512,\"height\":982,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15\",\"frame\":{\"family\":\"macbook-notch\",\"color\":\"#2f2f31\",\"radius\":10,\"bezel\":14,\"statusBar\":0},\"year\":2024,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"macbook-pro-16-m4\",\"name\":\"MacBook Pro 16-inch (M4)\",\"brand\":\"Apple\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":1728,\"height\":1117,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15\",\"frame\":{\"family\":\"macbook-notch\",\"color\":\"#d3d4d6\",\"radius\":10,\"bezel\":14,\"statusBar\":0},\"year\":2024,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"macbook-pro-16-2019\",\"name\":\"MacBook Pro 16-inch (2019)\",\"brand\":\"Apple\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":1536,\"height\":960,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15\",\"frame\":{\"family\":\"macbook\",\"color\":\"#8e8f92\",\"radius\":6,\"bezel\":22,\"statusBar\":0},\"year\":2019,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"macbook-air-13-2020\",\"name\":\"MacBook Air 13-inch (2020)\",\"brand\":\"Apple\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":1280,\"height\":800,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15\",\"frame\":{\"family\":\"macbook\",\"color\":\"#e2cdb8\",\"radius\":6,\"bezel\":28,\"statusBar\":0},\"year\":2020,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"apple-studio-display\",\"name\":\"Studio Display\",\"brand\":\"Apple\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":2560,\"height\":1440,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15\",\"frame\":{\"family\":\"studio-display\",\"color\":\"#c9cacd\",\"radius\":6,\"bezel\":51,\"statusBar\":0},\"year\":2026,\"source\":\"https://www.apple.com/studio-display/specs/\"},{\"id\":\"apple-studio-display-xdr\",\"name\":\"Studio Display XDR\",\"brand\":\"Apple\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":2560,\"height\":1440,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15\",\"frame\":{\"family\":\"studio-display-xdr\",\"color\":\"#c9cacd\",\"radius\":6,\"bezel\":51,\"statusBar\":0},\"year\":2026,\"source\":\"https://www.apple.com/studio-display-xdr/specs/\"},{\"id\":\"laptop-1536x864\",\"name\":\"Laptop 1536 × 864\",\"brand\":\"Generic\",\"category\":\"desktop\",\"platform\":\"windows\",\"width\":1536,\"height\":864,\"pixelRatio\":1,\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\",\"frame\":{\"family\":\"laptop\",\"color\":\"#3a3b3e\",\"radius\":4,\"bezel\":16,\"statusBar\":0},\"source\":\"https://gs.statcounter.com/screen-resolution-stats/desktop/worldwide\"},{\"id\":\"laptop-1366x768\",\"name\":\"Laptop 1366 × 768\",\"brand\":\"Generic\",\"category\":\"desktop\",\"platform\":\"windows\",\"width\":1366,\"height\":768,\"pixelRatio\":1,\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\",\"frame\":{\"family\":\"laptop\",\"color\":\"#3a3b3e\",\"radius\":4,\"bezel\":18,\"statusBar\":0},\"source\":\"https://gs.statcounter.com/screen-resolution-stats/desktop/worldwide\"},{\"id\":\"display-1280x720\",\"name\":\"Display 1280 × 720\",\"brand\":\"Generic\",\"category\":\"desktop\",\"platform\":\"windows\",\"width\":1280,\"height\":720,\"pixelRatio\":1,\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\",\"frame\":{\"family\":\"laptop\",\"color\":\"#3a3b3e\",\"radius\":4,\"bezel\":18,\"statusBar\":0},\"source\":\"https://gs.statcounter.com/screen-resolution-stats/desktop/worldwide\"},{\"id\":\"monitor-2560x1440\",\"name\":\"Monitor 2560 × 1440\",\"brand\":\"Generic\",\"category\":\"desktop\",\"platform\":\"windows\",\"width\":2560,\"height\":1440,\"pixelRatio\":1,\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\",\"frame\":{\"family\":\"monitor\",\"color\":\"#2a2a2c\",\"radius\":4,\"bezel\":10,\"statusBar\":0},\"source\":\"https://gs.statcounter.com/screen-resolution-stats/desktop/worldwide\"},{\"id\":\"apple-watch-series-6-44mm\",\"name\":\"Apple Watch Series 6 (44mm)\",\"brand\":\"Apple\",\"category\":\"watch\",\"platform\":\"watchos\",\"width\":184,\"height\":224,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"apple-watch\",\"color\":\"#6b6c6e\",\"radius\":40,\"bezel\":12,\"statusBar\":0},\"year\":2020,\"source\":\"https://www.ios-resolution.com/\"}]");
+	var devices_default = /*#__PURE__*/ JSON.parse("[{\"id\":\"iphone-15-pro\",\"name\":\"iPhone 15 Pro\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":393,\"height\":852,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#a7a29a\",\"radius\":55,\"bezel\":7,\"statusBar\":54},\"year\":2023,\"source\":\"https://raw.githubusercontent.com/ChromeDevTools/devtools-frontend/main/front_end/models/emulation/EmulatedDevices.ts\"},{\"id\":\"pixel-7\",\"name\":\"Pixel 7\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":915,\"pixelRatio\":2.625,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel\",\"color\":\"#3a3b3d\",\"radius\":40,\"bezel\":9,\"statusBar\":36},\"year\":2022,\"source\":\"https://raw.githubusercontent.com/ChromeDevTools/devtools-frontend/main/front_end/models/emulation/EmulatedDevices.ts\"},{\"id\":\"iphone-se\",\"name\":\"iPhone SE\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":375,\"height\":667,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-home\",\"color\":\"#34373c\",\"radius\":0,\"bezel\":22,\"statusBar\":20},\"year\":2022,\"source\":\"https://raw.githubusercontent.com/ChromeDevTools/devtools-frontend/main/front_end/models/emulation/EmulatedDevices.ts\"},{\"id\":\"ipad-pro-13\",\"name\":\"iPad Pro 13-inch\",\"brand\":\"Apple\",\"category\":\"tablet\",\"platform\":\"ipados\",\"width\":1032,\"height\":1376,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPad; CPU OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"ipad-pro\",\"color\":\"#2e2e30\",\"radius\":18,\"bezel\":16,\"statusBar\":24},\"year\":2024,\"source\":\"https://raw.githubusercontent.com/ChromeDevTools/devtools-frontend/main/front_end/models/emulation/EmulatedDevices.ts\"},{\"id\":\"laptop-hidpi\",\"name\":\"Laptop (HiDPI)\",\"brand\":\"Generic\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":1440,\"height\":900,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15\",\"frame\":{\"family\":\"laptop\",\"color\":\"#c9cacc\",\"radius\":6,\"bezel\":14,\"statusBar\":0},\"source\":\"https://raw.githubusercontent.com/ChromeDevTools/devtools-frontend/main/front_end/models/emulation/EmulatedDevices.ts\"},{\"id\":\"monitor-full-hd\",\"name\":\"Monitor (Full HD)\",\"brand\":\"Generic\",\"category\":\"desktop\",\"platform\":\"windows\",\"width\":1920,\"height\":1080,\"pixelRatio\":1,\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\",\"frame\":{\"family\":\"monitor\",\"color\":\"#2a2a2c\",\"radius\":4,\"bezel\":10,\"statusBar\":0},\"source\":\"https://gs.statcounter.com/screen-resolution-stats/desktop/worldwide\"},{\"id\":\"iphone-duo-folded\",\"name\":\"iPhone Duo (folded)\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":466,\"height\":678,\"pixelRatio\":3,\"frame\":{\"family\":\"iphone-duo-folded\",\"color\":\"#c9c6c0\",\"radius\":55,\"bezel\":9,\"statusBar\":49},\"year\":2026,\"source\":\"https://www.apple.com/iphone-duo/specs/\",\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\"},{\"id\":\"iphone-duo-unfolded\",\"name\":\"iPhone Duo (unfolded)\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":951,\"height\":669,\"pixelRatio\":3,\"frame\":{\"family\":\"iphone-duo-open\",\"color\":\"#c9c6c0\",\"radius\":40,\"bezel\":6,\"statusBar\":49},\"year\":2026,\"source\":\"https://www.apple.com/iphone-duo/specs/\",\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\"},{\"id\":\"iphone-18-pro-max\",\"name\":\"iPhone 18 Pro Max\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":440,\"height\":956,\"pixelRatio\":3,\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#5a2a33\",\"radius\":62,\"bezel\":6,\"statusBar\":54},\"year\":2026,\"source\":\"https://www.apple.com/iphone-18-pro/specs/\",\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\"},{\"id\":\"iphone-18-pro\",\"name\":\"iPhone 18 Pro\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":402,\"height\":874,\"pixelRatio\":3,\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#c8d6de\",\"radius\":62,\"bezel\":6,\"statusBar\":54},\"year\":2026,\"source\":\"https://www.apple.com/iphone-18-pro/specs/\",\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\"},{\"id\":\"iphone-17-pro-max\",\"name\":\"iPhone 17 Pro Max\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":440,\"height\":956,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#3a4a63\",\"radius\":62,\"bezel\":6,\"statusBar\":54},\"year\":2025,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-17-pro\",\"name\":\"iPhone 17 Pro\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":402,\"height\":874,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#d3d5d7\",\"radius\":62,\"bezel\":6,\"statusBar\":54},\"year\":2025,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-air\",\"name\":\"iPhone Air\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":420,\"height\":912,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone\",\"color\":\"#c9d6e2\",\"radius\":62,\"bezel\":7,\"statusBar\":54},\"year\":2025,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-17\",\"name\":\"iPhone 17\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":402,\"height\":874,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone\",\"color\":\"#bcaed3\",\"radius\":62,\"bezel\":7,\"statusBar\":54},\"year\":2025,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-16-pro-max\",\"name\":\"iPhone 16 Pro Max\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":440,\"height\":956,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#bfa892\",\"radius\":62,\"bezel\":6,\"statusBar\":54},\"year\":2024,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-16-pro\",\"name\":\"iPhone 16 Pro\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":402,\"height\":874,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#aca69e\",\"radius\":62,\"bezel\":6,\"statusBar\":54},\"year\":2024,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-16-plus\",\"name\":\"iPhone 16 Plus\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":430,\"height\":932,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone\",\"color\":\"#6fa59f\",\"radius\":55,\"bezel\":8,\"statusBar\":54},\"year\":2024,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-16\",\"name\":\"iPhone 16\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":393,\"height\":852,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone\",\"color\":\"#6f80d2\",\"radius\":55,\"bezel\":8,\"statusBar\":54},\"year\":2024,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-16e\",\"name\":\"iPhone 16e\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":390,\"height\":844,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#e9e7e3\",\"radius\":47,\"bezel\":9,\"statusBar\":44},\"year\":2025,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-15-pro-max\",\"name\":\"iPhone 15 Pro Max\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":430,\"height\":932,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#3f4756\",\"radius\":55,\"bezel\":7,\"statusBar\":54},\"year\":2023,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-15-plus\",\"name\":\"iPhone 15 Plus\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":430,\"height\":932,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone\",\"color\":\"#36383b\",\"radius\":55,\"bezel\":8,\"statusBar\":54},\"year\":2023,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-15\",\"name\":\"iPhone 15\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":393,\"height\":852,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone\",\"color\":\"#e6c9cc\",\"radius\":55,\"bezel\":8,\"statusBar\":54},\"year\":2023,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-14-pro-max\",\"name\":\"iPhone 14 Pro Max\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":430,\"height\":932,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#3b3a3c\",\"radius\":55,\"bezel\":8,\"statusBar\":54},\"year\":2022,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-14-pro\",\"name\":\"iPhone 14 Pro\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":393,\"height\":852,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-pro\",\"color\":\"#5a4f63\",\"radius\":55,\"bezel\":8,\"statusBar\":54},\"year\":2022,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-14-plus\",\"name\":\"iPhone 14 Plus\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":428,\"height\":926,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#c9bed8\",\"radius\":53,\"bezel\":9,\"statusBar\":44},\"year\":2022,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-14\",\"name\":\"iPhone 14\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":390,\"height\":844,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#2f3337\",\"radius\":47,\"bezel\":9,\"statusBar\":44},\"year\":2022,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-13-pro-max\",\"name\":\"iPhone 13 Pro Max\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":428,\"height\":926,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#9fb3c8\",\"radius\":53,\"bezel\":9,\"statusBar\":44},\"year\":2021,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-13-pro\",\"name\":\"iPhone 13 Pro\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":390,\"height\":844,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#4b4a48\",\"radius\":47,\"bezel\":9,\"statusBar\":44},\"year\":2021,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-13\",\"name\":\"iPhone 13\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":390,\"height\":844,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#2f3337\",\"radius\":47,\"bezel\":9,\"statusBar\":44},\"year\":2021,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-12-pro-max\",\"name\":\"iPhone 12 Pro Max\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":428,\"height\":926,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#2e4a5a\",\"radius\":53,\"bezel\":9,\"statusBar\":44},\"year\":2020,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-12-pro\",\"name\":\"iPhone 12 Pro\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":390,\"height\":844,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#e3cfae\",\"radius\":47,\"bezel\":9,\"statusBar\":44},\"year\":2020,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-12\",\"name\":\"iPhone 12\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":390,\"height\":844,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#2b4a6f\",\"radius\":47,\"bezel\":9,\"statusBar\":44},\"year\":2020,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-11-pro-max\",\"name\":\"iPhone 11 Pro Max\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":414,\"height\":896,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#4d5b53\",\"radius\":39,\"bezel\":9,\"statusBar\":44},\"year\":2019,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-11\",\"name\":\"iPhone 11\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":414,\"height\":896,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#2f3032\",\"radius\":41,\"bezel\":12,\"statusBar\":44},\"year\":2019,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-xr\",\"name\":\"iPhone XR\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":414,\"height\":896,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#a8232c\",\"radius\":41,\"bezel\":12,\"statusBar\":44},\"year\":2018,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-x\",\"name\":\"iPhone X\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":375,\"height\":812,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.7 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-notch\",\"color\":\"#d4d4d2\",\"radius\":39,\"bezel\":9,\"statusBar\":44},\"year\":2017,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-8-plus\",\"name\":\"iPhone 8 Plus\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":414,\"height\":736,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.7 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-home\",\"color\":\"#d8d9db\",\"radius\":0,\"bezel\":22,\"statusBar\":20},\"year\":2017,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"iphone-8\",\"name\":\"iPhone 8\",\"brand\":\"Apple\",\"category\":\"phone\",\"platform\":\"ios\",\"width\":375,\"height\":667,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.7 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"iphone-home\",\"color\":\"#6d6e70\",\"radius\":0,\"bezel\":22,\"statusBar\":20},\"year\":2017,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"galaxy-s25-ultra\",\"name\":\"Galaxy S25 Ultra\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":891,\"pixelRatio\":3.5,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-ultra\",\"color\":\"#8e9aa8\",\"radius\":14,\"bezel\":6,\"statusBar\":36},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-s25-plus\",\"name\":\"Galaxy S25+\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":891,\"pixelRatio\":3.5,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-s\",\"color\":\"#2f3a52\",\"radius\":40,\"bezel\":7,\"statusBar\":36},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-s25\",\"name\":\"Galaxy S25\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":780,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-s\",\"color\":\"#b8c7d6\",\"radius\":40,\"bezel\":7,\"statusBar\":36},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-s24\",\"name\":\"Galaxy S24\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":780,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-s\",\"color\":\"#2d2e30\",\"radius\":40,\"bezel\":7,\"statusBar\":36},\"year\":2024,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-s23\",\"name\":\"Galaxy S23\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":780,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-s\",\"color\":\"#2b2b2d\",\"radius\":38,\"bezel\":7,\"statusBar\":36},\"year\":2023,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-a36\",\"name\":\"Galaxy A36\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":918,\"pixelRatio\":2.625,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-a\",\"color\":\"#2d2d30\",\"radius\":34,\"bezel\":10,\"statusBar\":36},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-a54\",\"name\":\"Galaxy A54\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":892,\"pixelRatio\":2.625,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-a\",\"color\":\"#3a3b3f\",\"radius\":34,\"bezel\":10,\"statusBar\":36},\"year\":2023,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-z-fold-8-ultra-folded\",\"name\":\"Galaxy Z Fold8 Ultra (folded)\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":411,\"height\":960,\"pixelRatio\":2.625,\"frame\":{\"family\":\"galaxy-fold-cover\",\"color\":\"#5e5a72\",\"radius\":26,\"bezel\":6,\"statusBar\":32},\"year\":2026,\"source\":\"https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8\",\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"},{\"id\":\"galaxy-z-fold-8-ultra-unfolded\",\"name\":\"Galaxy Z Fold8 Ultra (unfolded)\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":859,\"height\":954,\"pixelRatio\":2.625,\"frame\":{\"family\":\"galaxy-fold-open\",\"color\":\"#5e5a72\",\"radius\":18,\"bezel\":8,\"statusBar\":24},\"year\":2026,\"source\":\"https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8\",\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"},{\"id\":\"galaxy-z-fold-8-folded\",\"name\":\"Galaxy Z Fold8 (folded)\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":475,\"height\":751,\"pixelRatio\":2.625,\"frame\":{\"family\":\"galaxy-fold-cover\",\"color\":\"#3c3e44\",\"radius\":26,\"bezel\":6,\"statusBar\":32},\"year\":2026,\"source\":\"https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8\",\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"},{\"id\":\"galaxy-z-fold-8-unfolded\",\"name\":\"Galaxy Z Fold8 (unfolded)\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":933,\"height\":704,\"pixelRatio\":2.625,\"frame\":{\"family\":\"galaxy-fold-open\",\"color\":\"#3c3e44\",\"radius\":18,\"bezel\":8,\"statusBar\":24},\"year\":2026,\"source\":\"https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8\",\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"},{\"id\":\"galaxy-z-flip-8\",\"name\":\"Galaxy Z Flip8\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":411,\"height\":960,\"pixelRatio\":2.625,\"frame\":{\"family\":\"galaxy-flip\",\"color\":\"#e5bfc8\",\"radius\":30,\"bezel\":7,\"statusBar\":32},\"year\":2026,\"source\":\"https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8\",\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"},{\"id\":\"galaxy-z-flip-8-cover\",\"name\":\"Galaxy Z Flip8 (cover)\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":361,\"height\":399,\"pixelRatio\":2.625,\"frame\":{\"family\":\"galaxy-flip-cover\",\"color\":\"#e5bfc8\",\"radius\":40,\"bezel\":5,\"statusBar\":28},\"year\":2026,\"source\":\"https://news.samsung.com/uk/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-and-galaxy-z-flip8\",\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"},{\"id\":\"galaxy-z-fold-7-unfolded\",\"name\":\"Galaxy Z Fold 7 (unfolded)\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":984,\"height\":1092,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-fold-open\",\"color\":\"#a7acb2\",\"radius\":18,\"bezel\":8,\"statusBar\":24},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-z-flip-7\",\"name\":\"Galaxy Z Flip 7\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":840,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-flip\",\"color\":\"#2d3d5c\",\"radius\":30,\"bezel\":7,\"statusBar\":36},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"galaxy-z-fold-2-unfolded\",\"name\":\"Galaxy Z Fold2 (unfolded)\",\"brand\":\"Samsung\",\"category\":\"phone\",\"platform\":\"android\",\"width\":884,\"height\":1104,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"galaxy-fold-open\",\"color\":\"#b79c83\",\"radius\":18,\"bezel\":8,\"statusBar\":24},\"year\":2020,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"pixel-9-pro-xl\",\"name\":\"Pixel 9 Pro XL\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":448,\"height\":997,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel\",\"color\":\"#3a3b3d\",\"radius\":48,\"bezel\":7,\"statusBar\":36},\"year\":2024,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"pixel-8-pro\",\"name\":\"Pixel 8 Pro\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":448,\"height\":997,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel\",\"color\":\"#a9c3d8\",\"radius\":44,\"bezel\":7,\"statusBar\":36},\"year\":2023,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"pixel-8\",\"name\":\"Pixel 8\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":915,\"pixelRatio\":2.625,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel\",\"color\":\"#2e2f31\",\"radius\":44,\"bezel\":9,\"statusBar\":36},\"year\":2023,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"pixel-8a\",\"name\":\"Pixel 8a\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":915,\"pixelRatio\":2.625,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel\",\"color\":\"#b7d1b2\",\"radius\":40,\"bezel\":12,\"statusBar\":36},\"year\":2024,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"pixel-7-pro\",\"name\":\"Pixel 7 Pro\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":892,\"pixelRatio\":3.5,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel\",\"color\":\"#8a8b7c\",\"radius\":40,\"bezel\":7,\"statusBar\":36},\"year\":2022,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"pixel-7a\",\"name\":\"Pixel 7a\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":915,\"pixelRatio\":2.625,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel\",\"color\":\"#3d3f42\",\"radius\":36,\"bezel\":12,\"statusBar\":36},\"year\":2023,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"pixel-6\",\"name\":\"Pixel 6\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":915,\"pixelRatio\":2.625,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel\",\"color\":\"#393a3c\",\"radius\":40,\"bezel\":9,\"statusBar\":36},\"year\":2021,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"pixel-5\",\"name\":\"Pixel 5\",\"brand\":\"Google\",\"category\":\"phone\",\"platform\":\"android\",\"width\":393,\"height\":851,\"pixelRatio\":2.75,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"pixel-hole-left\",\"color\":\"#2c2c2c\",\"radius\":30,\"bezel\":8,\"statusBar\":36},\"year\":2020,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"oneplus-13\",\"name\":\"OnePlus 13\",\"brand\":\"OnePlus\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":905,\"pixelRatio\":3.5,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-centre\",\"color\":\"#252628\",\"radius\":36,\"bezel\":7,\"statusBar\":36},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"oneplus-12\",\"name\":\"OnePlus 12\",\"brand\":\"OnePlus\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":905,\"pixelRatio\":3.5,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-centre\",\"color\":\"#2f4a44\",\"radius\":36,\"bezel\":7,\"statusBar\":36},\"year\":2024,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"oneplus-nord-4\",\"name\":\"OnePlus Nord 4\",\"brand\":\"OnePlus\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":924,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-centre\",\"color\":\"#2b2c30\",\"radius\":36,\"bezel\":8,\"statusBar\":36},\"year\":2024,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"oneplus-10-pro\",\"name\":\"OnePlus 10 Pro\",\"brand\":\"OnePlus\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":919,\"pixelRatio\":3.5,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-left\",\"color\":\"#2b2b2d\",\"radius\":34,\"bezel\":6,\"statusBar\":36},\"year\":2022,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"oneplus-9\",\"name\":\"OnePlus 9\",\"brand\":\"OnePlus\",\"category\":\"phone\",\"platform\":\"android\",\"width\":412,\"height\":915,\"pixelRatio\":2.625,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-left\",\"color\":\"#b9d3dc\",\"radius\":34,\"bezel\":7,\"statusBar\":36},\"year\":2021,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"xiaomi-mi-10\",\"name\":\"Xiaomi Mi 10\",\"brand\":\"Xiaomi\",\"category\":\"phone\",\"platform\":\"android\",\"width\":393,\"height\":851,\"pixelRatio\":2.75,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-left\",\"color\":\"#6b8a86\",\"radius\":34,\"bezel\":6,\"statusBar\":36},\"year\":2020,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"xiaomi-mi-10t-pro\",\"name\":\"Xiaomi Mi 10T Pro\",\"brand\":\"Xiaomi\",\"category\":\"phone\",\"platform\":\"android\",\"width\":393,\"height\":873,\"pixelRatio\":2.75,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-left\",\"color\":\"#2a2b2e\",\"radius\":30,\"bezel\":8,\"statusBar\":36},\"year\":2020,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"xiaomi-redmi-note-9-pro\",\"name\":\"Redmi Note 9 Pro\",\"brand\":\"Xiaomi\",\"category\":\"phone\",\"platform\":\"android\",\"width\":393,\"height\":873,\"pixelRatio\":2.75,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-centre\",\"color\":\"#3a3d42\",\"radius\":30,\"bezel\":9,\"statusBar\":36},\"year\":2020,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"xiaomi-redmi-note-8-pro\",\"name\":\"Redmi Note 8 Pro\",\"brand\":\"Xiaomi\",\"category\":\"phone\",\"platform\":\"android\",\"width\":393,\"height\":851,\"pixelRatio\":2.75,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-waterdrop\",\"color\":\"#4a4d52\",\"radius\":26,\"bezel\":9,\"statusBar\":36},\"year\":2019,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"huawei-mate-30-pro\",\"name\":\"Huawei Mate 30 Pro\",\"brand\":\"Huawei\",\"category\":\"phone\",\"platform\":\"android\",\"width\":392,\"height\":800,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-notch-wide\",\"color\":\"#c7c9cc\",\"radius\":34,\"bezel\":4,\"statusBar\":36},\"year\":2019,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"huawei-mate-20-pro\",\"name\":\"Huawei Mate 20 Pro\",\"brand\":\"Huawei\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":780,\"pixelRatio\":4,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-notch-wide\",\"color\":\"#4b3d6b\",\"radius\":34,\"bezel\":6,\"statusBar\":36},\"year\":2018,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"huawei-nova-7i\",\"name\":\"Huawei Nova 7i\",\"brand\":\"Huawei\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":770,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-hole-left\",\"color\":\"#2a2a2c\",\"radius\":30,\"bezel\":9,\"statusBar\":36},\"year\":2020,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"honor-9x\",\"name\":\"Honor 9X\",\"brand\":\"Honor\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":780,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-no-cutout\",\"color\":\"#2b2c2f\",\"radius\":26,\"bezel\":8,\"statusBar\":36},\"year\":2019,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"honor-8x\",\"name\":\"Honor 8X\",\"brand\":\"Honor\",\"category\":\"phone\",\"platform\":\"android\",\"width\":360,\"height\":780,\"pixelRatio\":3,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-notch\",\"color\":\"#2d4f8e\",\"radius\":26,\"bezel\":8,\"statusBar\":36},\"year\":2018,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"vivo-y20\",\"name\":\"vivo Y20\",\"brand\":\"vivo\",\"category\":\"phone\",\"platform\":\"android\",\"width\":385,\"height\":854,\"pixelRatio\":1.875,\"userAgent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\",\"frame\":{\"family\":\"android-waterdrop\",\"color\":\"#2c2c30\",\"radius\":26,\"bezel\":9,\"statusBar\":36},\"year\":2020,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"ipad-pro-11-m4\",\"name\":\"iPad Pro 11-inch (M4)\",\"brand\":\"Apple\",\"category\":\"tablet\",\"platform\":\"ipados\",\"width\":834,\"height\":1210,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPad; CPU OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"ipad-pro\",\"color\":\"#d6d7d9\",\"radius\":18,\"bezel\":16,\"statusBar\":24},\"year\":2024,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"ipad-air-11-m2\",\"name\":\"iPad Air 11-inch (M2)\",\"brand\":\"Apple\",\"category\":\"tablet\",\"platform\":\"ipados\",\"width\":820,\"height\":1180,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPad; CPU OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"ipad\",\"color\":\"#9fb1c6\",\"radius\":18,\"bezel\":20,\"statusBar\":24},\"year\":2024,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"ipad-mini-7\",\"name\":\"iPad mini (7th gen)\",\"brand\":\"Apple\",\"category\":\"tablet\",\"platform\":\"ipados\",\"width\":744,\"height\":1133,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPad; CPU OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"ipad-mini\",\"color\":\"#ded6c8\",\"radius\":20,\"bezel\":18,\"statusBar\":24},\"year\":2024,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"ipad-11th-gen\",\"name\":\"iPad (11th gen)\",\"brand\":\"Apple\",\"category\":\"tablet\",\"platform\":\"ipados\",\"width\":820,\"height\":1180,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPad; CPU OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"ipad\",\"color\":\"#d9dadc\",\"radius\":18,\"bezel\":20,\"statusBar\":24},\"year\":2025,\"source\":\"https://www.ios-resolution.com/\"},{\"id\":\"macbook-air-13-m4\",\"name\":\"MacBook Air 13-inch (M4)\",\"brand\":\"Apple\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":1280,\"height\":832,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15\",\"frame\":{\"family\":\"macbook-notch\",\"color\":\"#c7d3dc\",\"radius\":10,\"bezel\":14,\"statusBar\":0},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"macbook-air-15-m4\",\"name\":\"MacBook Air 15-inch (M4)\",\"brand\":\"Apple\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":1440,\"height\":932,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15\",\"frame\":{\"family\":\"macbook-notch\",\"color\":\"#2e3440\",\"radius\":10,\"bezel\":14,\"statusBar\":0},\"year\":2025,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"macbook-pro-14-m4\",\"name\":\"MacBook Pro 14-inch (M4)\",\"brand\":\"Apple\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":1512,\"height\":982,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15\",\"frame\":{\"family\":\"macbook-notch\",\"color\":\"#2f2f31\",\"radius\":10,\"bezel\":14,\"statusBar\":0},\"year\":2024,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"macbook-pro-16-m4\",\"name\":\"MacBook Pro 16-inch (M4)\",\"brand\":\"Apple\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":1728,\"height\":1117,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15\",\"frame\":{\"family\":\"macbook-notch\",\"color\":\"#d3d4d6\",\"radius\":10,\"bezel\":14,\"statusBar\":0},\"year\":2024,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"macbook-pro-16-2019\",\"name\":\"MacBook Pro 16-inch (2019)\",\"brand\":\"Apple\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":1536,\"height\":960,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15\",\"frame\":{\"family\":\"macbook\",\"color\":\"#8e8f92\",\"radius\":6,\"bezel\":22,\"statusBar\":0},\"year\":2019,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"macbook-air-13-2020\",\"name\":\"MacBook Air 13-inch (2020)\",\"brand\":\"Apple\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":1280,\"height\":800,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15\",\"frame\":{\"family\":\"macbook\",\"color\":\"#e2cdb8\",\"radius\":6,\"bezel\":28,\"statusBar\":0},\"year\":2020,\"source\":\"https://yesviz.com/devices.php\"},{\"id\":\"apple-studio-display\",\"name\":\"Studio Display\",\"brand\":\"Apple\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":2560,\"height\":1440,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15\",\"frame\":{\"family\":\"studio-display\",\"color\":\"#c9cacd\",\"radius\":6,\"bezel\":51,\"statusBar\":0},\"year\":2026,\"source\":\"https://www.apple.com/studio-display/specs/\"},{\"id\":\"apple-studio-display-xdr\",\"name\":\"Studio Display XDR\",\"brand\":\"Apple\",\"category\":\"desktop\",\"platform\":\"macos\",\"width\":2560,\"height\":1440,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15\",\"frame\":{\"family\":\"studio-display-xdr\",\"color\":\"#c9cacd\",\"radius\":6,\"bezel\":51,\"statusBar\":0},\"year\":2026,\"source\":\"https://www.apple.com/studio-display-xdr/specs/\"},{\"id\":\"laptop-1536x864\",\"name\":\"Laptop 1536 × 864\",\"brand\":\"Generic\",\"category\":\"desktop\",\"platform\":\"windows\",\"width\":1536,\"height\":864,\"pixelRatio\":1,\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\",\"frame\":{\"family\":\"laptop\",\"color\":\"#3a3b3e\",\"radius\":4,\"bezel\":16,\"statusBar\":0},\"source\":\"https://gs.statcounter.com/screen-resolution-stats/desktop/worldwide\"},{\"id\":\"laptop-1366x768\",\"name\":\"Laptop 1366 × 768\",\"brand\":\"Generic\",\"category\":\"desktop\",\"platform\":\"windows\",\"width\":1366,\"height\":768,\"pixelRatio\":1,\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\",\"frame\":{\"family\":\"laptop\",\"color\":\"#3a3b3e\",\"radius\":4,\"bezel\":18,\"statusBar\":0},\"source\":\"https://gs.statcounter.com/screen-resolution-stats/desktop/worldwide\"},{\"id\":\"display-1280x720\",\"name\":\"Display 1280 × 720\",\"brand\":\"Generic\",\"category\":\"desktop\",\"platform\":\"windows\",\"width\":1280,\"height\":720,\"pixelRatio\":1,\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\",\"frame\":{\"family\":\"laptop\",\"color\":\"#3a3b3e\",\"radius\":4,\"bezel\":18,\"statusBar\":0},\"source\":\"https://gs.statcounter.com/screen-resolution-stats/desktop/worldwide\"},{\"id\":\"monitor-2560x1440\",\"name\":\"Monitor 2560 × 1440\",\"brand\":\"Generic\",\"category\":\"desktop\",\"platform\":\"windows\",\"width\":2560,\"height\":1440,\"pixelRatio\":1,\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36\",\"frame\":{\"family\":\"monitor\",\"color\":\"#2a2a2c\",\"radius\":4,\"bezel\":10,\"statusBar\":0},\"source\":\"https://gs.statcounter.com/screen-resolution-stats/desktop/worldwide\"},{\"id\":\"apple-watch-series-6-44mm\",\"name\":\"Apple Watch Series 6 (44mm)\",\"brand\":\"Apple\",\"category\":\"watch\",\"platform\":\"watchos\",\"width\":184,\"height\":224,\"pixelRatio\":2,\"userAgent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"frame\":{\"family\":\"apple-watch\",\"color\":\"#6b6c6e\",\"radius\":40,\"bezel\":12,\"statusBar\":0},\"year\":2020,\"source\":\"https://www.ios-resolution.com/\"}]");
 	// src/sim/geometry.ts
 	var MIN_SCALE = .25;
 	var TOUCH_CATEGORIES = /* @__PURE__ */ new Set([
@@ -317,7 +317,7 @@
 		return TOUCH_CATEGORIES.has(device.category);
 	}
 	function canRotate(device) {
-		return device.category !== "desktop";
+		return device.category === "phone" || device.category === "tablet";
 	}
 	function screenSize(device, o) {
 		if (o === "landscape" && canRotate(device)) return {
@@ -339,13 +339,22 @@
 	}
 	var ANDROID_CHROME_BAR = 56;
 	var ANDROID_GESTURE_BAR = 24;
+	function safariMajor(userAgent) {
+		const m = /Version\/(\d+)/.exec(userAgent);
+		return m ? Number(m[1]) : null;
+	}
+	var FLOATING_SAFARI = 26;
 	function screenUiFor(device) {
 		const { category, platform, frame } = device;
 		if (category === "desktop" || category === "watch") return "none";
 		if (platform === "ipados") return "ipados";
 		if (platform === "android" || platform === "wearos") return "android";
 		if (platform === "ios" && frame.family.startsWith("iphone-duo")) return "ios-duo";
-		if (platform === "ios") return frame.style === "home-button" ? "ios-home" : "ios";
+		if (platform === "ios") {
+			const safari = safariMajor(device.userAgent);
+			if (safari !== null && safari < FLOATING_SAFARI) return "ios-legacy";
+			return frame.style === "home-button" ? "ios-home" : "ios";
+		}
 		return "none";
 	}
 	function uiInsets(device, o, collapsed = false) {
@@ -373,6 +382,25 @@
 				...none,
 				top: statusBarFor(device)
 			} : none;
+			case "ios-legacy": {
+				const sb = statusBarFor(device);
+				const homeButton = device.frame.style === "home-button";
+				if (portrait) {
+					const strip = homeButton ? 0 : 34;
+					return {
+						...none,
+						top: sb,
+						bottom: (collapsed ? 26 : 99) + strip
+					};
+				}
+				const side = homeButton ? 0 : sb;
+				return {
+					top: collapsed ? 0 : 50,
+					bottom: 0,
+					left: side,
+					right: side
+				};
+			}
 			case "ios-duo":
 				if (device.frame.family === "iphone-duo-folded") return portrait ? {
 					...none,
@@ -446,7 +474,8 @@
 		lastDeviceId: null,
 		zoom: "fit",
 		orientation: "portrait",
-		scheme: null
+		scheme: null,
+		frameless: false
 	};
 	function isRecord(v) {
 		return typeof v === "object" && v !== null && !Array.isArray(v);
@@ -460,7 +489,8 @@
 			lastDeviceId: typeof p.lastDeviceId === "string" ? p.lastDeviceId : DEFAULT_PREFS.lastDeviceId,
 			zoom: p.zoom === "fit" ? "fit" : typeof p.zoom === "number" ? clampZoom(p.zoom) : DEFAULT_PREFS.zoom,
 			orientation: p.orientation === "portrait" || p.orientation === "landscape" ? p.orientation : DEFAULT_PREFS.orientation,
-			scheme: p.scheme === "light" || p.scheme === "dark" ? p.scheme : DEFAULT_PREFS.scheme
+			scheme: p.scheme === "light" || p.scheme === "dark" ? p.scheme : DEFAULT_PREFS.scheme,
+			frameless: p.frameless === true
 		};
 	}
 	function randomId() {
@@ -582,6 +612,33 @@
 		}
 		return s;
 	}
+	function fillIcon(d, size = 22) {
+		const s = document.createElementNS(SVG_NS$1, "svg");
+		s.setAttribute("viewBox", "0 0 16 16");
+		s.setAttribute("width", String(size));
+		s.setAttribute("height", String(size));
+		s.setAttribute("fill", "none");
+		s.setAttribute("aria-hidden", "true");
+		const p = document.createElementNS(SVG_NS$1, "path");
+		p.setAttribute("d", d);
+		p.setAttribute("fill", "currentColor");
+		p.setAttribute("fill-rule", "evenodd");
+		p.setAttribute("clip-rule", "evenodd");
+		s.appendChild(p);
+		return s;
+	}
+	var THEME_RING = "M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11";
+	var THEME_HATCH = "M8 2.5V13.5M8 4.1L9.41 2.69M8 6.2L10.88 3.32M8 8.3L12.04 4.26M8 10.4L12.9 5.5M8 12.5L13.42 7.08M9.24 13.36L13.36 9.24";
+	function themeIcon(size = 22) {
+		const s = fillIcon(THEME_RING, size);
+		const hatch = document.createElementNS(SVG_NS$1, "path");
+		hatch.setAttribute("d", THEME_HATCH);
+		hatch.setAttribute("fill", "none");
+		hatch.setAttribute("stroke", "currentColor");
+		hatch.setAttribute("stroke-width", "1.1");
+		s.appendChild(hatch);
+		return s;
+	}
 	function sheet(css) {
 		if (typeof CSSStyleSheet !== "undefined" && typeof CSSStyleSheet.prototype.replaceSync === "function") try {
 			const s = new CSSStyleSheet();
@@ -660,6 +717,18 @@
 			}
 		};
 	}
+	// src/overlay/outside.ts
+	function outsideClick(s, path, parts) {
+		const out = [];
+		if (s.panelOpen) {
+			if (!path.some((n) => n === parts.panel || n instanceof Element && (n.classList.contains("dlg") || n.classList.contains("scrim") || n.getAttribute("aria-label") === "Devices"))) out.push({ type: "close-panel" });
+		}
+		if (s.popover !== "none" && !path.includes(parts.toolbar)) out.push({
+			type: "toggle-popover",
+			popover: s.popover
+		});
+		return out;
+	}
 	// src/sim/url.ts
 	var STORE_HOSTS = /* @__PURE__ */ new Set(["chromewebstore.google.com", "chrome.google.com"]);
 	function canSimulate(url) {
@@ -674,11 +743,101 @@
 		if (STORE_HOSTS.has(u.hostname)) return false;
 		return true;
 	}
+	var LOCAL = /^(localhost|[a-z0-9-]+\.localhost|127(\.\d{1,3}){3}|\[::1\])(:\d+)?([/?#]|$)/i;
 	function normalizeAddress(input) {
 		const trimmed = input.trim();
 		if (!trimmed || /\s/.test(trimmed)) return null;
-		const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(trimmed) ? trimmed : `https://${trimmed}`;
+		const withScheme = LOCAL.test(trimmed) ? `http://${trimmed}` : /^[a-z][a-z0-9+.-]*:/i.test(trimmed) ? trimmed : `https://${trimmed}`;
 		return canSimulate(withScheme) ? withScheme : null;
+	}
+	// src/overlay/icons.ts
+	var ICON = {
+		back: ["M15 5l-7 7 7 7"],
+		forward: ["M9 5l7 7-7 7"],
+		home: ["M3 11l9-8 9 8", "M5 10v10h14V10"],
+		globe: ["M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z", "M3 12h18"],
+		lines: [
+			"M4 6h16",
+			"M4 12h16",
+			"M4 18h10"
+		],
+		moreV: [
+			"M12 5h.01",
+			"M12 12h.01",
+			"M12 19h.01"
+		],
+		reload: ["M20 11a8 8 0 1 0-2.3 6.3", "M20 4v7h-7"],
+		more: [
+			"M5 12h.01",
+			"M12 12h.01",
+			"M19 12h.01"
+		],
+		share: [
+			"M12 3v12",
+			"M8 7l4-4 4 4",
+			"M8 10H5v11h14V10h-3"
+		],
+		book: ["M12 6.5C10 5 7 4.5 3.5 5v14c3.5-.5 6.5 0 8.5 1.5c2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z", "M12 6.5v14"],
+		tabs: ["M8 8h12v12H8z", "M4 16V4h12"],
+		plus: ["M12 5v14", "M5 12h14"]
+	};
+	// src/overlay/navBar.ts
+	function needsNavBar(device) {
+		return screenUiFor(device) === "none";
+	}
+	function createNavBar(dispatch, onGo) {
+		const go = (label, action, paths) => h("button", {
+			type: "button",
+			class: "ico",
+			title: label,
+			"aria-label": label,
+			onclick: () => onGo(action)
+		}, [svgIcon([...paths], 18)]);
+		const host = h("span", {
+			class: "host",
+			contenteditable: "true",
+			role: "textbox",
+			"aria-label": "Address",
+			spellcheck: "false"
+		});
+		host.addEventListener("focus", () => {
+			host.textContent = host.dataset.url || host.dataset.host || "";
+		});
+		host.addEventListener("blur", () => {
+			host.textContent = host.dataset.host || "";
+		});
+		host.addEventListener("keydown", (e) => {
+			if (e.key === "Escape") {
+				host.blur();
+				return;
+			}
+			if (e.key !== "Enter") return;
+			e.preventDefault();
+			const next = normalizeAddress(host.textContent ?? "");
+			if (next) dispatch({
+				type: "navigate",
+				url: next
+			});
+			host.blur();
+		});
+		const el = h("div", {
+			class: "navbar",
+			hidden: true
+		}, [
+			go("Back", "back", ICON.back),
+			go("Forward", "forward", ICON.forward),
+			go("Reload", "reload", ICON.reload),
+			h("div", { class: "field" }, [host])
+		]);
+		return {
+			el,
+			update(s) {
+				el.hidden = !needsNavBar(s.device);
+				host.dataset.host = s.host;
+				host.dataset.url = s.url;
+				if (!host.matches(":focus")) host.textContent = s.host;
+			}
+		};
 	}
 	// src/overlay/state.ts
 	function hostOf(url) {
@@ -702,7 +861,8 @@
 			barsCollapsed: false,
 			pageColor: null,
 			pageSource: null,
-			scheme: prefs.scheme ?? (computerDark ? "dark" : "light")
+			scheme: prefs.scheme ?? (computerDark ? "dark" : "light"),
+			frameless: prefs.frameless ?? false
 		};
 	}
 	function reduce(s, a) {
@@ -763,6 +923,10 @@
 				pageColor: null,
 				pageSource: null
 			};
+			case "toggle-frame": return {
+				...s,
+				frameless: !s.frameless
+			};
 			case "bars-collapse": return s.barsCollapsed ? s : {
 				...s,
 				barsCollapsed: true
@@ -798,7 +962,8 @@
 			ffUA: c.ffUA,
 			ffPlatform: c.ffPlatform,
 			ffTouch: c.ffTouch,
-			ffScheme: c.ffScheme
+			ffScheme: c.ffScheme,
+			ffScreen: c.ffScreen
 		});
 	}
 	// src/overlay/bodies/svg.ts
@@ -814,6 +979,11 @@
 		const k = Math.max(0, Math.min(r, w / 2, h / 2));
 		if (k === 0) return `M${r2(x)} ${r2(y)}h${r2(w)}v${r2(h)}h${r2(-w)}Z`;
 		return `M${r2(x + k)} ${r2(y)}H${r2(x + w - k)}A${r2(k)} ${r2(k)} 0 0 1 ${r2(x + w)} ${r2(y + k)}V${r2(y + h - k)}A${r2(k)} ${r2(k)} 0 0 1 ${r2(x + w - k)} ${r2(y + h)}H${r2(x + k)}A${r2(k)} ${r2(k)} 0 0 1 ${r2(x)} ${r2(y + h - k)}V${r2(y + k)}A${r2(k)} ${r2(k)} 0 0 1 ${r2(x + k)} ${r2(y)}Z`;
+	}
+	function rrect4(x, y, w, h, r) {
+		const [tl, tr, br, bl] = r.map((v) => Math.max(0, Math.min(v, w / 2, h / 2)));
+		const arc = (v, ex, ey) => v ? `A${r2(v)} ${r2(v)} 0 0 1 ${r2(ex)} ${r2(ey)}` : "";
+		return `M${r2(x + tl)} ${r2(y)}H${r2(x + w - tr)}${arc(tr, x + w, y + tr)}V${r2(y + h - br)}${arc(br, x + w - br, y + h)}H${r2(x + bl)}${arc(bl, x, y + h - bl)}V${r2(y + tl)}${arc(tl, x + tl, y)}Z`;
 	}
 	function rgb(hex) {
 		const n = parseInt(hex.slice(1), 16);
@@ -1000,28 +1170,43 @@
 		const bt = o.bezelTop ?? o.bezel;
 		const bb = o.bezelBottom ?? o.bezel;
 		const e = o.edge;
-		const w = o.screen.width + 2 * (o.bezel + e);
+		const sw = o.spineWidth ?? 0;
+		const w = o.screen.width + 2 * (o.bezel + e) + sw;
 		const h = o.screen.height + bt + bb + 2 * e;
 		const x = PAD;
 		const y = PAD;
 		const R = o.outerRadius ?? o.radius + o.bezel + e;
+		const sr = o.spineRadius;
+		const RL = sr === void 0 ? R : sr + o.bezel + e;
+		const shape = (sx, sy, sw, sh, i) => sr === void 0 ? rrect(sx, sy, sw, sh, R - i) : rrect4(sx, sy, sw, sh, [
+			RL - i,
+			R - i,
+			R - i,
+			RL - i
+		]);
 		const screen = {
-			x: x + e + o.bezel,
+			x: x + e + sw + o.bezel,
 			y: y + e + bt,
 			width: o.screen.width,
 			height: o.screen.height,
 			radius: o.radius
 		};
+		if (sr !== void 0) screen.radii = [
+			sr,
+			o.radius,
+			o.radius,
+			sr
+		];
 		drawButtons(c, o.buttons, x, y, w, h);
 		el("path", {
-			d: rrect(x, y, w, h, R),
+			d: shape(x, y, w, h, 0),
 			fill: c.linear("edge", edgeStops(c.color, o.finish)),
 			"data-part": "edge",
 			"data-r": R
 		}, c.body);
 		const band = o.finish === "plastic" ? .18 : o.finish === "polished" ? .5 : .32;
 		el("path", {
-			d: rrect(x + e * .5, y + e * .5, w - e, h - e, R - e * .5),
+			d: shape(x + e * .5, y + e * .5, w - e, h - e, e * .5),
 			fill: c.linear("band", [
 				[0, lighten(c.color, band)],
 				[.45, mix(c.color, "#000000", .05)],
@@ -1034,14 +1219,14 @@
 			])
 		}, c.body);
 		el("path", {
-			d: rrect(7.25, 7.25, w - 2.5, h - 2.5, R - 1.25),
+			d: shape(7.25, 7.25, w - 2.5, h - 2.5, 1.25),
 			fill: "none",
 			stroke: "#ffffff",
 			"stroke-opacity": .3,
 			"stroke-width": 1
 		}, c.body);
 		el("path", {
-			d: rrect(6.4, 6.4, w - .8, h - .8, R - .4),
+			d: shape(6.4, 6.4, w - .8, h - .8, .4),
 			fill: "none",
 			stroke: "#000000",
 			"stroke-opacity": .55,
@@ -1056,13 +1241,13 @@
 			"fill-opacity": .75
 		}, c.body);
 		el("path", {
-			d: rrect(x + e, y + e, w - 2 * e, h - 2 * e, R - e),
+			d: shape(x + e + sw, y + e, w - 2 * e - sw, h - 2 * e, e),
 			fill: "#050506",
 			stroke: "#000000",
 			"stroke-width": 1
 		}, c.body);
 		el("path", {
-			d: rrect(x + e, y + e, w - 2 * e, h - 2 * e, R - e),
+			d: shape(x + e + sw, y + e, w - 2 * e - sw, h - 2 * e, e),
 			fill: c.linear("sheen", [[
 				0,
 				"#ffffff",
@@ -1079,7 +1264,7 @@
 			])
 		}, c.body);
 		el("path", {
-			d: rrect(screen.x - .5, screen.y - .5, screen.width + 1, screen.height + 1, screen.radius + .5),
+			d: screen.radii ? rrect4(screen.x - .5, screen.y - .5, screen.width + 1, screen.height + 1, screen.radii.map((v) => v + .5)) : rrect(screen.x - .5, screen.y - .5, screen.width + 1, screen.height + 1, screen.radius + .5),
 			fill: "#000000"
 		}, c.body);
 		o.front?.(c, {
@@ -1393,22 +1578,25 @@
 	}
 	function duoCamera(c, s) {
 		const g = el("g", { "data-cutout": "camera" }, c.over);
-		const cx = s.x + s.width - 42;
-		const cy = s.y + 22;
 		el("circle", {
-			cx,
-			cy,
-			r: 7.2,
-			fill: "#0b0c0f"
+			cx: s.x + s.width - 50,
+			cy: s.y + 50,
+			r: 17,
+			fill: "#050506",
+			stroke: "#2a2b2e",
+			"stroke-width": 1
 		}, g);
-		lens(g, cx, cy, 6);
 	}
+	var DUO_HINGE = 12;
+	var SPINE_OUT = 0;
 	function iphoneDuo(c, d, s, open) {
 		return drawPhone(c, {
 			screen: s,
 			radius: d.frame.radius,
+			spineRadius: open ? void 0 : 2,
+			spineWidth: open ? 0 : DUO_HINGE,
 			bezel: d.frame.bezel,
-			edge: 4,
+			edge: open ? 4 : 3,
 			finish: "satin",
 			buttons: open ? [
 				{
@@ -1429,20 +1617,20 @@
 				}
 			] : [
 				{
+					side: "T",
+					at: .469,
+					len: .115
+				},
+				{
+					side: "T",
+					at: .622,
+					len: .112
+				},
+				{
 					side: "R",
-					at: .16,
-					len: .1,
+					at: .26,
+					len: .19,
 					part: "touch-id"
-				},
-				{
-					side: "R",
-					at: .31,
-					len: .065
-				},
-				{
-					side: "R",
-					at: .4,
-					len: .065
 				}
 			],
 			antenna: [.12, .88],
@@ -1457,16 +1645,47 @@
 						fill: seam
 					}, cc.body);
 				} else {
-					const inset = b.h * .06;
+					const width = 15;
+					const shade = cc.linear("spine", [
+						[0, darken(cc.color, .35)],
+						[.3, lighten(cc.color, .55)],
+						[.55, lighten(cc.color, .2)],
+						[1, darken(cc.color, .25)]
+					], [
+						0,
+						0,
+						1,
+						0
+					]);
+					const g = el("g", { "data-part": "spine" }, cc.body);
 					el("rect", {
-						x: b.x - 1,
-						y: b.y + inset,
-						width: 3,
-						height: b.h - 2 * inset,
-						rx: 1.5,
-						fill: darken(cc.color, .3),
+						x: b.x - SPINE_OUT,
+						y: b.y + 3,
+						width,
+						height: b.h - 6,
+						rx: width / 2,
+						fill: shade,
+						stroke: "#000000",
+						"stroke-opacity": .4,
+						"stroke-width": .6,
 						"data-part": "hinge"
-					}, cc.body);
+					}, g);
+					el("rect", {
+						x: b.x - SPINE_OUT + width / 2 - .4,
+						y: b.y + 10,
+						width: .8,
+						height: b.h - 20,
+						fill: darken(cc.color, .5),
+						"fill-opacity": .6
+					}, g);
+					el("rect", {
+						x: b.x - SPINE_OUT + width - 1.2,
+						y: b.y + 2,
+						width: 1.2,
+						height: b.h - 4,
+						fill: "#000000",
+						"fill-opacity": .55
+					}, g);
 				}
 			},
 			cutout: open ? (cc, sr) => crease(cc, sr, true) : duoCamera
@@ -1992,11 +2211,12 @@
 			width: neckW,
 			height: neckBottom - neckTop,
 			fill: c.linear("neck", [
-				[0, darken(alu, .18)],
-				[.12, lighten(alu, .18)],
-				[.5, lighten(alu, .3)],
-				[.88, lighten(alu, .12)],
-				[1, darken(alu, .22)]
+				[0, darken(alu, .3)],
+				[.015, lighten(alu, .35)],
+				[.04, lighten(alu, .12)],
+				[.96, lighten(alu, .06)],
+				[.985, darken(alu, .12)],
+				[1, darken(alu, .35)]
 			], [
 				0,
 				0,
@@ -2371,7 +2591,13 @@
 			y: p.width - ps.x - ps.width,
 			width: ps.height,
 			height: ps.width,
-			radius: ps.radius
+			radius: ps.radius,
+			...ps.radii ? { radii: [
+				ps.radii[1],
+				ps.radii[2],
+				ps.radii[3],
+				ps.radii[0]
+			] } : {}
 		} : ps;
 		return {
 			svg: root("body", width, height, c.bodyDefs, c.body, transform),
@@ -2421,7 +2647,7 @@
 		screenEl.style.top = `${s.y}px`;
 		screenEl.style.width = `${s.width}px`;
 		screenEl.style.height = `${s.height}px`;
-		screenEl.style.borderRadius = `${s.radius}px`;
+		screenEl.style.borderRadius = s.radii ? s.radii.map((r) => `${r}px`).join(" ") : `${s.radius}px`;
 		return body;
 	}
 	// src/overlay/frameLoad.ts
@@ -2504,65 +2730,6 @@
 		const mix = (v) => Math.round(v + (toward - v) * k);
 		return `rgb(${mix(c.r)}, ${mix(c.g)}, ${mix(c.b)})`;
 	}
-	// src/overlay/icons.ts
-	var ICON = {
-		close: ["M6 6l12 12", "M18 6L6 18"],
-		devices: [
-			"M3 5h13v10H3z",
-			"M1 18h12",
-			"M17 9h5v11h-5z"
-		],
-		info: [
-			"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z",
-			"M12 11v5",
-			"M12 8h.01"
-		],
-		rotate: [
-			"M4 12a8 8 0 0 1 14-5l2 2",
-			"M20 4v5h-5",
-			"M20 12a8 8 0 0 1-14 5l-2-2",
-			"M4 20v-5h5"
-		],
-		zoom: [
-			"M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14z",
-			"M16 16l5 5",
-			"M8 11h6",
-			"M11 8v6"
-		],
-		camera: ["M3 8h4l2-3h6l2 3h4v11H3z", "M12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7z"],
-		back: ["M15 5l-7 7 7 7"],
-		forward: ["M9 5l7 7-7 7"],
-		home: ["M3 11l9-8 9 8", "M5 10v10h14V10"],
-		globe: ["M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z", "M3 12h18"],
-		lines: [
-			"M4 6h16",
-			"M4 12h16",
-			"M4 18h10"
-		],
-		moreV: [
-			"M12 5h.01",
-			"M12 12h.01",
-			"M12 19h.01"
-		],
-		reload: ["M20 11a8 8 0 1 0-2.3 6.3", "M20 4v7h-7"],
-		more: [
-			"M5 12h.01",
-			"M12 12h.01",
-			"M19 12h.01"
-		],
-		sun: [
-			"M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8z",
-			"M12 2v2",
-			"M12 20v2",
-			"M2 12h2",
-			"M20 12h2",
-			"M4.9 4.9l1.4 1.4",
-			"M17.7 17.7l1.4 1.4",
-			"M4.9 19.1l1.4-1.4",
-			"M17.7 6.3l1.4-1.4"
-		],
-		moon: ["M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"]
-	};
 	// src/overlay/statusGlyphs.ts
 	var NS = "http://www.w3.org/2000/svg";
 	function node(tag, attrs = {}, kids = []) {
@@ -2763,6 +2930,56 @@
 			day: "numeric"
 		});
 	}
+	function duoRing(level) {
+		const NS = "http://www.w3.org/2000/svg";
+		const mk = (tag, attrs, parent) => {
+			const e = document.createElementNS(NS, tag);
+			for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+			parent.appendChild(e);
+			return e;
+		};
+		const svg = document.createElementNS(NS, "svg");
+		svg.setAttribute("class", "duo-ring");
+		svg.setAttribute("viewBox", "0 0 30 30");
+		svg.setAttribute("width", "30");
+		svg.setAttribute("height", "30");
+		const r = 13;
+		const length = 2 * Math.PI * r;
+		mk("circle", {
+			cx: 15,
+			cy: 15,
+			r,
+			fill: "none",
+			stroke: "currentColor",
+			"stroke-opacity": .22,
+			"stroke-width": 2.4
+		}, svg);
+		mk("circle", {
+			cx: 15,
+			cy: 15,
+			r,
+			fill: "none",
+			stroke: "currentColor",
+			"stroke-width": 2.4,
+			"stroke-linecap": "round",
+			"stroke-dasharray": `${(length * level).toFixed(2)} ${length.toFixed(2)}`,
+			transform: "rotate(-90 15 15)"
+		}, svg);
+		mk("path", {
+			d: "M9.6 13.6a7.6 7.6 0 0 1 10.8 0M11.9 16a4.3 4.3 0 0 1 6.2 0",
+			fill: "none",
+			stroke: "currentColor",
+			"stroke-width": 1.9,
+			"stroke-linecap": "round"
+		}, svg);
+		mk("circle", {
+			cx: 15,
+			cy: 18.6,
+			r: 1.35,
+			fill: "currentColor"
+		}, svg);
+		return svg;
+	}
 	function createScreenUi(dispatch, onGo) {
 		const clocks = [];
 		const clock = () => {
@@ -2910,48 +3127,89 @@
 			collapsed = on;
 			for (const el of hosts) el.setAttribute("contenteditable", on ? "false" : "true");
 			safari.classList.toggle("collapsed", on);
+			legacy.classList.toggle("collapsed", on);
+			legacyRow.toggleAttribute("inert", on);
+			for (const btn of legacyField.querySelectorAll(".reload")) btn.toggleAttribute("inert", on);
 			homeInd.classList.toggle("collapsed", on);
 			for (const el of fadeable) {
 				el.toggleAttribute("inert", on);
 				if (on) el.setAttribute("aria-hidden", "true");
 				else el.removeAttribute("aria-hidden");
 			}
-			if (on) {
-				pill.setAttribute("role", "button");
-				pill.setAttribute("tabindex", "0");
-				pill.setAttribute("aria-label", "Show toolbar");
+			for (const f of [pill, legacyField]) if (on) {
+				f.setAttribute("role", "button");
+				f.setAttribute("tabindex", "0");
+				f.setAttribute("aria-label", "Show toolbar");
 			} else {
-				pill.removeAttribute("role");
-				pill.removeAttribute("tabindex");
-				pill.removeAttribute("aria-label");
+				f.removeAttribute("role");
+				f.removeAttribute("tabindex");
+				f.removeAttribute("aria-label");
 			}
 		};
 		const homeInd = h("div", {
 			class: "home-ind",
 			...hidden
 		});
-		const duoForward = h("button", {
-			class: "btn glass",
-			title: "Forward",
-			"aria-label": "Forward",
-			onclick: () => {
-				if (!collapsed) onGo("forward");
-			}
-		}, [svgIcon([...ICON.forward], 22)]);
+		const inertBtn = (cls, label, paths) => h("button", {
+			class: cls,
+			title: label,
+			"aria-label": label,
+			"aria-disabled": "true",
+			disabled: true
+		}, [svgIcon([...paths], 22)]);
 		const duoRail = h("div", { class: "duo-rail" }, [
 			h("span", {
 				class: "duo-status",
 				...hidden
-			}, [clock(), h("span", { class: "icons" }, [iosWifi(15), iosBattery(15, IOS_BATTERY)])]),
+			}, [clock(), duoRing(IOS_BATTERY)]),
 			back("btn glass"),
-			duoForward,
+			inertBtn("btn glass", "Bookmarks", ICON.book),
 			h("span", { class: "grow" }),
-			more("btn glass", ICON.more)
+			h("div", { class: "duo-foot glass" }, [inertBtn("btn", "New tab", ICON.plus), inertBtn("btn", "Tabs", ICON.tabs)])
 		]);
 		const duoBase = h("div", {
 			class: "duo-base",
 			...hidden
 		});
+		const inert = (label, paths) => h("button", {
+			class: "tb",
+			title: label,
+			"aria-label": label,
+			"aria-disabled": "true",
+			disabled: true
+		}, [svgIcon([...paths], 22)]);
+		const legacyField = h("div", {
+			class: "field",
+			onclick: expand,
+			onkeydown: (e) => {
+				if (collapsed && (e.key === "Enter" || e.key === " ")) {
+					e.preventDefault();
+					expand();
+				}
+			}
+		}, [
+			h("span", {
+				class: "aa",
+				...hidden
+			}, [h("small", { text: "A" }), document.createTextNode("A")]),
+			host(),
+			reload(15)
+		]);
+		const legacyRow = h("div", { class: "lrow" }, [
+			back("tb"),
+			h("button", {
+				class: "tb",
+				title: "Forward",
+				"aria-label": "Forward",
+				onclick: () => {
+					if (!collapsed) onGo("forward");
+				}
+			}, [svgIcon([...ICON.forward], 22)]),
+			inert("Share", ICON.share),
+			inert("Bookmarks", ICON.book),
+			inert("Tabs", ICON.tabs)
+		]);
+		const legacy = h("div", { class: "legacy" }, [legacyField, legacyRow]);
 		const chromeBack = back("ico");
 		const chromeForward = h("button", {
 			class: "ico",
@@ -3024,6 +3282,7 @@
 				pixelStatus,
 				samsungStatus,
 				safari,
+				legacy,
 				homeInd,
 				chrome,
 				gesture,
@@ -3045,24 +3304,36 @@
 					bottom: [],
 					overlay: []
 				};
-				setCollapsed(barsCollapsed && (ui === "ios" || ui === "ios-home" || ui === "ios-duo"));
+				setCollapsed(barsCollapsed && (ui === "ios" || ui === "ios-home" || ui === "ios-legacy" || ui === "ios-duo"));
 				const chromeAway = barsCollapsed && ui === "android";
 				chrome.classList.toggle("collapsed", chromeAway);
 				chrome.toggleAttribute("inert", chromeAway);
 				if (chromeAway) chrome.setAttribute("aria-hidden", "true");
 				else chrome.removeAttribute("aria-hidden");
-				safari.classList.toggle("compact", !portrait && ui !== "ios-duo");
-				safari.classList.remove("duo", "duo-top");
+				const duoOpen = ui === "ios-duo" && device.frame.family !== "iphone-duo-folded";
+				safari.classList.toggle("compact", !portrait && ui !== "ios-duo" || duoOpen);
+				safari.classList.remove("duo", "duo-open");
 				safari.style.left = "";
 				safari.style.right = "";
 				homeInd.style.marginLeft = "";
-				iosStatus.classList.toggle("home", ui === "ios-home");
+				const homeButton = device.frame.style === "home-button";
+				iosStatus.classList.toggle("home", ui === "ios-home" || ui === "ios-legacy" && homeButton);
 				chromeBack.hidden = portrait;
 				chromeForward.hidden = portrait;
 				if (ui === "ios" || ui === "ios-home") {
 					if (portrait) out.top.push(sized(iosStatus, uiInsets(device, o).top, ui === "ios" ? 17 : 15));
 					out.overlay.push(safari);
 					if (ui === "ios" && portrait) out.overlay.push(homeInd);
+				} else if (ui === "ios-legacy") {
+					const ins = uiInsets(device, o, barsCollapsed);
+					legacy.classList.toggle("land", !portrait);
+					legacy.style.height = `${portrait ? ins.bottom : ins.top}px`;
+					legacy.style.paddingBottom = portrait && !homeButton ? `34px` : "";
+					if (portrait) {
+						out.top.push(sized(iosStatus, statusBarFor(device), homeButton ? 15 : 17));
+						out.bottom.push(legacy);
+						if (!homeButton) out.overlay.push(homeInd);
+					} else out.top.push(legacy);
 				} else if (ui === "ios-duo") {
 					if (device.frame.family === "iphone-duo-folded") {
 						const clear = `96px`;
@@ -3074,7 +3345,7 @@
 						out.bottom.push(sized(duoBase, 60, 15));
 						out.overlay.push(duoRail, safari, homeInd);
 					} else {
-						safari.classList.add("duo-top");
+						safari.classList.add("duo-open");
 						out.top.push(sized(iosStatus, 49, 17));
 						out.overlay.push(safari, homeInd);
 					}
@@ -3135,11 +3406,12 @@ svg.cutouts{z-index:2;pointer-events:none}
 .status.android .r{gap:5px}
 .status.android.samsung .clock{font-weight:600}
 .device[data-family$=hole-left] .status.android{padding-left:52px}
-iframe{border:0;display:block;flex:none;background:#fff}
+iframe{border:0;display:block;flex:none;background:var(--page-bg,#fff)}
 .safari{position:absolute;left:14px;right:14px;bottom:26px;display:flex;gap:8px;align-items:center;z-index:3;pointer-events:none}
 .safari>*{pointer-events:auto}
 .safari.compact{left:50%;right:auto;width:min(420px,calc(100% - 28px));transform:translateX(-50%);bottom:12px}
 .glass{background:rgba(250,250,252,.72);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 6px 18px rgba(0,0,0,.14);color:#111}
+.screen[data-page-fg=light] .glass{background:rgba(38,38,42,.72);box-shadow:0 0 0 .5px rgba(255,255,255,.16),0 6px 18px rgba(0,0,0,.45);color:#f2f2f7}
 .safari .btn{width:46px;height:46px;border-radius:23px;border:0;padding:0;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
 .safari .btn[aria-disabled=true]{cursor:default}
 .safari .url{flex:1;min-width:0;height:46px;border-radius:23px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;font:500 15px -apple-system,system-ui,sans-serif}
@@ -3159,23 +3431,43 @@ iframe{border:0;display:block;flex:none;background:#fff}
 .safari.duo .btn{display:none}
 .safari.duo .url{height:36px;border-radius:18px}
 .safari.duo.collapsed{transform:none}
-.safari.duo-top{top:55px;bottom:auto;left:12px;right:12px}
-.safari.duo-top .btn,.safari.duo-top .url{height:38px;border-radius:19px}
-.safari.duo-top .btn{width:38px}
-.safari.duo-top.collapsed{transform:translateY(-8px)}
+.safari.duo-open{width:min(520px,calc(100% - 28px));bottom:22px}
 .duo-base{flex:none;background:var(--bar-bg,#fff)}
-.duo-rail{position:absolute;top:0;bottom:0;right:0;width:84px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;padding:44px 0 18px;background:var(--bar-bg,#fff);color:var(--bar-fg,#000);z-index:3}
-.duo-rail.left{right:auto;left:0}
-.duo-rail .duo-status{display:flex;flex-direction:column;align-items:center;gap:7px;margin-bottom:6px;font:600 15px/1 -apple-system,"SF Pro Text",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.duo-rail .icons{display:flex;gap:4px;align-items:center}
+.duo-rail{position:absolute;top:0;bottom:0;right:0;width:84px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:12px;padding:78px 0 18px;background:var(--bar-bg,#fff);color:var(--bar-fg,#000);z-index:3}
+.duo-rail.left{right:auto;left:0;padding-top:80px} /* turned, the camera sits ~42px down the column */
+.duo-rail .duo-status{display:flex;flex-direction:column;align-items:center;gap:7px;margin-bottom:6px;font:600 17px/1 -apple-system,"SF Pro Text",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.duo-rail .duo-ring{display:block;flex:none;width:36px;height:36px}
 .duo-rail .grow{flex:1}
-.duo-rail .btn{width:42px;height:42px;border-radius:21px;border:0;padding:0;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+.duo-rail .btn{width:48px;height:48px;border-radius:24px;border:0;padding:0;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
 .duo-rail .btn[aria-disabled=true]{cursor:default}
+.duo-rail .duo-foot{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 0;border-radius:26px}
+.duo-rail .duo-foot .btn{background:none;color:inherit}
 .home-ind.collapsed{opacity:0}
+.legacy{--tint:#007aff;--field:rgba(118,118,128,.12);flex:none;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;position:relative;z-index:3;background:rgba(249,249,249,.94);backdrop-filter:blur(20px) saturate(1.8);-webkit-backdrop-filter:blur(20px) saturate(1.8);box-shadow:inset 0 .5px 0 rgba(0,0,0,.22);color:#000;font:400 16px -apple-system,"SF Pro Text",system-ui,sans-serif}
+.screen[data-scheme=dark] .legacy{--tint:#0a84ff;--field:rgba(118,118,128,.24);background:rgba(28,28,30,.94);box-shadow:inset 0 .5px 0 rgba(255,255,255,.15);color:#fff}
+.legacy .field{flex:none;height:39px;margin:9px 12px 7px;border-radius:10px;background:var(--field);display:flex;align-items:center;gap:8px;padding:0 10px;transition:height 250ms ease-out,margin 250ms ease-out,background-color 250ms ease-out,font-size 250ms ease-out}
+.legacy .host{flex:1}
+.legacy .aa{flex:none;font-weight:600;font-size:17px;letter-spacing:-.02em;transition:opacity 250ms ease-out}
+.legacy .aa small{font-size:12px}
+.legacy .reload{transition:opacity 250ms ease-out}
+.legacy .lrow{flex:none;height:44px;display:flex;align-items:center;justify-content:space-around;padding:0 8px;transition:opacity 250ms ease-out}
+.legacy .tb{width:44px;height:44px;border:0;padding:0;background:none;color:var(--tint);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.legacy .tb:disabled{cursor:default}
+.legacy.collapsed .field{height:20px;margin:3px 12px 3px;background:transparent;font-size:13px;cursor:pointer}
+.legacy.collapsed .aa,.legacy.collapsed .reload,.legacy.collapsed .lrow{opacity:0;pointer-events:none}
+.legacy.land{flex-direction:row;align-items:center;gap:2px;padding:0 10px}
+.legacy.land .lrow{display:contents}
+.legacy.land .field{flex:1;min-width:0;margin:0 8px;height:36px}
+.legacy.land .tb:nth-child(1){order:-2}.legacy.land .tb:nth-child(2){order:-1}
+.legacy.land.collapsed{box-shadow:none}
+.legacy~.home-ind{background:#000}
+.screen[data-scheme=dark] .legacy~.home-ind{background:#fff}
+.device.frameless>svg{display:none}
+.device.frameless>.screen{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 14px 36px rgba(0,0,0,.45)}
 .stage.shooting .fit,.stage.shooting .device{transition:none}
 .stage.shooting svg.body{filter:none}
 .stage.shot-screen svg.cutouts{visibility:hidden}
-@media (prefers-reduced-motion:reduce){.safari,.safari .btn,.safari .url,.safari .url .lines,.safari .reload,.home-ind,.fit,.device,.screen{transition:none}.device.turning,.screen.booting iframe,.screen.bars-hide .chrome,.screen.bars-hide iframe,.screen.bars-show .chrome,.screen.bars-show iframe{animation:none}}
+@media (prefers-reduced-motion:reduce){.legacy .field,.legacy .aa,.legacy .reload,.legacy .lrow,.safari,.safari .btn,.safari .url,.safari .url .lines,.safari .reload,.home-ind,.fit,.device,.screen{transition:none}.device.turning,.screen.booting iframe,.screen.bars-hide .chrome,.screen.bars-hide iframe,.screen.bars-show .chrome,.screen.bars-show iframe{animation:none}}
 .host{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;outline:none;cursor:text;border-radius:8px;min-width:2ch}
 .host:focus{background:rgba(255,255,255,.55);padding:0 6px}
 .safari .host{flex:1}
@@ -3204,11 +3496,20 @@ iframe{border:0;display:block;flex:none;background:#fff}
 .ipad-bar{flex:none;height:50px;display:flex;align-items:center;gap:6px;padding:0 14px;background:#f4f5f7;border-bottom:1px solid #dcdde0;color:#111;font:500 15px -apple-system,system-ui,sans-serif}
 .ipad-bar .url{flex:1;max-width:420px;margin:0 auto;height:34px;border-radius:10px;background:rgba(120,120,128,.14);display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;min-width:0}
 .ipad-bar .url .host{flex:1}
+.navbar{position:fixed;left:14px;right:80px;top:12px;height:36px;display:flex;align-items:center;gap:4px;z-index:4}
+.navbar[hidden]{display:none}
+.navbar .ico{width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#bdbdbd;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none}
+.navbar .ico:hover{color:#fff;background:rgba(255,255,255,.08)}
+.navbar .ico:focus-visible{outline:2px solid #4aa3ff;outline-offset:2px}
+.navbar .field{flex:1;min-width:0;max-width:720px;height:34px;margin-left:6px;border-radius:17px;background:#353535;display:flex;align-items:center;padding:0 16px;color:#e8e8e8;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}
+.navbar .host{flex:1;text-align:left;cursor:text}
+.navbar .host:focus{background:none;padding:0}
+.navbar .field:focus-within{box-shadow:0 0 0 2px #4aa3ff}
 .tools{position:fixed;right:14px;top:60px;bottom:14px;width:46px;display:flex;flex-direction:column;gap:6px;align-items:center}
 .tools button{width:46px;height:46px;border:0;border-radius:6px;background:transparent;color:#bdbdbd;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .tools button:hover:not(:disabled){color:#fff;background:rgba(255,255,255,.08)}
 .tools button:disabled{opacity:.35;cursor:default}
-.tools button:focus-visible,.safari button:focus-visible,.duo-rail button:focus-visible,.chrome button:focus-visible,.ipad-bar button:focus-visible,.gesture button:focus-visible,.opt:focus-visible{outline:2px solid #4aa3ff;outline-offset:2px}
+.tools button:focus-visible,.safari button:focus-visible,.legacy button:focus-visible,.legacy .field:focus-visible,.duo-rail button:focus-visible,.chrome button:focus-visible,.ipad-bar button:focus-visible,.gesture button:focus-visible,.opt:focus-visible{outline:2px solid #4aa3ff;outline-offset:2px}
 .tools button.on{background:#2f8cf0;color:#fff}
 .tools hr{width:40px;border:0;border-top:1px solid #555;margin:2px 0}
 .popover{position:fixed;right:70px;top:60px;background:#fff;color:#333;border-radius:6px;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5);font-size:13px}
@@ -3274,6 +3575,7 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 `;
 	// src/overlay/stage.ts
 	var IFRAME_SANDBOX = "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads allow-presentation allow-pointer-lock";
+	var LOAD_GRACE_MS = 3e3;
 	var ALLOW_FEATURES = [
 		"geolocation",
 		"camera",
@@ -3330,6 +3632,11 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 		let lastBars = null;
 		let lastScale = 1;
 		let lastBody = null;
+		let frameless = false;
+		let lastView = {
+			width: 0,
+			height: 0
+		};
 		const pulse = (el, cls) => {
 			el.classList.remove(cls);
 			el.offsetWidth;
@@ -3354,14 +3661,21 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 			}
 			lastBars = s.barsCollapsed;
 		}
+		let arrived = true;
+		let loadWait = 0;
 		function watchLoad(frame) {
 			fail.hidden = true;
 			frame.addEventListener("load", () => {
+				window.clearTimeout(loadWait);
 				let href = "";
 				try {
 					href = frame.contentWindow?.location.href ?? "";
 				} catch {
 					fail.hidden = true;
+					arrived = false;
+					loadWait = window.setTimeout(() => {
+						if (!arrived) fail.hidden = false;
+					}, LOAD_GRACE_MS);
 					return;
 				}
 				fail.hidden = !frameLooksFailed(href);
@@ -3369,7 +3683,11 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 		}
 		watchLoad(iframe);
 		function placeUi(s) {
-			const l = ui.layout(s.device, s.orientation, s.host, s.barsCollapsed, s.url);
+			const l = frameless ? {
+				top: [],
+				bottom: [],
+				overlay: []
+			} : ui.layout(s.device, s.orientation, s.host, s.barsCollapsed, s.url);
 			const key = [
 				l.top,
 				l.bottom,
@@ -3395,6 +3713,7 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 			pinFeatures(f, s.url);
 			f.name = encodeFrameConfig({
 				ffUA: s.device.userAgent,
+				ffScreen: [s.device.width, s.device.height],
 				ffPlatform: s.device.platform,
 				ffTouch: isTouchDevice(s.device),
 				ffScheme: s.scheme
@@ -3409,7 +3728,12 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 				forced = scale;
 			},
 			scale: () => lastScale,
-			bodySize: () => lastBody ? {
+			pageArrived() {
+				arrived = true;
+				window.clearTimeout(loadWait);
+				fail.hidden = true;
+			},
+			bodySize: () => frameless ? lastView : lastBody ? {
 				width: lastBody.width,
 				height: lastBody.height
 			} : {
@@ -3417,6 +3741,13 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 				height: 0
 			},
 			shotParts() {
+				if (frameless) return {
+					device,
+					screen,
+					svgs: [],
+					view: lastView,
+					radius: 0
+				};
 				const b = lastBody;
 				return {
 					device,
@@ -3429,15 +3760,33 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 						width: 0,
 						height: 0
 					},
-					radius: b ? b.screen.radius : 0
+					radius: b ? b.screen.radii ?? b.screen.radius : 0
 				};
 			},
 			update(s, available) {
-				const body = applyBody(device, screen, s.device, s.orientation);
-				const total = {
-					width: body.width,
-					height: body.height
-				};
+				const vp = pageViewport(s.device, s.orientation, s.barsCollapsed);
+				frameless = s.frameless;
+				device.classList.toggle("frameless", frameless);
+				let total;
+				if (frameless) {
+					total = vp;
+					device.style.width = `${vp.width}px`;
+					device.style.height = `${vp.height}px`;
+					Object.assign(screen.style, {
+						left: "0px",
+						top: "0px",
+						width: `${vp.width}px`,
+						height: `${vp.height}px`,
+						borderRadius: "0px"
+					});
+				} else {
+					const body = applyBody(device, screen, s.device, s.orientation);
+					total = {
+						width: body.width,
+						height: body.height
+					};
+					lastBody = body;
+				}
 				const reach = BODY_SHADOW.y + BODY_SHADOW.blur;
 				const fitBox = {
 					width: total.width + 2 * reach,
@@ -3445,7 +3794,7 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 				};
 				const scale = forced ?? (s.zoom === "fit" ? fitScale(fitBox, available) : clampZoom(s.zoom));
 				lastScale = scale;
-				lastBody = body;
+				lastView = total;
 				fit.style.width = `${total.width * scale}px`;
 				fit.style.height = `${total.height * scale}px`;
 				device.style.transform = `scale(${scale})`;
@@ -3467,10 +3816,12 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 					iframe.setAttribute("src", s.url);
 					lastNav = s.navKey;
 				}
-				const ins = uiInsets(s.device, s.orientation);
+				const ins = frameless ? {
+					left: 0,
+					right: 0
+				} : uiInsets(s.device, s.orientation);
 				screen.style.paddingLeft = `${ins.left}px`;
 				screen.style.paddingRight = `${ins.right}px`;
-				const vp = pageViewport(s.device, s.orientation, s.barsCollapsed);
 				iframe.style.width = `${vp.width}px`;
 				iframe.style.height = `${vp.height}px`;
 				applyPageTheme(screen, s.pageColor, s.pageSource, screenUiFor(s.device));
@@ -3494,6 +3845,17 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 		"galaxy-z-flip-8": SAMSUNG_2026,
 		"galaxy-z-flip-8-cover": SAMSUNG_2026,
 		"galaxy-z-fold-7-unfolded": "This entry uses 2× scaling from yesviz.com; the Fold8 entries use 2.625×. Neither is measured."
+	};
+	// src/overlay/gravityIcons.ts
+	var TOOL_ICON = {
+		close: "M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06",
+		devices: "M12 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 4 12.5v-9A1.5 1.5 0 0 1 5.5 2h5A1.5 1.5 0 0 1 12 3.5m-1.5-3a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-5a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3zM6.25 11a.75.75 0 0 0 0 1.5h3.5a.75.75 0 0 0 0-1.5z",
+		info: "M8 13.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14m1-9.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0m-.25 3a.75.75 0 0 0-1.5 0V11a.75.75 0 0 0 1.5 0z",
+		rotate: "M8 1.5a6.5 6.5 0 0 0-6.445 5.649.75.75 0 1 0 1.488.194A5.001 5.001 0 0 1 11.57 4.5h-1.32a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 .75-.75v-3a.75.75 0 0 0-1.5 0v1.06A6.48 6.48 0 0 0 8 1.5m-5.25 13a.75.75 0 0 1-.75-.75v-3a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 0 1.5H4.43a5.001 5.001 0 0 0 8.528-2.843.75.75 0 1 1 1.487.194A6.501 6.501 0 0 1 3.5 12.691v1.059a.75.75 0 0 1-.75.75",
+		zoom: "M6.75 11a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5m0 1.5a5.73 5.73 0 0 0 3.501-1.188l2.719 2.718a.75.75 0 1 0 1.06-1.06l-2.718-2.719A5.75 5.75 0 1 0 6.75 12.5m.75-7.75a.75.75 0 0 0-1.5 0V6H4.75a.75.75 0 0 0 0 1.5H6v1.25a.75.75 0 0 0 1.5 0V7.5h1.25a.75.75 0 0 0 0-1.5H7.5z",
+		camera: "M4.273 5h1.05l.36-.987.248-.684A.5.5 0 0 1 6.401 3h3.198a.5.5 0 0 1 .47.33l.249.683.359.987H12a1.5 1.5 0 0 1 1.5 1.5V11a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 11V6.5A1.5 1.5 0 0 1 4 5zM6.4 1.5a2 2 0 0 0-1.88 1.317l-.248.683H4a3 3 0 0 0-3 3V11a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V6.5a3 3 0 0 0-3-3h-.273l-.248-.683A2 2 0 0 0 9.599 1.5zm3.099 7a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m1.5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
+		openTab: "M10 1.5A.75.75 0 0 0 10 3h1.94L6.97 7.97a.75.75 0 0 0 1.06 1.06L13 4.06V6a.75.75 0 0 0 1.5 0V2.25a.75.75 0 0 0-.75-.75zM7.5 3.25a.75.75 0 0 0-.75-.75H4.5a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V9.25a.75.75 0 0 0-1.5 0v2.25a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 3 11.5v-6A1.5 1.5 0 0 1 4.5 4h2.25a.75.75 0 0 0 .75-.75",
+		frame: "M4.5 3A1.5 1.5 0 0 0 3 4.5v1.75a.75.75 0 0 1-1.5 0V4.5a3 3 0 0 1 3-3h1.75a.75.75 0 0 1 0 1.5zM9 2.25a.75.75 0 0 1 .75-.75h1.75a3 3 0 0 1 3 3v1.75a.75.75 0 0 1-1.5 0V4.5A1.5 1.5 0 0 0 11.5 3H9.75A.75.75 0 0 1 9 2.25M2.25 9a.75.75 0 0 1 .75.75v1.75A1.5 1.5 0 0 0 4.5 13h1.75a.75.75 0 0 1 0 1.5H4.5a3 3 0 0 1-3-3V9.75A.75.75 0 0 1 2.25 9m11.5 0a.75.75 0 0 1 .75.75v1.75a3 3 0 0 1-3 3H9.75a.75.75 0 0 1 0-1.5h1.75a1.5 1.5 0 0 0 1.5-1.5V9.75a.75.75 0 0 1 .75-.75"
 	};
 	// src/overlay/toolbar.ts
 	var SHOTS = [
@@ -3548,7 +3910,7 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 			title: label,
 			"aria-label": label,
 			onclick
-		}, [svgIcon([...icon])]);
+		}, [fillIcon(icon)]);
 	}
 	function row(dl, term, value) {
 		dl.append(h("dt", { text: term }), h("dd", { text: value }));
@@ -3587,33 +3949,41 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 			d.platform === "wearos" || d.platform === "watchos" ? h("p", { text: "This device has no documented browser. The User-Agent is a stand-in." }) : null
 		]);
 	}
-	function createToolbar(dispatch, onClose, onShot = () => void 0) {
-		const devices = btn("Devices", ICON.devices, () => dispatch({ type: "toggle-panel" }));
-		const info = btn("Device details", ICON.info, () => dispatch({
+	function createToolbar(dispatch, onClose, onShot = () => void 0, onOpenTab = () => void 0) {
+		const devices = btn("Devices", TOOL_ICON.devices, () => dispatch({ type: "toggle-panel" }));
+		const info = btn("Device details", TOOL_ICON.info, () => dispatch({
 			type: "toggle-popover",
 			popover: "info"
 		}));
-		const rotate = btn("Rotate", ICON.rotate, () => dispatch({ type: "rotate" }));
-		const scheme = btn("Dark appearance", ICON.sun, () => dispatch({ type: "toggle-scheme" }));
-		let schemeDrawn = "light";
-		const zoom = btn("Zoom", ICON.zoom, () => dispatch({
+		const rotate = btn("Rotate", TOOL_ICON.rotate, () => dispatch({ type: "rotate" }));
+		const scheme = h("button", {
+			type: "button",
+			title: "Dark appearance",
+			"aria-label": "Dark appearance",
+			onclick: () => dispatch({ type: "toggle-scheme" })
+		}, [themeIcon()]);
+		const frame = btn("Hide device frame", TOOL_ICON.frame, () => dispatch({ type: "toggle-frame" }));
+		const zoom = btn("Zoom", TOOL_ICON.zoom, () => dispatch({
 			type: "toggle-popover",
 			popover: "zoom"
 		}));
-		const shot = btn("Screenshot", ICON.camera, () => dispatch({
+		const shot = btn("Screenshot", TOOL_ICON.camera, () => dispatch({
 			type: "toggle-popover",
 			popover: "shot"
 		}));
+		const openTab = btn("Open in new tab", TOOL_ICON.openTab, onOpenTab);
 		shot.setAttribute("aria-haspopup", "menu");
 		const el = h("div", { class: "toolbar" }, [h("div", { class: "tools" }, [
-			btn("Close device view", ICON.close, onClose),
+			btn("Close device view", TOOL_ICON.close, onClose),
 			h("hr"),
 			devices,
 			info,
 			rotate,
 			scheme,
+			frame,
 			zoom,
-			shot
+			shot,
+			openTab
 		])]);
 		let popEl = null;
 		let hiRes = true;
@@ -3657,10 +4027,9 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 				rotate.disabled = !canRotate(s.device);
 				scheme.setAttribute("aria-pressed", String(s.scheme === "dark"));
 				scheme.title = s.scheme === "dark" ? "Appearance: Dark. Click for Light." : "Appearance: Light. Click for Dark.";
-				if (schemeDrawn !== s.scheme) {
-					scheme.replaceChildren(svgIcon([...s.scheme === "dark" ? ICON.moon : ICON.sun]));
-					schemeDrawn = s.scheme;
-				}
+				frame.setAttribute("aria-pressed", String(s.frameless));
+				frame.classList.toggle("on", s.frameless);
+				frame.title = s.frameless ? "Show device frame" : "Hide device frame";
 				shot.classList.toggle("on", s.popover === "shot");
 				shot.setAttribute("aria-expanded", String(s.popover === "shot"));
 				popEl?.remove();
@@ -3752,6 +4121,7 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 		ctx.drawImage(mask, maskBox.x - crop.x, maskBox.y - crop.y, maskBox.width, maskBox.height);
 		ctx.globalCompositeOperation = "source-over";
 	}
+	var scaleRadius = (r, k) => Array.isArray(r) ? r.map((v) => v * k) : r * k;
 	function composeScreen(ctx, shot, crop, screen, radius) {
 		ctx.drawImage(shot, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height);
 		ctx.globalCompositeOperation = "destination-in";
@@ -3821,7 +4191,7 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 					height: Math.ceil(px.height)
 				};
 				composeFrame(ctx, shot, crop, await svgImage(maskSvg(m.parts, m.view, out)), px);
-			} else composeScreen(ctx, shot, crop, px, m.radius * k);
+			} else composeScreen(ctx, shot, crop, px, scaleRadius(m.radius, k));
 			return await toPng(canvas);
 		} finally {
 			shot.close();
@@ -3901,7 +4271,7 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 					clipped = offScreen(box, viewport);
 					return {
 						box,
-						radius: p.radius * d.stage.scale(),
+						radius: scaleRadius(p.radius, d.stage.scale()),
 						parts: p.svgs,
 						view: p.view,
 						viewport,
@@ -3936,14 +4306,18 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 		};
 	}
 	var CHROME = "140.0.0.0";
+	var iphoneUa = (os, version) => `Mozilla/5.0 (iPhone; CPU iPhone OS ${os} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/${version} Mobile/15E148 Safari/604.1`;
+	var IOS_27 = iphoneUa("18_7", "27.2");
+	iphoneUa("18_7", "18.7");
+	iphoneUa("16_7", "16.7");
 	var USER_AGENTS = {
-		ios: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
-		ipados: "Mozilla/5.0 (iPad; CPU OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+		ios: IOS_27,
+		ipados: "Mozilla/5.0 (iPad; CPU OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
 		android: `Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${CHROME} Mobile Safari/537.36`,
-		macos: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15",
+		macos: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
 		windows: `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${CHROME} Safari/537.36`,
 		wearos: `Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${CHROME} Mobile Safari/537.36`,
-		watchos: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1"
+		watchos: IOS_27
 	};
 	function userAgentFor(platform) {
 		return USER_AGENTS[platform];
@@ -4225,8 +4599,13 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 		return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
 	}
 	function matches(d, q) {
-		if (d.name.toLowerCase().includes(q) || d.brand.toLowerCase().includes(q)) return true;
-		return /^\d+$/.test(q) && d.width === Number(q);
+		if ([
+			d.name,
+			d.brand,
+			d.category,
+			d.platform
+		].some((s) => s.toLowerCase().includes(q))) return true;
+		return /^\d+$/.test(q) && (d.width === Number(q) || d.height === Number(q));
 	}
 	function groupDevices(all, opts) {
 		const q = opts.query.trim().toLowerCase();
@@ -4514,6 +4893,7 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 				orientation: state.orientation
 			}).catch(() => void 0);
 			if (state.scheme !== prev.scheme) settings.setPrefs({ scheme: state.scheme }).catch(() => void 0);
+			if (state.frameless !== prev.frameless) settings.setPrefs({ frameless: state.frameless }).catch(() => void 0);
 		};
 		const dispatch = (a) => {
 			if (a.type !== "set-device") {
@@ -4536,7 +4916,14 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 			type: "sim/go",
 			action
 		}), onClose);
-		const toolbar = createToolbar(dispatch, onClose, (choice, hiRes) => shoot(choice, hiRes));
+		const navBar = createNavBar(dispatch, (action) => void safeSend({
+			type: "sim/go",
+			action
+		}));
+		const toolbar = createToolbar(dispatch, onClose, (choice, hiRes) => shoot(choice, hiRes), () => void safeSend({
+			type: "sim/open-tab",
+			url: state.url
+		}));
 		const catalogue = validateCatalogue(devices_default).devices;
 		const panel = createPanel({
 			settings,
@@ -4546,10 +4933,13 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 			notify: (text) => toast(text)
 		});
 		function render() {
+			const nav = needsNavBar(state.device) ? 56 : 0;
+			stage.el.style.paddingTop = nav ? `${nav}px` : "";
 			const available = {
 				width: window.innerWidth - TOOLBAR_SPACE,
-				height: window.innerHeight
+				height: window.innerHeight - nav
 			};
+			navBar.update(state);
 			stage.update(state, available);
 			toolbar.update(state);
 			panel.update(state).catch(() => toast("Could not load your devices."));
@@ -4569,10 +4959,11 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 			window.clearTimeout(toastTimer);
 			toastTimer = window.setTimeout(() => toastEl.classList.remove("show"), 3200);
 		};
-		root.append(stage.el, toolbar.el, panel.el, toastEl);
+		root.append(stage.el, navBar.el, toolbar.el, panel.el, toastEl);
 		const shooter = createShooter({
 			stage,
 			hide: [
+				navBar.el,
 				toolbar.el,
 				panel.el,
 				toastEl
@@ -4602,8 +4993,10 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 		}
 		window.addEventListener("resize", render);
 		root.addEventListener("pointerdown", (e) => {
-			if (!state.panelOpen) return;
-			if (!e.composedPath().some((n) => n === panel.el || n instanceof Element && (n.classList.contains("dlg") || n.classList.contains("scrim") || n.getAttribute("aria-label") === "Devices"))) dispatch({ type: "close-panel" });
+			for (const a of outsideClick(state, e.composedPath(), {
+				panel: panel.el,
+				toolbar: toolbar.el
+			})) dispatch(a);
 		});
 		watchFrameFocus(window, host, root, () => {
 			if (state.panelOpen) dispatch({ type: "close-panel" });
@@ -4644,6 +5037,7 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 					return;
 				}
 				if (msg?.type !== "frame/navigated" || !msg.top) return;
+				stage.pageArrived();
 				dispatch({
 					type: "frame-navigated",
 					url: msg.url

@@ -52,6 +52,15 @@ describe('groupDevices', () => {
     expect(q('393').flatMap((g) => g.devices.map((d) => d.id))).toEqual(['iphone-b']);
   });
 
+  it('also filters by kind, platform and bare-number height', () => {
+    const ids = (query: string) => groupDevices(ALL, { ...none, query }).flatMap((g) => g.devices.map((d) => d.id));
+    expect(ids('tablet')).toEqual(['ipad']);
+    expect(ids('desktop')).toEqual(['monitor']);
+    expect(ids('Android').sort()).toEqual(['mine', 'pixel-7']);
+    expect(ids('ipados')).toEqual(['ipad']);
+    expect(ids(String(PHONE.height))).toContain('pixel-7');
+  });
+
   it('returns [] when nothing matches', () => {
     expect(groupDevices(ALL, { ...none, query: 'zzz' })).toEqual([]);
   });

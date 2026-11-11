@@ -34,7 +34,7 @@ describe('createStage', () => {
     const vp = pageViewport(PHONE, 'portrait');
     expect(f.style.width).toBe(`${vp.width}px`);
     expect(f.style.height).toBe(`${vp.height}px`);
-    expect(parseFrameConfig(f.name)).toEqual({ ffUA: PHONE.userAgent, ffPlatform: 'ios', ffTouch: true, ffScheme: 'light' });
+    expect(parseFrameConfig(f.name)).toEqual({ ffUA: PHONE.userAgent, ffPlatform: 'ios', ffTouch: true, ffScheme: 'light', ffScreen: [PHONE.width, PHONE.height] });
     expect(stage.el.querySelector('.sheen')).toBeNull();
     expect(f.getAttribute('sandbox')).toBe(IFRAME_SANDBOX);
     expect(f.getAttribute('sandbox')).not.toContain('allow-top-navigation');

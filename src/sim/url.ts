@@ -13,10 +13,17 @@ export function canSimulate(url: string | undefined): boolean {
   return true;
 }
 
-// Turns what someone types in the device address bar into a page FrameFit can open.
+// A bare local host, with an optional port and path: localhost, *.localhost, 127.x.x.x, [::1].
+// Checked before the scheme test, which would read "localhost:3000" as a scheme.
+const LOCAL = /^(localhost|[a-z0-9-]+\.localhost|127(\.\d{1,3}){3}|\[::1\])(:\d+)?([/?#]|$)/i;
+
+// Turns what someone types in the device address bar into a page FrameFit can open. Local dev
+// servers default to http, since they rarely serve https; everything else to https.
 export function normalizeAddress(input: string): string | null {
   const trimmed = input.trim();
   if (!trimmed || /\s/.test(trimmed)) return null;
-  const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  const withScheme = LOCAL.test(trimmed)
+    ? `http://${trimmed}`
+    : /^[a-z][a-z0-9+.-]*:/i.test(trimmed) ? trimmed : `https://${trimmed}`;
   return canSimulate(withScheme) ? withScheme : null;
 }

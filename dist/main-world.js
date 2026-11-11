@@ -31,12 +31,15 @@
 		if (typeof o.ffPlatform !== "string" || !PLATFORMS.includes(o.ffPlatform)) return null;
 		if (typeof o.ffTouch !== "boolean") return null;
 		if (o.ffScheme !== "light" && o.ffScheme !== "dark") return null;
-		return {
+		const cfg = {
 			ffUA: o.ffUA,
 			ffPlatform: o.ffPlatform,
 			ffTouch: o.ffTouch,
 			ffScheme: o.ffScheme
 		};
+		const side = (n) => Number.isInteger(n) && n > 0 && n <= 1e4;
+		if (Array.isArray(o.ffScreen) && o.ffScreen.length === 2 && o.ffScreen.every(side)) cfg.ffScreen = [o.ffScreen[0], o.ffScreen[1]];
+		return cfg;
 	}
 	function navigatorPlatformFor(p) {
 		switch (p) {
@@ -48,6 +51,22 @@
 			case "macos": return "MacIntel";
 			case "windows": return "Win32";
 		}
+	}
+	// src/content/links.ts
+	var ESCAPES = /* @__PURE__ */ new Set(["_top", "_parent"]);
+	function keepLinksInFrame(doc) {
+		const escapes = (target) => {
+			const t = target || doc.querySelector("base[target]")?.getAttribute("target") || "";
+			return ESCAPES.has(t.trim().toLowerCase());
+		};
+		doc.addEventListener("click", (e) => {
+			const link = e.target?.closest?.("a[href], area[href]");
+			if (link && escapes(link.getAttribute("target"))) link.setAttribute("target", "_self");
+		}, true);
+		doc.addEventListener("submit", (e) => {
+			const form = e.target;
+			if (form?.getAttribute && escapes(form.getAttribute("target"))) form.setAttribute("target", "_self");
+		}, true);
 	}
 	// src/content/scheme.ts
 	var FEATURE = /(prefers-color-scheme\s*:\s*)(dark|light)\b/gi;
@@ -193,6 +212,39 @@
 			} });
 		};
 	}
+	// src/content/screen.ts
+	var PORTRAIT_ONLY = /* @__PURE__ */ new Set([
+		"ios",
+		"ipados",
+		"watchos"
+	]);
+	function screenFor(platform, size, landscape) {
+		const [w, h] = size;
+		return landscape && !PORTRAIT_ONLY.has(platform) ? {
+			width: h,
+			height: w
+		} : {
+			width: w,
+			height: h
+		};
+	}
+	function installScreen(win, platform, size) {
+		const proto = win.Screen?.prototype;
+		if (!proto) return;
+		const now = () => screenFor(platform, size, win.innerWidth > win.innerHeight);
+		const props = [
+			["width", () => now().width],
+			["height", () => now().height],
+			["availWidth", () => now().width],
+			["availHeight", () => now().height]
+		];
+		for (const [prop, get] of props) try {
+			Object.defineProperty(proto, prop, {
+				get,
+				configurable: true
+			});
+		} catch {}
+	}
 	// src/content/touch.ts
 	function signalTouch(win) {
 		try {
@@ -201,6 +253,10 @@
 	}
 	// src/devices/userAgents.ts
 	var CHROME_FULL = "140.0.0.0";
+	var iphoneUa = (os, version) => `Mozilla/5.0 (iPhone; CPU iPhone OS ${os} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/${version} Mobile/15E148 Safari/604.1`;
+	iphoneUa("18_7", "27.2");
+	iphoneUa("18_7", "18.7");
+	iphoneUa("16_7", "16.7");
 	// src/devices/clientHints.ts
 	var CHROME_MAJOR = CHROME_FULL.split(".")[0];
 	var GREASE = {
@@ -288,6 +344,15 @@
 			}
 		});
 	}
+	function installUaData(proto, data) {
+		try {
+			if (data === void 0) delete proto.userAgentData;
+			else Object.defineProperty(proto, "userAgentData", {
+				get: () => data,
+				configurable: true
+			});
+		} catch {}
+	}
 	function appVersionFor(ua) {
 		return ua.replace(/^Mozilla\//, "");
 	}
@@ -300,6 +365,15 @@
 		meta.setAttribute("content", "width=980");
 		meta.setAttribute("data-framefit", "viewport");
 		const parent = doc.head || doc.documentElement;
+		if (!parent) {
+			const wait = new ((doc.defaultView?.MutationObserver) ?? globalThis.MutationObserver)(() => {
+				if (!doc.documentElement) return;
+				wait.disconnect();
+				installViewportFallback(doc);
+			});
+			wait.observe(doc, { childList: true });
+			return;
+		}
 		parent.insertBefore(meta, parent.firstChild);
 		const drop = () => {
 			if ([...doc.querySelectorAll(named)].some((m) => m !== meta)) meta.remove();
@@ -358,10 +432,11 @@
 			define("platform", () => platform);
 			define("vendor", () => vendor);
 			define("appVersion", () => appVersion);
-			define("userAgentData", () => uaData);
+			installUaData(Navigator.prototype, uaData);
 			define("maxTouchPoints", function() {
 				return cfg.ffTouch ? 5 : realTouchPoints ? realTouchPoints.call(this) : 0;
 			});
+			if (cfg.ffScreen) installScreen(window, cfg.ffPlatform, cfg.ffScreen);
 			if (cfg.ffTouch) signalTouch(window);
 			const computer = window.matchMedia("(prefers-color-scheme: dark)");
 			const swap = needsSwap(cfg.ffScheme, computer.matches);
@@ -370,6 +445,7 @@
 			computer.addEventListener("change", () => location.reload());
 			installViewportFallback(document);
 			if (!ownsConfig) return;
+			keepLinksInFrame(document);
 			const post = (kind) => {
 				try {
 					window.postMessage({ [BRIDGE_MARKER]: kind }, "*");

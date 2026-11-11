@@ -280,3 +280,23 @@ describe('attachTouch', () => {
     mouse('mouseup', inner, 140, 50);
   });
 });
+
+describe('synthetic pointer events', () => {
+  it('report no button change while moving (button -1), and the left button on down', () => {
+    const el = document.createElement('div');
+    document.body.appendChild(el);
+    const detach = attachTouch(window);
+    const seen: [string, number][] = [];
+    for (const t of ['pointerdown', 'pointermove', 'pointerup']) {
+      el.addEventListener(t, (e) => {
+        if ((e as PointerEvent).pointerType === 'touch') seen.push([t, (e as PointerEvent).button]);
+      });
+    }
+    mouse('mousedown', el, 10, 10);
+    mouse('mousemove', el, 10, 40);
+    mouse('mouseup', el, 10, 40);
+    detach();
+    el.remove();
+    expect(seen).toEqual([['pointerdown', 0], ['pointermove', -1], ['pointerup', 0]]);
+  });
+});

@@ -16,6 +16,8 @@ describe('frame config', () => {
     for (const ffScheme of ['light', 'dark'] as const) {
       const c: FrameConfig = { ffUA: 'Mozilla/5.0 test', ffPlatform: 'ios', ffTouch: true, ffScheme };
       expect(parseFrameConfig(encodeFrameConfig(c))).toEqual(c);
+      const sized: FrameConfig = { ...c, ffScreen: [393, 852] };
+      expect(parseFrameConfig(encodeFrameConfig(sized))).toEqual(sized);
     }
   });
 
@@ -67,5 +69,14 @@ describe('frame config', () => {
     expect(parseInherit({ [BRIDGE_MARKER]: 'inherit', touch: 'yes' })).toBeNull();
     expect(isAsk({ [BRIDGE_MARKER]: 'ask' })).toBe(true);
     expect(isAsk(encodeInherit(false))).toBe(false);
+  });
+});
+
+describe('ffScreen', () => {
+  const base = { ffUA: 'UA', ffPlatform: 'ios', ffTouch: true, ffScheme: 'light' };
+  it('drops a screen size that is not two positive whole numbers', () => {
+    for (const bad of [[393], [0, 852], [-1, 2], ['393', 852], [1.5, 2], [99999, 2]]) {
+      expect(parseFrameConfig(JSON.stringify({ ...base, ffScreen: bad }))?.ffScreen, JSON.stringify(bad)).toBeUndefined();
+    }
   });
 });

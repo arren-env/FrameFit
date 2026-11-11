@@ -29,6 +29,22 @@ export function rrect(x: number, y: number, w: number, h: number, r: number): st
   );
 }
 
+// Corner radii clockwise from top-left: [tl, tr, br, bl].
+export type Radii = [number, number, number, number];
+
+// A rounded rectangle whose corners differ (the folded iPhone Duo: tight on the spine side).
+export function rrect4(x: number, y: number, w: number, h: number, r: Radii): string {
+  const k = r.map((v) => Math.max(0, Math.min(v, w / 2, h / 2)));
+  const [tl, tr, br, bl] = k;
+  const arc = (v: number, ex: number, ey: number): string => (v ? `A${r2(v)} ${r2(v)} 0 0 1 ${r2(ex)} ${r2(ey)}` : '');
+  return (
+    `M${r2(x + tl)} ${r2(y)}H${r2(x + w - tr)}${arc(tr, x + w, y + tr)}` +
+    `V${r2(y + h - br)}${arc(br, x + w - br, y + h)}` +
+    `H${r2(x + bl)}${arc(bl, x, y + h - bl)}` +
+    `V${r2(y + tl)}${arc(tl, x + tl, y)}Z`
+  );
+}
+
 function rgb(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
@@ -86,6 +102,7 @@ export interface ScreenRect {
   width: number;
   height: number;
   radius: number;
+  radii?: Radii; // set when the corners differ; radius is then the largest
 }
 
 // What a family drawer returns, in portrait (unrotated) coordinates.

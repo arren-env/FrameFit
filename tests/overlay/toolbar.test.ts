@@ -7,10 +7,10 @@ const names = (el: HTMLElement) => [...el.querySelectorAll('.tools button')].map
 const phone = () => initialState(PHONE, 'https://example.com', PREFS);
 
 describe('createToolbar', () => {
-  it('has the seven buttons in order and no video buttons', () => {
+  it('has the nine buttons in order and no video buttons', () => {
     const t = createToolbar(vi.fn(), vi.fn());
     t.update(phone());
-    expect(names(t.el)).toEqual(['Close device view', 'Devices', 'Device details', 'Rotate', 'Dark appearance', 'Zoom', 'Screenshot']);
+    expect(names(t.el)).toEqual(['Close device view', 'Devices', 'Device details', 'Rotate', 'Dark appearance', 'Hide device frame', 'Zoom', 'Screenshot', 'Open in new tab']);
     expect(t.el.textContent!.toLowerCase()).not.toMatch(/video|record/);
   });
 
@@ -61,7 +61,8 @@ describe('createToolbar', () => {
     t.update(reduce(phone(), { type: 'toggle-scheme' }));
     expect(btn().getAttribute('aria-pressed')).toBe('true');
     expect(btn().title).toBe('Appearance: Dark. Click for Light.');
-    expect(btn().innerHTML).not.toBe(lightIcon);
+    // One half-hatched icon for both; the pressed state tells them apart.
+    expect(btn().innerHTML).toBe(lightIcon);
   });
 
   it('info popover lists device facts, the reference note and four limits', () => {
@@ -139,5 +140,14 @@ describe('createToolbar', () => {
       item(2).click();
       expect(onShot).toHaveBeenLastCalledWith('copy', false);
     });
+  });
+});
+
+describe('Open in new tab', () => {
+  it('hands the current page to the caller', () => {
+    const onOpenTab = vi.fn();
+    const t = createToolbar(vi.fn(), vi.fn(), vi.fn(), onOpenTab);
+    t.el.querySelector<HTMLButtonElement>('[aria-label="Open in new tab"]')!.click();
+    expect(onOpenTab).toHaveBeenCalledTimes(1);
   });
 });

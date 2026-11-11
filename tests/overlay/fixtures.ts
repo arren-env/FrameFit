@@ -13,4 +13,4 @@ export const DESKTOP: Device = {
   width: 1440, height: 900, userAgent: 'Mozilla/5.0 (Windows NT 10.0) DesktopUA',
   frame: { family: 'monitor', style: 'monitor', radius: 8, bezel: 14, statusBar: 0 },
 };
-export const PREFS: Prefs = { lastDeviceId: null, zoom: 'fit', orientation: 'portrait', scheme: null };
+export const PREFS: Prefs = { lastDeviceId: null, zoom: 'fit', orientation: 'portrait', scheme: null, frameless: false };

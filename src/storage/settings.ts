@@ -8,6 +8,7 @@ export interface Prefs {
   zoom: number | 'fit';
   orientation: Orientation;
   scheme: Scheme | null; // the device's light or dark appearance; null follows the computer
+  frameless: boolean; // show only the page's viewport, without the drawn device
 }
 
 export interface Store {
@@ -33,7 +34,7 @@ const KEY_PREFS = 'prefs';
 const MAX_CUSTOM = 50;
 const MAX_RECENTS = 8;
 
-const DEFAULT_PREFS: Prefs = { lastDeviceId: null, zoom: 'fit', orientation: 'portrait', scheme: null };
+const DEFAULT_PREFS: Prefs = { lastDeviceId: null, zoom: 'fit', orientation: 'portrait', scheme: null, frameless: false };
 
 function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -51,6 +52,7 @@ function normalisePrefs(raw: unknown): Prefs {
     zoom: p.zoom === 'fit' ? 'fit' : typeof p.zoom === 'number' ? clampZoom(p.zoom) : DEFAULT_PREFS.zoom,
     orientation: p.orientation === 'portrait' || p.orientation === 'landscape' ? p.orientation : DEFAULT_PREFS.orientation,
     scheme: p.scheme === 'light' || p.scheme === 'dark' ? p.scheme : DEFAULT_PREFS.scheme,
+    frameless: p.frameless === true,
   };
 }
 

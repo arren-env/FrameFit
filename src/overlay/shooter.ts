@@ -1,6 +1,6 @@
 import type { CaptureReply } from '../shared/messages';
 import type { Size } from '../sim/geometry';
-import { hideForShot, shotFileName, shotScale, takeShot, type Box, type Measured, type ShotKind } from './screenshot';
+import { hideForShot, scaleRadius, shotFileName, shotScale, takeShot, type Box, type Measured, type ShotKind } from './screenshot';
 import type { StageHandle } from './stage';
 import type { ShotChoice } from './toolbar';
 
@@ -79,7 +79,7 @@ export function createShooter(d: ShooterDeps): (choice: ShotChoice, hiRes: boole
         const box = { x: r.left, y: r.top, width: r.width, height: r.height };
         const viewport = d.viewport();
         clipped = offScreen(box, viewport);
-        return { box, radius: p.radius * d.stage.scale(), parts: p.svgs, view: p.view, viewport, dpr: window.devicePixelRatio || 1 };
+        return { box, radius: scaleRadius(p.radius, d.stage.scale()), parts: p.svgs, view: p.view, viewport, dpr: window.devicePixelRatio || 1 };
       },
       capture: async () => {
         const r = await d.capture();

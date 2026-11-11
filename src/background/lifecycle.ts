@@ -202,7 +202,8 @@ export function amISimReply(entry: TabEntry | null): AmISimReply {
 }
 
 // frame/theme carries a page-chosen colour to the overlay: only plain hex or numeric rgb()/rgba() pass.
-const HEX_COLOUR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+// Every CSS hex form (#rgb, #rgba, #rrggbb, #rrggbbaa), matching what pageTheme.ts parses.
+const HEX_COLOUR = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 const RGB_COLOUR = /^rgba?\(\d{1,3}(?:\.\d+)?, ?\d{1,3}(?:\.\d+)?, ?\d{1,3}(?:\.\d+)?(?:, ?(?:\d*\.)?\d+)?\)$/;
 export function sanitizeTheme(color: unknown): string | null {
   if (typeof color !== 'string' || color.length > 40) return null;

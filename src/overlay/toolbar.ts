@@ -1,7 +1,7 @@
 import { ESTIMATES } from '../devices/estimates';
 import { canRotate, pageViewport } from '../sim/geometry';
-import { h, svgIcon } from './dom';
-import { ICON } from './icons';
+import { fillIcon, h, themeIcon } from './dom';
+import { TOOL_ICON as ICON } from './gravityIcons';
 import type { Action, SimState } from './state';
 
 // 'copy' writes the same image as 'frame' to the clipboard.
@@ -29,8 +29,8 @@ const LIMITS = [
   'Dark and Light rewrite the page’s own prefers-color-scheme rules. A stylesheet from another site that cannot be read keeps the computer’s setting.',
 ];
 
-function btn(label: string, icon: readonly string[], onclick: () => void): HTMLButtonElement {
-  return h('button', { type: 'button', title: label, 'aria-label': label, onclick }, [svgIcon([...icon])]);
+function btn(label: string, icon: string, onclick: () => void): HTMLButtonElement {
+  return h('button', { type: 'button', title: label, 'aria-label': label, onclick }, [fillIcon(icon)]);
 }
 
 function row(dl: HTMLElement, term: string, value: string): void {
@@ -65,17 +65,22 @@ export function createToolbar(
   dispatch: (a: Action) => void,
   onClose: () => void,
   onShot: (choice: ShotChoice, hiRes: boolean) => void = () => undefined,
+  onOpenTab: () => void = () => undefined,
 ): { el: HTMLElement; update(s: SimState): void } {
   const devices = btn('Devices', ICON.devices, () => dispatch({ type: 'toggle-panel' }));
   const info = btn('Device details', ICON.info, () => dispatch({ type: 'toggle-popover', popover: 'info' }));
   const rotate = btn('Rotate', ICON.rotate, () => dispatch({ type: 'rotate' }));
   // A toggle: pressed means dark. The icon shows the scheme the page is in now.
-  const scheme = btn('Dark appearance', ICON.sun, () => dispatch({ type: 'toggle-scheme' }));
-  let schemeDrawn: SimState['scheme'] = 'light';
+  // One icon for both appearances; aria-pressed and the title say which is on.
+  const scheme = h('button', { type: 'button', title: 'Dark appearance', 'aria-label': 'Dark appearance', onclick: () => dispatch({ type: 'toggle-scheme' }) }, [themeIcon()]);
+  // Pressed: only the page's viewport is shown, so it fits at 100% more often.
+  const frame = btn('Hide device frame', ICON.frame, () => dispatch({ type: 'toggle-frame' }));
   const zoom = btn('Zoom', ICON.zoom, () => dispatch({ type: 'toggle-popover', popover: 'zoom' }));
   const shot = btn('Screenshot', ICON.camera, () => dispatch({ type: 'toggle-popover', popover: 'shot' }));
+  // The current page in a normal tab, to inspect it with DevTools without the simulation.
+  const openTab = btn('Open in new tab', ICON.openTab, onOpenTab);
   shot.setAttribute('aria-haspopup', 'menu');
-  const tools = h('div', { class: 'tools' }, [btn('Close device view', ICON.close, onClose), h('hr'), devices, info, rotate, scheme, zoom, shot]);
+  const tools = h('div', { class: 'tools' }, [btn('Close device view', ICON.close, onClose), h('hr'), devices, info, rotate, scheme, frame, zoom, shot, openTab]);
   const el = h('div', { class: 'toolbar' }, [tools]);
   let popEl: HTMLElement | null = null;
   let hiRes = true;
@@ -113,10 +118,9 @@ export function createToolbar(
       rotate.disabled = !canRotate(s.device);
       scheme.setAttribute('aria-pressed', String(s.scheme === 'dark'));
       scheme.title = s.scheme === 'dark' ? 'Appearance: Dark. Click for Light.' : 'Appearance: Light. Click for Dark.';
-      if (schemeDrawn !== s.scheme) {
-        scheme.replaceChildren(svgIcon([...(s.scheme === 'dark' ? ICON.moon : ICON.sun)]));
-        schemeDrawn = s.scheme;
-      }
+      frame.setAttribute('aria-pressed', String(s.frameless));
+      frame.classList.toggle('on', s.frameless);
+      frame.title = s.frameless ? 'Show device frame' : 'Hide device frame';
       shot.classList.toggle('on', s.popover === 'shot');
       shot.setAttribute('aria-expanded', String(s.popover === 'shot'));
 

@@ -14,8 +14,10 @@ export function isTouchDevice(device: Device): boolean {
   return TOUCH_CATEGORIES.has(device.category);
 }
 
+// Phones and tablets turn. Desktops do not, and a watch is worn one way up: turned, its bands
+// would stick out sideways.
 export function canRotate(device: Device): boolean {
-  return device.category !== 'desktop';
+  return device.category === 'phone' || device.category === 'tablet';
 }
 
 export function screenSize(device: Device, o: Orientation): Size {
@@ -41,6 +43,23 @@ export const MAC_MENU_BAR = 32;
 export const DUO_RAIL = 84;
 export const DUO_BOTTOM = 60;
 export const DUO_STATUS = 49;
+// Safari on iOS 15-18 (iPhones left on an older iOS): a solid bar at the foot of the screen, the
+// address field over a row of Back, Forward, Share, Bookmarks and Tabs, above the home-indicator
+// strip. Scrolling down shrinks it to the host name alone; in landscape it is one row along the top
+// and goes away on scroll. Estimates (no published table): 55 + 44 for the bar, 34 for the strip,
+// so a notch iPhone's page is 133px shorter than the screen less the status bar.
+export const LEGACY_BAR = 99;
+export const LEGACY_MINI = 26;
+export const LEGACY_TOP = 50;
+export const HOME_STRIP = 34;
+
+// Safari's release, from the Version token of a User-Agent; null when there is none.
+export function safariMajor(userAgent: string): number | null {
+  const m = /Version\/(\d+)/.exec(userAgent);
+  return m ? Number(m[1]) : null;
+}
+// The first iOS with Safari's floating bottom bar.
+const FLOATING_SAFARI = 26;
 
 export function screenUiFor(device: Device): ScreenUi {
   const { category, platform, frame } = device;
@@ -48,7 +67,11 @@ export function screenUiFor(device: Device): ScreenUi {
   if (platform === 'ipados') return 'ipados';
   if (platform === 'android' || platform === 'wearos') return 'android';
   if (platform === 'ios' && frame.family.startsWith('iphone-duo')) return 'ios-duo';
-  if (platform === 'ios') return frame.style === 'home-button' ? 'ios-home' : 'ios';
+  if (platform === 'ios') {
+    const safari = safariMajor(device.userAgent);
+    if (safari !== null && safari < FLOATING_SAFARI) return 'ios-legacy';
+    return frame.style === 'home-button' ? 'ios-home' : 'ios';
+  }
   return 'none';
 }
 
@@ -63,6 +86,7 @@ export interface Insets {
 // so it costs nothing. In landscape an island or notch iPhone keeps the page clear of the
 // cut-out on both sides, like Safari's default safe-area insets. `collapsed`: Android Chrome's
 // toolbar has slid away after a scroll down, so the page gets its height back; the status bar stays.
+// Safari on iOS 15-18 is the exception among iPhones: its bar is solid and the page ends above it.
 export function uiInsets(device: Device, o: Orientation, collapsed = false): Insets {
   const portrait = o === 'portrait';
   const none: Insets = { top: 0, bottom: 0, left: 0, right: 0 };
@@ -75,6 +99,16 @@ export function uiInsets(device: Device, o: Orientation, collapsed = false): Ins
     }
     case 'ios-home':
       return portrait ? { ...none, top: statusBarFor(device) } : none;
+    case 'ios-legacy': {
+      const sb = statusBarFor(device);
+      const homeButton = device.frame.style === 'home-button';
+      if (portrait) {
+        const strip = homeButton ? 0 : HOME_STRIP;
+        return { ...none, top: sb, bottom: (collapsed ? LEGACY_MINI : LEGACY_BAR) + strip };
+      }
+      const side = homeButton ? 0 : sb;
+      return { top: collapsed ? 0 : LEGACY_TOP, bottom: 0, left: side, right: side };
+    }
     case 'ios-duo':
       // Folded, the column follows the camera: the right edge in portrait, the left once turned.
       if (device.frame.family === 'iphone-duo-folded') {

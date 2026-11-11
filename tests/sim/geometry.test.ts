@@ -145,6 +145,12 @@ describe('geometry', () => {
     expect(uiInsets(plainCustom, 'portrait')).toEqual({ ...z, top: 32 + 56, bottom: 24 });
   });
 
+  it('watches cannot rotate: only phones and tablets turn', () => {
+    expect(canRotate(watch)).toBe(false);
+    expect(canRotate(ipad)).toBe(true);
+    expect(screenSize(watch, 'landscape')).toEqual(screenSize(watch, 'portrait'));
+  });
+
   it('desktop cannot rotate', () => {
     expect(canRotate(desktop)).toBe(false);
     expect(canRotate(phone)).toBe(true);
