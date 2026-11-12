@@ -18,6 +18,8 @@ describe('frame config', () => {
       expect(parseFrameConfig(encodeFrameConfig(c))).toEqual(c);
       const sized: FrameConfig = { ...c, ffScreen: [393, 852] };
       expect(parseFrameConfig(encodeFrameConfig(sized))).toEqual(sized);
+      const named: FrameConfig = { ...c, ffPage: 'page value' };
+      expect(parseFrameConfig(encodeFrameConfig(named))).toEqual(named);
     }
   });
 

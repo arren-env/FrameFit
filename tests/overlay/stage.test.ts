@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parseFrameConfig } from '../../src/content/frameConfig';
 import { MAC_MENU_BAR, pageViewport, uiInsets } from '../../src/sim/geometry';
 import { initialState, reduce, type Action } from '../../src/overlay/state';
-import { createStage, iframeAllow, IFRAME_SANDBOX } from '../../src/overlay/stage';
+import { createStage, iframeAllow, IFRAME_SANDBOX, layOut } from '../../src/overlay/stage';
 import type { Device } from '../../src/devices/types';
 import { DESKTOP, PHONE, PREFS } from './fixtures';
 import { BODY_SHADOW, CSS } from '../../src/overlay/styles';
@@ -40,6 +40,41 @@ describe('createStage', () => {
     expect(f.getAttribute('sandbox')).not.toContain('allow-top-navigation');
     expect(f.getAttribute('src')).toBe(s.url);
     expect(stage.el.contains(f)).toBe(true);
+  });
+
+  it('lays a phone page out at its viewport width and scales it to the screen', () => {
+    const { stage } = mk();
+    const s0 = state();
+    const vp = pageViewport(s0.device, s0.orientation, false);
+    stage.update(reduce(s0, { type: 'page-viewport', width: 980 }), AVAIL);
+    const f = stage.frame();
+    const k = vp.width / 980;
+    expect(f.style.width).toBe('980px');
+    expect(f.style.height).toBe(`${Math.round(vp.height / k)}px`);
+    expect(Number(f.style.getPropertyValue('scale'))).toBeCloseTo(k, 6);
+    expect(f.style.getPropertyValue('transform-origin')).toMatch(/^0(px)? 0(px)?$/);
+    // The flow size stays the screen's, so the bars around the frame do not move.
+    expect(f.style.marginRight).toBe(`${vp.width - 980}px`);
+    stage.update(reduce(s0, { type: 'page-viewport', width: null }), AVAIL);
+    expect(f.style.width).toBe(`${vp.width}px`);
+    expect(f.style.getPropertyValue('scale')).toBe('');
+    expect(f.style.marginRight).toBe('');
+  });
+
+  it('ignores a layout width on desktops', () => {
+    const { stage } = mk();
+    const s0 = reduce(state(), { type: 'set-device', device: DESKTOP });
+    const vp = pageViewport(DESKTOP, s0.orientation, false);
+    stage.update(reduce(s0, { type: 'page-viewport', width: 980 }), AVAIL);
+    expect(stage.frame().style.width).toBe(`${vp.width}px`);
+  });
+
+  it('layOut leaves a device-width page unscaled', () => {
+    const f = document.createElement('iframe');
+    layOut(f, { width: 390, height: 700 }, null);
+    expect(f.style.width).toBe('390px');
+    expect(f.style.height).toBe('700px');
+    expect(f.style.getPropertyValue('scale')).toBe('');
   });
 
   it('navigate keeps the same iframe element and changes its src; set-device replaces it', () => {

@@ -11,6 +11,7 @@ const entries = [
   { name: 'main-world', entry: 'src/content/main-world.ts', format: 'iife' },
   { name: 'frame', entry: 'src/content/frame.ts', format: 'iife' },
   { name: 'overlay', entry: 'src/overlay/index.ts', format: 'iife' },
+  { name: 'consent', entry: 'src/consent/consent.ts', format: 'iife' },
 ];
 
 rmSync(dist, { recursive: true, force: true });
@@ -41,3 +42,4 @@ for (const { name, entry, format } of entries) {
 
 cpSync(resolve(root, 'manifest.json'), resolve(dist, 'manifest.json'));
 cpSync(resolve(root, 'icons'), resolve(dist, 'icons'), { recursive: true });
+cpSync(resolve(root, 'pages/consent.html'), resolve(dist, 'consent.html'));

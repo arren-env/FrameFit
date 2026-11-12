@@ -125,6 +125,15 @@ iframe{border:0;display:block;flex:none;background:var(--page-bg,#fff)}
 .frame-fail{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:#f4f5f7;color:#222;text-align:center}
 .frame-fail p{margin:0;max-width:26ch}
 .frame-fail button{border:0;border-radius:8px;background:#2f8cf0;color:#fff;padding:8px 14px;cursor:pointer}
+.frame-fail button:not(.primary){background:transparent;color:#2f6feb;box-shadow:inset 0 0 0 1px #c9d6f2}
+.frame-fail button.primary+button{margin-top:-4px}
+.sw-notice{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;max-width:min(560px,calc(100vw - 120px));background:#1c1c1c;color:#fff;border-radius:10px;padding:10px 10px 10px 14px;font-size:13px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.sw-notice[hidden]{display:none}
+.sw-notice p{margin:0}
+.sw-notice button{flex:none;border:0;border-radius:7px;padding:6px 10px;font:inherit;cursor:pointer}
+.sw-notice .go{background:#2f6feb;color:#fff}
+.sw-notice .x{background:transparent;color:#bbb;padding:6px 8px}
+.sw-notice button:focus-visible{outline:2px solid #8ab4ff;outline-offset:2px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(12px);background:#1c1c1c;color:#fff;border-radius:8px;padding:10px 14px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:6}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .ipad-bar{flex:none;height:50px;display:flex;align-items:center;gap:6px;padding:0 14px;background:#f4f5f7;border-bottom:1px solid #dcdde0;color:#111;font:500 15px -apple-system,system-ui,sans-serif}

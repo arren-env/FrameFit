@@ -861,6 +861,7 @@
 			barsCollapsed: false,
 			pageColor: null,
 			pageSource: null,
+			layoutWidth: null,
 			scheme: prefs.scheme ?? (computerDark ? "dark" : "light"),
 			frameless: prefs.frameless ?? false
 		};
@@ -876,7 +877,8 @@
 				frameKey: s.frameKey + 1,
 				barsCollapsed: false,
 				pageColor: null,
-				pageSource: null
+				pageSource: null,
+				layoutWidth: null
 			};
 			case "rotate":
 				if (!canRotate(s.device)) return s;
@@ -899,7 +901,8 @@
 					navKey: s.navKey + 1,
 					barsCollapsed: false,
 					pageColor: null,
-					pageSource: null
+					pageSource: null,
+					layoutWidth: null
 				};
 			}
 			case "frame-navigated": return {
@@ -913,7 +916,8 @@
 				frameKey: s.frameKey + 1,
 				barsCollapsed: false,
 				pageColor: null,
-				pageSource: null
+				pageSource: null,
+				layoutWidth: null
 			};
 			case "toggle-scheme": return {
 				...s,
@@ -921,7 +925,8 @@
 				frameKey: s.frameKey + 1,
 				barsCollapsed: false,
 				pageColor: null,
-				pageSource: null
+				pageSource: null,
+				layoutWidth: null
 			};
 			case "toggle-frame": return {
 				...s,
@@ -935,6 +940,10 @@
 				...s,
 				barsCollapsed: false
 			} : s;
+			case "page-viewport": return s.layoutWidth === a.width ? s : {
+				...s,
+				layoutWidth: a.width
+			};
 			case "page-theme": return s.pageColor === a.color && s.pageSource === a.source ? s : {
 				...s,
 				pageColor: a.color,
@@ -957,13 +966,15 @@
 		}
 	}
 	// src/content/frameConfig.ts
+	var MAX_PAGE_NAME = 65536;
 	function encodeFrameConfig(c) {
 		return JSON.stringify({
 			ffUA: c.ffUA,
 			ffPlatform: c.ffPlatform,
 			ffTouch: c.ffTouch,
 			ffScheme: c.ffScheme,
-			ffScreen: c.ffScreen
+			ffScreen: c.ffScreen,
+			ffPage: c.ffPage === void 0 || c.ffPage === "" ? void 0 : c.ffPage.slice(0, MAX_PAGE_NAME)
 		});
 	}
 	// src/overlay/bodies/svg.ts
@@ -3491,6 +3502,15 @@ iframe{border:0;display:block;flex:none;background:var(--page-bg,#fff)}
 .frame-fail{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:#f4f5f7;color:#222;text-align:center}
 .frame-fail p{margin:0;max-width:26ch}
 .frame-fail button{border:0;border-radius:8px;background:#2f8cf0;color:#fff;padding:8px 14px;cursor:pointer}
+.frame-fail button:not(.primary){background:transparent;color:#2f6feb;box-shadow:inset 0 0 0 1px #c9d6f2}
+.frame-fail button.primary+button{margin-top:-4px}
+.sw-notice{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;max-width:min(560px,calc(100vw - 120px));background:#1c1c1c;color:#fff;border-radius:10px;padding:10px 10px 10px 14px;font-size:13px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.sw-notice[hidden]{display:none}
+.sw-notice p{margin:0}
+.sw-notice button{flex:none;border:0;border-radius:7px;padding:6px 10px;font:inherit;cursor:pointer}
+.sw-notice .go{background:#2f6feb;color:#fff}
+.sw-notice .x{background:transparent;color:#bbb;padding:6px 8px}
+.sw-notice button:focus-visible{outline:2px solid #8ab4ff;outline-offset:2px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(12px);background:#1c1c1c;color:#fff;border-radius:8px;padding:10px 14px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:6}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .ipad-bar{flex:none;height:50px;display:flex;align-items:center;gap:6px;padding:0 14px;background:#f4f5f7;border-bottom:1px solid #dcdde0;color:#111;font:500 15px -apple-system,system-ui,sans-serif}
@@ -3583,6 +3603,26 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 		"clipboard-write",
 		"fullscreen"
 	];
+	function layOut(frame, vp, layoutWidth) {
+		const width = layoutWidth ?? vp.width;
+		const k = vp.width / width;
+		const height = Math.round(vp.height / k);
+		frame.style.width = `${width}px`;
+		frame.style.height = `${height}px`;
+		if (width === vp.width) {
+			for (const p of [
+				"scale",
+				"transform-origin",
+				"margin-right",
+				"margin-bottom"
+			]) frame.style.removeProperty(p);
+			return;
+		}
+		frame.style.setProperty("scale", String(k));
+		frame.style.setProperty("transform-origin", "0 0");
+		frame.style.setProperty("margin-right", `${vp.width - width}px`);
+		frame.style.setProperty("margin-bottom", `${vp.height - height}px`);
+	}
 	function iframeAllow(pageUrl, topOrigin) {
 		try {
 			const origin = new URL(pageUrl).origin;
@@ -3606,19 +3646,33 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 		screen.style.setProperty("--bar-line", bar.bg === themeFor(null).bg ? "#e3e3e3" : "transparent");
 		screen.dataset.barFg = bar.fg;
 	}
-	function createStage(dispatch, onGo, onOpenNormally = () => void 0) {
+	function createStage(dispatch, onGo, onOpenNormally = () => void 0, bypass = null) {
 		const ui = createScreenUi(dispatch, onGo);
 		let iframe = h("iframe", {
 			sandbox: IFRAME_SANDBOX,
 			title: "Simulated page"
 		});
+		const bypassBtn = h("button", {
+			type: "button",
+			class: "primary",
+			hidden: true,
+			onclick: () => bypass?.request()
+		}, [document.createTextNode("Load without the service worker")]);
 		const fail = h("div", {
 			class: "frame-fail",
 			hidden: true
-		}, [h("p", { text: "This page did not load inside the device." }), h("button", {
-			type: "button",
-			onclick: () => onOpenNormally()
-		}, [document.createTextNode("Open normally")])]);
+		}, [
+			h("p", { text: "This page did not load inside the device." }),
+			bypassBtn,
+			h("button", {
+				type: "button",
+				onclick: () => onOpenNormally()
+			}, [document.createTextNode("Open normally")])
+		]);
+		const showFail = (show) => {
+			fail.hidden = !show;
+			if (show) bypassBtn.hidden = !(bypass?.controlled() ?? false);
+		};
 		const screen = h("div", { class: "screen" });
 		const device = h("div", { class: "device" }, [screen]);
 		const fit = h("div", { class: "fit" }, [device]);
@@ -3674,11 +3728,11 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 					fail.hidden = true;
 					arrived = false;
 					loadWait = window.setTimeout(() => {
-						if (!arrived) fail.hidden = false;
+						if (!arrived) showFail(true);
 					}, LOAD_GRACE_MS);
 					return;
 				}
-				fail.hidden = !frameLooksFailed(href);
+				showFail(frameLooksFailed(href));
 			});
 		}
 		watchLoad(iframe);
@@ -3822,8 +3876,7 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 				} : uiInsets(s.device, s.orientation);
 				screen.style.paddingLeft = `${ins.left}px`;
 				screen.style.paddingRight = `${ins.right}px`;
-				iframe.style.width = `${vp.width}px`;
-				iframe.style.height = `${vp.height}px`;
+				layOut(iframe, vp, isTouchDevice(s.device) ? s.layoutWidth : null);
 				applyPageTheme(screen, s.pageColor, s.pageSource, screenUiFor(s.device));
 				screen.dataset.scheme = s.scheme;
 				placeUi(s);
@@ -4912,10 +4965,26 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 		const onClose = () => {
 			close(state.url);
 		};
+		const swControlled = () => {
+			try {
+				return Boolean(navigator.serviceWorker?.controller);
+			} catch {
+				return false;
+			}
+		};
+		const requestBypass = () => {
+			safeSend({ type: "sim/request-bypass" }).then((r) => {
+				if (r?.asked) toast("Allow it in the FrameFit tab that just opened.", 6e3);
+				else if (!r?.ok) toast("Could not turn it on in this tab.");
+			});
+		};
 		const stage = createStage(dispatch, (action) => void safeSend({
 			type: "sim/go",
 			action
-		}), onClose);
+		}), onClose, {
+			request: requestBypass,
+			controlled: swControlled
+		});
 		const navBar = createNavBar(dispatch, (action) => void safeSend({
 			type: "sim/go",
 			action
@@ -4953,13 +5022,37 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 			role: "status"
 		});
 		let toastTimer = 0;
-		const toast = (text) => {
+		const toast = (text, ms = 3200) => {
 			toastEl.textContent = text;
 			toastEl.classList.add("show");
 			window.clearTimeout(toastTimer);
-			toastTimer = window.setTimeout(() => toastEl.classList.remove("show"), 3200);
+			toastTimer = window.setTimeout(() => toastEl.classList.remove("show"), ms);
 		};
-		root.append(stage.el, navBar.el, toolbar.el, panel.el, toastEl);
+		const swNotice = h("div", {
+			class: "sw-notice",
+			role: "status",
+			hidden: true
+		}, [
+			h("p", { text: "This site’s service worker is answering its requests, so the page may load as desktop or not at all." }),
+			h("button", {
+				type: "button",
+				class: "go",
+				onclick: () => {
+					swNotice.hidden = true;
+					requestBypass();
+				}
+			}, [document.createTextNode("Fix")]),
+			h("button", {
+				type: "button",
+				class: "x",
+				"aria-label": "Dismiss",
+				onclick: () => {
+					swNotice.hidden = true;
+				}
+			}, [document.createTextNode("✕")])
+		]);
+		swNotice.hidden = !swControlled();
+		root.append(stage.el, navBar.el, toolbar.el, panel.el, toastEl, swNotice);
 		const shooter = createShooter({
 			stage,
 			hide: [
@@ -5019,6 +5112,10 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 		window.addEventListener("pageshow", (e) => void recheckOnRestore(e, () => location.reload()));
 		try {
 			chrome.runtime.onMessage.addListener((msg) => {
+				if (msg?.type === "sim/notice") {
+					if (typeof msg.text === "string") toast(msg.text, 9e3);
+					return;
+				}
 				if (msg?.type === "sim/command") {
 					if (msg.command === "rotate") dispatch({ type: "rotate" });
 					else if (msg.command === "exit") onClose();
@@ -5026,6 +5123,13 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 				}
 				if (msg?.type === "frame/scrolled") {
 					dispatch({ type: msg.dir === "down" && !msg.atTop ? "bars-collapse" : "bars-expand" });
+					return;
+				}
+				if (msg?.type === "frame/viewport") {
+					dispatch({
+						type: "page-viewport",
+						width: typeof msg.width === "number" ? msg.width : null
+					});
 					return;
 				}
 				if (msg?.type === "frame/theme") {
@@ -5047,7 +5151,10 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.5)}
 		} catch {}
 		const takeOver = () => {
 			const title = document.title;
-			document.documentElement.replaceChildren(document.createElement("head"), document.createElement("body"));
+			const icons = [...document.querySelectorAll("link[rel~=\"icon\" i]")].map((l) => l.cloneNode(false));
+			const head = document.createElement("head");
+			head.append(...icons);
+			document.documentElement.replaceChildren(head, document.createElement("body"));
 			document.title = title;
 			document.documentElement.style.setProperty("visibility", "visible", "important");
 			document.documentElement.style.setProperty("overflow", "hidden", "important");

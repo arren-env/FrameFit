@@ -21,6 +21,26 @@ export const LOAD_GRACE_MS = 3000;
 const ALLOW_FEATURES = ['geolocation', 'camera', 'microphone', 'clipboard-write', 'fullscreen'];
 
 // Pins powerful features to one origin. A later navigation inside the frame does not inherit them.
+// A phone lays a page out at the width its viewport meta asks for (980px without one) and scales
+// it to the screen; Chrome ignores the meta inside an iframe, so the frame is laid out at that
+// width and scaled here. The flow size stays the screen's (negative margins), so the browser bars
+// around it do not move. `scale` rather than `transform`: the bar slide animates transform.
+export function layOut(frame: HTMLIFrameElement, vp: Size, layoutWidth: number | null): void {
+  const width = layoutWidth ?? vp.width;
+  const k = vp.width / width;
+  const height = Math.round(vp.height / k);
+  frame.style.width = `${width}px`;
+  frame.style.height = `${height}px`;
+  if (width === vp.width) {
+    for (const p of ['scale', 'transform-origin', 'margin-right', 'margin-bottom']) frame.style.removeProperty(p);
+    return;
+  }
+  frame.style.setProperty('scale', String(k));
+  frame.style.setProperty('transform-origin', '0 0');
+  frame.style.setProperty('margin-right', `${vp.width - width}px`);
+  frame.style.setProperty('margin-bottom', `${vp.height - height}px`);
+}
+
 export function iframeAllow(pageUrl: string, topOrigin: string): string | null {
   try {
     const origin = new URL(pageUrl).origin;
@@ -80,14 +100,24 @@ export function createStage(
   dispatch: (a: Action) => void,
   onGo: (a: 'back' | 'forward' | 'reload') => void,
   onOpenNormally: () => void = () => undefined,
+  bypass: { request: () => void; controlled: () => boolean } | null = null,
 ): StageHandle {
   const ui = createScreenUi(dispatch, onGo);
 
   let iframe = h('iframe', { sandbox: IFRAME_SANDBOX, title: 'Simulated page' });
+  // Offered only when a service worker answers this page: the likeliest reason it did not load.
+  const bypassBtn = h('button', { type: 'button', class: 'primary', hidden: true, onclick: () => bypass?.request() }, [
+    document.createTextNode('Load without the service worker'),
+  ]);
   const fail = h('div', { class: 'frame-fail', hidden: true }, [
     h('p', { text: 'This page did not load inside the device.' }),
+    bypassBtn,
     h('button', { type: 'button', onclick: () => onOpenNormally() }, [document.createTextNode('Open normally')]),
   ]);
+  const showFail = (show: boolean): void => {
+    fail.hidden = !show;
+    if (show) bypassBtn.hidden = !(bypass?.controlled() ?? false);
+  };
   const screen = h('div', { class: 'screen' });
   const device = h('div', { class: 'device' }, [screen]);
   const fit = h('div', { class: 'fit' }, [device]);
@@ -150,11 +180,11 @@ export function createStage(
         fail.hidden = true;
         arrived = false;
         loadWait = window.setTimeout(() => {
-          if (!arrived) fail.hidden = false;
+          if (!arrived) showFail(true);
         }, LOAD_GRACE_MS);
         return;
       }
-      fail.hidden = !frameLooksFailed(href);
+      showFail(frameLooksFailed(href));
     });
   }
   watchLoad(iframe);
@@ -274,8 +304,7 @@ export function createStage(
       const ins = frameless ? { left: 0, right: 0 } : uiInsets(s.device, s.orientation);
       screen.style.paddingLeft = `${ins.left}px`;
       screen.style.paddingRight = `${ins.right}px`;
-      iframe.style.width = `${vp.width}px`;
-      iframe.style.height = `${vp.height}px`;
+      layOut(iframe, vp, isTouchDevice(s.device) ? s.layoutWidth : null);
       applyPageTheme(screen, s.pageColor, s.pageSource, screenUiFor(s.device));
       screen.dataset.scheme = s.scheme; // system UI that follows light or dark (the macOS menu bar)
       placeUi(s);

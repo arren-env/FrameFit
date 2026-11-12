@@ -18,6 +18,7 @@ export interface SimState {
   barsCollapsed: boolean; // browser bars collapsed after scrolling down: iOS Safari to a host pill, Android Chrome's toolbar slid away
   pageColor: string | null; // the page's theme colour as the frame reported it; null until it does
   pageSource: ThemeSource | null; // where pageColor came from: a theme-color meta or the background
+  layoutWidth: number | null; // width the page asks a phone to lay it out at (viewport meta); null: the device's own
   scheme: Scheme; // the device's light or dark appearance, which the page's prefers-color-scheme follows
   frameless: boolean; // only the page's viewport is shown, without the drawn device
 }
@@ -36,6 +37,7 @@ export type Action =
   | { type: 'bars-collapse' }
   | { type: 'bars-expand' }
   | { type: 'page-theme'; color: string; source: ThemeSource }
+  | { type: 'page-viewport'; width: number | null }
   | { type: 'toggle-panel' }
   | { type: 'close-panel' }
   | { type: 'toggle-popover'; popover: Popover };
@@ -63,6 +65,7 @@ export function initialState(device: Device, url: string, prefs: Prefs, computer
     barsCollapsed: false,
     pageColor: null,
     pageSource: null,
+    layoutWidth: null,
     scheme: prefs.scheme ?? (computerDark ? 'dark' : 'light'),
     frameless: prefs.frameless ?? false,
   };
@@ -81,6 +84,7 @@ export function reduce(s: SimState, a: Action): SimState {
         barsCollapsed: false,
         pageColor: null,
         pageSource: null,
+        layoutWidth: null,
       };
     case 'rotate':
       if (!canRotate(s.device)) return s;
@@ -90,12 +94,12 @@ export function reduce(s: SimState, a: Action): SimState {
     case 'navigate': {
       const url = normalizeAddress(a.url);
       if (!url || url === s.url) return s;
-      return { ...s, url, host: hostOf(url) ?? s.host, navKey: s.navKey + 1, barsCollapsed: false, pageColor: null, pageSource: null };
+      return { ...s, url, host: hostOf(url) ?? s.host, navKey: s.navKey + 1, barsCollapsed: false, pageColor: null, pageSource: null, layoutWidth: null };
     }
     case 'frame-navigated':
       return { ...s, url: a.url, host: hostOf(a.url) ?? s.host, barsCollapsed: false };
     case 'reload-frame':
-      return { ...s, frameKey: s.frameKey + 1, barsCollapsed: false, pageColor: null, pageSource: null };
+      return { ...s, frameKey: s.frameKey + 1, barsCollapsed: false, pageColor: null, pageSource: null, layoutWidth: null };
     case 'toggle-scheme':
       // The page reads its scheme as it starts, so it is loaded again in the new one.
       return {
@@ -105,6 +109,7 @@ export function reduce(s: SimState, a: Action): SimState {
         barsCollapsed: false,
         pageColor: null,
         pageSource: null,
+        layoutWidth: null,
       };
     case 'toggle-frame':
       return { ...s, frameless: !s.frameless };
@@ -112,6 +117,8 @@ export function reduce(s: SimState, a: Action): SimState {
       return s.barsCollapsed ? s : { ...s, barsCollapsed: true };
     case 'bars-expand':
       return s.barsCollapsed ? { ...s, barsCollapsed: false } : s;
+    case 'page-viewport':
+      return s.layoutWidth === a.width ? s : { ...s, layoutWidth: a.width };
     case 'page-theme':
       return s.pageColor === a.color && s.pageSource === a.source ? s : { ...s, pageColor: a.color, pageSource: a.source };
     case 'toggle-panel':

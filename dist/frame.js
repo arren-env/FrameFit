@@ -22,6 +22,7 @@
 		};
 	}
 	// src/content/frameConfig.ts
+	var MAX_PAGE_NAME = 65536;
 	var BRIDGE_MARKER = "__framefit_bridge__";
 	var PLATFORMS = [
 		"ios",
@@ -54,9 +55,11 @@
 		};
 		const side = (n) => Number.isInteger(n) && n > 0 && n <= 1e4;
 		if (Array.isArray(o.ffScreen) && o.ffScreen.length === 2 && o.ffScreen.every(side)) cfg.ffScreen = [o.ffScreen[0], o.ffScreen[1]];
+		if (typeof o.ffPage === "string" && o.ffPage !== "") cfg.ffPage = o.ffPage.slice(0, MAX_PAGE_NAME);
 		return cfg;
 	}
 	var INHERIT_KIND = "inherit";
+	var TOUCH_ON_KIND = "touch-on";
 	function encodeInherit(touch) {
 		return {
 			[BRIDGE_MARKER]: INHERIT_KIND,
@@ -244,9 +247,59 @@
 		else doc.addEventListener("DOMContentLoaded", start, { once: true });
 		return () => obs.disconnect();
 	}
+	var MIN_WIDTH = 200;
+	var MAX_WIDTH = 5e3;
+	function clampLayoutWidth(n) {
+		if (typeof n !== "number" || !Number.isFinite(n)) return null;
+		return Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, Math.round(n)));
+	}
+	function layoutWidthFor(content) {
+		if (content === null) return 980;
+		const props = /* @__PURE__ */ new Map();
+		for (const part of content.split(/[,;]/)) {
+			const [k, v] = part.split("=");
+			if (k && v !== void 0) props.set(k.trim().toLowerCase(), v.trim().toLowerCase());
+		}
+		const width = props.get("width");
+		if (width === "device-width") return null;
+		if (width !== void 0 && /^\d+(\.\d+)?$/.test(width)) return clampLayoutWidth(Number(width));
+		if (props.has("initial-scale")) return null;
+		return 980;
+	}
+	function viewportContent(doc) {
+		const metas = doc.querySelectorAll("meta[name=\"viewport\" i]");
+		const last = metas[metas.length - 1];
+		return last ? last.getAttribute("content") ?? "" : null;
+	}
 	// src/content/touch.ts
-	var EDITABLE = "input,textarea,select,[contenteditable=\"\"],[contenteditable=\"true\"]";
+	var EDITABLE = "input,textarea,select,[contenteditable]:not([contenteditable=\"false\" i])";
+	var MOUSE_POINTER_EVENTS = [
+		"pointerdown",
+		"pointermove",
+		"pointerup",
+		"pointercancel",
+		"pointerover",
+		"pointerout",
+		"pointerenter",
+		"pointerleave"
+	];
+	var isEditable = (el) => {
+		if (!el || !el.closest) return false;
+		return el.closest(EDITABLE) !== null || el.isContentEditable === true;
+	};
 	var DRAG_THRESHOLD = 5;
+	function blockMousePointers(win, active = () => true) {
+		const onMousePointer = (ev) => {
+			const p = ev;
+			if (!p.isTrusted || p.pointerType !== "mouse" || !active()) return;
+			if (isEditable(p.target)) return;
+			p.stopImmediatePropagation();
+		};
+		for (const type of MOUSE_POINTER_EVENTS) win.addEventListener(type, onMousePointer, true);
+		return () => {
+			for (const type of MOUSE_POINTER_EVENTS) win.removeEventListener(type, onMousePointer, true);
+		};
+	}
 	function attachTouch(win, opts = {}) {
 		const friction = opts.friction ?? .95;
 		const doc = win.document;
@@ -319,7 +372,7 @@
 			win.cancelAnimationFrame(raf);
 			if (ev.button !== 0) return;
 			const el = ev.target;
-			if (el && el.closest && el.closest(EDITABLE)) return;
+			if (isEditable(el)) return;
 			down = ev;
 			startEl = el;
 			moved = false;
@@ -387,6 +440,7 @@
 		win.addEventListener("mouseup", onUp, true);
 		win.addEventListener("click", onClick, true);
 		win.addEventListener("dragstart", onDragStart, true);
+		const unblock = blockMousePointers(win);
 		return () => {
 			win.cancelAnimationFrame(raf);
 			win.removeEventListener("mousedown", onDown, true);
@@ -394,6 +448,7 @@
 			win.removeEventListener("mouseup", onUp, true);
 			win.removeEventListener("click", onClick, true);
 			win.removeEventListener("dragstart", onDragStart, true);
+			unblock();
 			down = null;
 			startEl = null;
 			moved = false;
@@ -428,7 +483,10 @@
 		};
 		const armTouch = (wanted) => {
 			try {
-				if (wanted && window.matchMedia("(hover: hover)").matches) attachTouch(window);
+				if (wanted && window.matchMedia("(hover: hover)").matches) {
+					attachTouch(window);
+					window.postMessage({ [BRIDGE_MARKER]: TOUCH_ON_KIND }, "*");
+				}
 			} catch {}
 		};
 		if (!isSimFrame) {
@@ -521,6 +579,21 @@
 				});
 			});
 		};
+		let parsed = false;
+		let lastLayout;
+		const reportViewport = () => {
+			if (!parsed || cfg?.ffTouch !== true) return;
+			replyP.then((r) => {
+				if (!r.sim) return;
+				const width = layoutWidthFor(viewportContent(document));
+				if (width === lastLayout) return;
+				lastLayout = width;
+				send({
+					type: "frame/viewport",
+					width
+				});
+			});
+		};
 		let themeQueued = false;
 		const queueTheme = () => {
 			if (themeQueued) return;
@@ -528,11 +601,16 @@
 			setTimeout(() => {
 				themeQueued = false;
 				reportTheme();
+				reportViewport();
 			}, 50);
 		};
 		const isThemeMeta = (n) => n.nodeName === "META";
 		try {
 			new MutationObserver((records) => {
+				if (!parsed && document.body) {
+					parsed = true;
+					reportViewport();
+				}
 				for (const m of records) {
 					const t = m.target;
 					if (m.type === "attributes" ? isThemeMeta(t) || t === document.body || t === document.documentElement : [...m.addedNodes, ...m.removedNodes].some(isThemeMeta)) {
@@ -553,7 +631,11 @@
 				]
 			});
 		} catch {}
-		document.addEventListener("DOMContentLoaded", reportTheme, { once: true });
+		document.addEventListener("DOMContentLoaded", () => {
+			parsed = true;
+			reportTheme();
+			reportViewport();
+		}, { once: true });
 		window.addEventListener("load", reportTheme, { once: true });
 		const report = () => {
 			reportTheme();

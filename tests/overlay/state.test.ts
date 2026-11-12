@@ -76,6 +76,16 @@ describe('reduce', () => {
     expect(reduce(s, { type: 'page-theme', color: '#123456', source: 'background' }).pageSource).toBe('background');
   });
 
+  it('page-viewport records the layout width; a new frame or address clears it', () => {
+    expect(base().layoutWidth).toBeNull();
+    const s = reduce(base(), { type: 'page-viewport', width: 980 });
+    expect(s.layoutWidth).toBe(980);
+    expect(reduce(s, { type: 'page-viewport', width: 980 })).toBe(s);
+    expect(reduce(s, { type: 'reload-frame' }).layoutWidth).toBeNull();
+    expect(reduce(s, { type: 'navigate', url: 'https://example.com/other' }).layoutWidth).toBeNull();
+    expect(reduce(s, { type: 'frame-navigated', url: 'https://example.com/spa' }).layoutWidth).toBe(980);
+  });
+
   it('a new document clears the page colour until it reports again', () => {
     const s = reduce(base(), { type: 'page-theme', color: '#123456', source: 'meta' });
     expect(reduce(s, { type: 'navigate', url: 'https://other.test/' }).pageColor).toBeNull();

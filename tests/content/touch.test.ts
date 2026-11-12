@@ -160,6 +160,32 @@ describe('attachTouch', () => {
     expect(mouse('click', child, 5, 50).defaultPrevented).toBe(false);
   });
 
+  it('does not start a drag inside contenteditable="plaintext-only" or an empty contenteditable', () => {
+    for (const value of ['plaintext-only', '', 'PLAINTEXT-ONLY']) {
+      const ed = document.createElement('div');
+      ed.setAttribute('contenteditable', value);
+      document.body.appendChild(ed);
+      ed.addEventListener('touchstart', record);
+      mouse('mousedown', ed, 5, 5);
+      mouse('mousemove', ed, 5, 50);
+      mouse('mouseup', ed, 5, 50);
+      expect(mouse('click', ed, 5, 50).defaultPrevented).toBe(false);
+      ed.remove();
+    }
+    expect(seen).toEqual([]);
+  });
+
+  it('still drags inside contenteditable="false"', () => {
+    const off = document.createElement('div');
+    off.setAttribute('contenteditable', 'false');
+    document.body.appendChild(off);
+    off.addEventListener('touchstart', record);
+    mouse('mousedown', off, 5, 5);
+    mouse('mouseup', off, 5, 5);
+    if (hasTouch) expect(seen).toContain('touchstart');
+    expect(() => mouse('click', off, 5, 5)).not.toThrow();
+  });
+
   it('does not start a drag on right-button mousedown', () => {
     const { box, inner } = scrollable();
     mouse('mousedown', inner, 50, 200, { button: 2 });

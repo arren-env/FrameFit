@@ -1,7 +1,7 @@
 // Isolated-world content script for all frames. Does nothing unless this is a simulated frame.
 import { bufferAsks } from './asks';
 import type { ToFrame, ToWorker } from '../shared/messages';
-import { ASK_KIND, BRIDGE_MARKER, encodeInherit, isAsk, parseFrameConfig, parseInherit } from './frameConfig';
+import { ASK_KIND, BRIDGE_MARKER, encodeInherit, isAsk, parseFrameConfig, parseInherit, TOUCH_ON_KIND } from './frameConfig';
 import { frameRole, parseAmISim, touchWanted, type FrameRole } from './gate';
 import { mediaOverride } from './media';
 import { needsSwap, swapScheme } from './scheme';
@@ -9,6 +9,7 @@ import { pickThemeColor } from './themeColor';
 import type { Rgba } from '../overlay/pageTheme';
 import { INITIAL_SCROLL, isAtBottom, nextScrollState, rebaseScroll, scrollStateAt } from './scrollDir';
 import { watchTitle } from './title';
+import { layoutWidthFor, viewportContent } from './viewport';
 import { attachTouch } from './touch';
 
 (() => {
@@ -39,7 +40,11 @@ import { attachTouch } from './touch';
 
   const armTouch = (wanted: boolean): void => {
     try {
-      if (wanted && window.matchMedia('(hover: hover)').matches) attachTouch(window);
+      if (wanted && window.matchMedia('(hover: hover)').matches) {
+        attachTouch(window);
+        // The page's world blocks the mouse's own pointer events from here on (main-world.ts).
+        window.postMessage({ [BRIDGE_MARKER]: TOUCH_ON_KIND }, '*');
+      }
     } catch {
       /* ignore */
     }
@@ -145,6 +150,20 @@ import { attachTouch } from './touch';
       void send({ type: 'frame/theme', color: t.color, source: t.source });
     });
   };
+  // The width a phone would lay this page out at (viewport.ts). Only for touch devices, and only
+  // once the head is parsed: a viewport meta seen missing earlier may just not be parsed yet.
+  let parsed = false;
+  let lastLayout: number | null | undefined;
+  const reportViewport = (): void => {
+    if (!parsed || cfg?.ffTouch !== true) return;
+    void replyP.then((r) => {
+      if (!r.sim) return;
+      const width = layoutWidthFor(viewportContent(document));
+      if (width === lastLayout) return;
+      lastLayout = width;
+      void send({ type: 'frame/viewport', width });
+    });
+  };
   let themeQueued = false;
   const queueTheme = (): void => {
     if (themeQueued) return;
@@ -152,11 +171,16 @@ import { attachTouch } from './touch';
     setTimeout(() => {
       themeQueued = false;
       reportTheme();
+      reportViewport();
     }, 50);
   };
   const isThemeMeta = (n: Node): boolean => n.nodeName === 'META';
   try {
     new MutationObserver((records) => {
+      if (!parsed && document.body) {
+        parsed = true;
+        reportViewport();
+      }
       for (const m of records) {
         const t = m.target;
         const hit =
@@ -177,7 +201,11 @@ import { attachTouch } from './touch';
   } catch {
     /* no document element yet */
   }
-  document.addEventListener('DOMContentLoaded', reportTheme, { once: true });
+  document.addEventListener('DOMContentLoaded', () => {
+    parsed = true;
+    reportTheme();
+    reportViewport();
+  }, { once: true });
   window.addEventListener('load', reportTheme, { once: true });
 
   // Reports raised before the answer arrives are queued behind replyP.

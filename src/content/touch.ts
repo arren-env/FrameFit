@@ -1,7 +1,39 @@
 // Mouse -> touch emulation for the simulated frame: touch events, drag-to-scroll, inertia.
 
-const EDITABLE = 'input,textarea,select,[contenteditable=""],[contenteditable="true"]';
+// Any contenteditable value but "false" makes an element editable ("", "true", "plaintext-only").
+const EDITABLE = 'input,textarea,select,[contenteditable]:not([contenteditable="false" i])';
+// The mouse's own pointer events. A phone sends only touch pointers, and handlers that act on
+// pointerdown (menu triggers that toggle) would otherwise see the mouse's and then the synthetic one.
+const MOUSE_POINTER_EVENTS = [
+  'pointerdown', 'pointermove', 'pointerup', 'pointercancel',
+  'pointerover', 'pointerout', 'pointerenter', 'pointerleave',
+] as const;
+
+const isEditable = (el: Element | null): boolean => {
+  if (!el || !el.closest) return false;
+  return el.closest(EDITABLE) !== null || (el as HTMLElement).isContentEditable === true;
+};
 const DRAG_THRESHOLD = 5;
+
+// Stops the mouse's own pointer events before the page sees them; text fields keep them, as no
+// touch gesture is emulated there. main-world.ts calls this at document_start, so it runs ahead of
+// any listener the page adds on window; attachTouch calls it too, for frames main-world cannot see.
+// Calling it twice is harmless: the first listener stops the event before the second runs.
+// active: while it returns false the mouse's events pass. main-world.ts registers early but turns
+// blocking on only when the frame's isolated script reports touch emulation armed: until the
+// worker confirms the tab, or when it says the tab is not simulated, nothing would replace them.
+export function blockMousePointers(win: Window, active: () => boolean = () => true): () => void {
+  const onMousePointer = (ev: Event): void => {
+    const p = ev as PointerEvent;
+    if (!p.isTrusted || p.pointerType !== 'mouse' || !active()) return;
+    if (isEditable(p.target as Element | null)) return;
+    p.stopImmediatePropagation();
+  };
+  for (const type of MOUSE_POINTER_EVENTS) win.addEventListener(type, onMousePointer, true);
+  return () => {
+    for (const type of MOUSE_POINTER_EVENTS) win.removeEventListener(type, onMousePointer, true);
+  };
+}
 
 export function signalTouch(win: Window): void {
   try {
@@ -100,7 +132,7 @@ export function attachTouch(win: Window, opts: { friction?: number } = {}): () =
     win.cancelAnimationFrame(raf);
     if (ev.button !== 0) return;
     const el = ev.target as Element | null;
-    if (el && el.closest && el.closest(EDITABLE)) return;
+    if (isEditable(el)) return;
     down = ev;
     startEl = el;
     moved = false;
@@ -174,6 +206,7 @@ export function attachTouch(win: Window, opts: { friction?: number } = {}): () =
   win.addEventListener('mouseup', onUp, true);
   win.addEventListener('click', onClick, true);
   win.addEventListener('dragstart', onDragStart, true);
+  const unblock = blockMousePointers(win);
 
   return () => {
     win.cancelAnimationFrame(raf);
@@ -182,6 +215,7 @@ export function attachTouch(win: Window, opts: { friction?: number } = {}): () =
     win.removeEventListener('mouseup', onUp, true);
     win.removeEventListener('click', onClick, true);
     win.removeEventListener('dragstart', onDragStart, true);
+    unblock();
     down = null;
     startEl = null;
     moved = false;

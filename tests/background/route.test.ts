@@ -18,6 +18,7 @@ const frameMessages: Record<string, unknown> = {
   'frame/navigated': { type: 'frame/navigated', url: 'https://example.com/b', title: 'B', top: true },
   'frame/scrolled': { type: 'frame/scrolled', dir: 'down', atTop: false },
   'frame/theme': { type: 'frame/theme', color: '#123456', source: 'meta' },
+  'frame/viewport': { type: 'frame/viewport', width: 980 },
 };
 const simMessages: Record<string, unknown> = {
   'sim/hello': { type: 'sim/hello' },
@@ -25,6 +26,7 @@ const simMessages: Record<string, unknown> = {
   'sim/exit': { type: 'sim/exit', url: 'https://example.com/a' },
   'sim/go': { type: 'sim/go', action: 'back' },
   'sim/open-tab': { type: 'sim/open-tab', url: 'https://a.test/' },
+  'sim/request-bypass': { type: 'sim/request-bypass' },
 };
 
 describe('route', () => {
@@ -87,6 +89,15 @@ describe('route', () => {
     expect(route({ type: 'frame/scrolled', dir: 'left', atTop: true }, CHILD, entry)).toEqual(IGNORE);
   });
 
+  it('frame/viewport relays a clamped width or null, and drops anything else', () => {
+    expect(route({ type: 'frame/viewport', width: 980 }, CHILD, entry)).toEqual({ kind: 'relay-top', message: { type: 'frame/viewport', width: 980 } });
+    expect(route({ type: 'frame/viewport', width: null }, CHILD, entry)).toEqual({ kind: 'relay-top', message: { type: 'frame/viewport', width: null } });
+    expect(route({ type: 'frame/viewport', width: 1e9 }, CHILD, entry)).toEqual({ kind: 'relay-top', message: { type: 'frame/viewport', width: 5000 } });
+    for (const width of ['980', undefined, Number.NaN, {}]) {
+      expect(route({ type: 'frame/viewport', width }, CHILD, entry)).toEqual(IGNORE);
+    }
+  });
+
   it('frame/theme passes only a sanitised colour', () => {
     expect(route({ type: 'frame/theme', color: 'url(x)', source: 'meta' }, CHILD, entry)).toEqual(IGNORE);
     expect(route({ type: 'frame/theme', color: '#fff', source: 'meta', x: 1 }, CHILD, entry)).toEqual({
@@ -105,6 +116,12 @@ describe('route', () => {
   it('sim/exit carries a string url only', () => {
     expect(route({ type: 'sim/exit', url: 'https://a.test/' }, TOP, entry)).toEqual({ kind: 'exit', url: 'https://a.test/' });
     expect(route({ type: 'sim/exit', url: 7 }, TOP, entry)).toEqual({ kind: 'exit' });
+  });
+
+  it('sim/request-bypass comes only from the top frame of a simulated tab', () => {
+    expect(route({ type: 'sim/request-bypass' }, TOP, entry)).toEqual({ kind: 'request-bypass' });
+    expect(route({ type: 'sim/request-bypass' }, CHILD, entry)).toEqual(IGNORE);
+    expect(route({ type: 'sim/request-bypass' }, TOP, null)).toEqual(IGNORE);
   });
 
   it('sim/open-tab opens only an http(s) page', () => {

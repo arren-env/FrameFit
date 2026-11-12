@@ -847,6 +847,13 @@ function themeRelay(msg) {
 		source
 	};
 }
+// src/content/viewport.ts
+var MIN_WIDTH = 200;
+var MAX_WIDTH = 5e3;
+function clampLayoutWidth(n) {
+	if (typeof n !== "number" || !Number.isFinite(n)) return null;
+	return Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, Math.round(n)));
+}
 // src/background/route.ts
 var NOT_VISIBLE = "Show this tab to take a screenshot.";
 var IGNORE = { kind: "ignore" };
@@ -887,6 +894,18 @@ function route(msg, sender, entry) {
 						atTop: msg.atTop === true
 					}
 				};
+			case "frame/viewport": {
+				if (msg.width !== null && typeof msg.width !== "number") return IGNORE;
+				const width = msg.width === null ? null : clampLayoutWidth(msg.width);
+				if (msg.width !== null && width === null) return IGNORE;
+				return {
+					kind: "relay-top",
+					message: {
+						type: "frame/viewport",
+						width
+					}
+				};
+			}
 			case "frame/theme": {
 				const relay = themeRelay(msg);
 				return relay ? {
@@ -920,6 +939,7 @@ function route(msg, sender, entry) {
 					action: msg.action
 				}
 			};
+		case "sim/request-bypass": return { kind: "request-bypass" };
 		case "sim/open-tab": return typeof msg.url === "string" && canSimulate(msg.url) ? {
 			kind: "open-tab",
 			url: msg.url
@@ -941,6 +961,39 @@ function route(msg, sender, entry) {
 	}
 	return IGNORE;
 }
+// src/background/swBypass.ts
+var PROTOCOL = "1.3";
+async function bypassServiceWorkers(api, tabId) {
+	const target = { tabId };
+	let attachedNow = true;
+	try {
+		await api.attach(target, PROTOCOL);
+	} catch {
+		attachedNow = false;
+	}
+	try {
+		await api.sendCommand(target, "Network.enable");
+		await api.sendCommand(target, "Network.setBypassServiceWorker", { bypass: true });
+		return true;
+	} catch {
+		if (attachedNow) await api.detach(target).catch(() => void 0);
+		return false;
+	}
+}
+async function releaseServiceWorkers(api, tabId) {
+	await api.detach({ tabId }).catch(() => void 0);
+}
+var BYPASS_LOST = "Debugging was turned off, so this site’s service worker is active again. If the page stops loading, close and reopen device view.";
+function detachNotice(reason) {
+	return reason === "target_closed" ? null : BYPASS_LOST;
+}
+function strayTabs(targets, tracked) {
+	const out = [];
+	for (const t of targets) if (t.attached && typeof t.tabId === "number" && !tracked.has(t.tabId)) out.push(t.tabId);
+	return out;
+}
+var DEBUGGER_PERMISSION = { permissions: ["debugger"] };
+var CONSENT_PAGE = "consent.html";
 // src/background/index.ts
 var SESSION_KEY = "ff";
 var HIDE_CSS = "html{visibility:hidden!important}";
@@ -988,6 +1041,35 @@ async function unhidePage(tabId) {
 		return;
 	}
 }
+var debuggerApi = {
+	attach: async (target, version) => chrome.debugger.attach(target, version),
+	detach: async (target) => chrome.debugger.detach(target),
+	sendCommand: async (target, method, params) => chrome.debugger.sendCommand(target, method, params)
+};
+async function hasDebugger() {
+	try {
+		return await chrome.permissions.contains(DEBUGGER_PERMISSION) === true;
+	} catch {
+		return false;
+	}
+}
+async function pageUsesServiceWorker(tabId) {
+	try {
+		const [r] = await chrome.scripting.executeScript({
+			target: { tabId },
+			func: () => Boolean(navigator.serviceWorker?.controller)
+		});
+		return r?.result === true;
+	} catch {
+		return false;
+	}
+}
+async function bypassAndReload(tabId) {
+	watchDetach();
+	const on = await bypassServiceWorkers(debuggerApi, tabId);
+	await chrome.tabs.reload(tabId).catch(() => void 0);
+	return on;
+}
 var deps = {
 	updateSessionRules: (o) => chrome.declarativeNetRequest.updateSessionRules(o),
 	getSessionRules: () => chrome.declarativeNetRequest.getSessionRules(),
@@ -1016,14 +1098,28 @@ async function pickDevice() {
 async function reconcileWithTabs() {
 	await reconcile(deps, (await chrome.tabs.query({})).map((t) => t.id).filter((id) => typeof id === "number"));
 	await syncScripts();
+	await releaseStrayDebuggers();
 }
-sweepOrphanRules(deps).catch(() => void 0).then(syncScripts);
+async function releaseStrayDebuggers() {
+	try {
+		const state = await deps.getState();
+		const tracked = new Set(Object.keys(state?.simTabs ?? {}).map(Number));
+		const targets = await chrome.debugger.getTargets();
+		for (const tabId of strayTabs(targets, tracked)) {
+			if (await entryFor(deps, tabId)) continue;
+			await releaseServiceWorkers(debuggerApi, tabId);
+		}
+	} catch {}
+}
+sweepOrphanRules(deps).catch(() => void 0).then(syncScripts).then(releaseStrayDebuggers);
 async function forget(tabId) {
+	await releaseServiceWorkers(debuggerApi, tabId);
 	await disable(deps, tabId).catch(() => void 0);
 	await syncScripts();
 }
 async function leave(tabId, entry, messageUrl) {
 	await disable(deps, tabId);
+	await releaseServiceWorkers(debuggerApi, tabId);
 	await syncScripts();
 	await paintBadge(tabId, "");
 	await paintIcon(tabId, false);
@@ -1063,6 +1159,10 @@ async function toggle(tab) {
 				title: "FrameFit: close device view"
 			});
 		} catch {}
+		if (await hasDebugger() && await pageUsesServiceWorker(tab.id)) {
+			watchDetach();
+			await bypassServiceWorkers(debuggerApi, tab.id);
+		}
 		await chrome.tabs.reload(tab.id);
 	} else {
 		await paintBadge(tab.id, "!");
@@ -1108,6 +1208,27 @@ chrome.tabs.onUpdated.addListener(async (tabId, info, tab) => {
 		});
 	} catch {}
 });
+var detachWatched = false;
+function watchDetach() {
+	if (detachWatched || !chrome.debugger?.onDetach) return;
+	detachWatched = true;
+	chrome.debugger.onDetach.addListener((source, reason) => {
+		const tabId = source.tabId;
+		if (typeof tabId !== "number") return;
+		(async () => {
+			if (!await entryFor(deps, tabId)) return;
+			const text = detachNotice(reason);
+			if (text) await chrome.tabs.sendMessage(tabId, {
+				type: "sim/notice",
+				text
+			}, { frameId: 0 }).catch(() => void 0);
+		})();
+	});
+}
+try {
+	watchDetach();
+	chrome.permissions.onAdded.addListener(() => watchDetach());
+} catch {}
 chrome.tabs.onRemoved.addListener((tabId) => {
 	forget(tabId);
 	unhidePage(tabId);
@@ -1187,6 +1308,29 @@ async function handle(msg, tabId, sender, respond) {
 			await chrome.tabs.sendMessage(tabId, r.message).catch(() => void 0);
 			return;
 		case "capture": return capture(tabId, r.windowId);
+		case "request-bypass": {
+			if (!entry) return { ok: false };
+			if (await hasDebugger()) {
+				respond({
+					ok: true,
+					asked: false
+				});
+				await bypassAndReload(tabId);
+				return;
+			}
+			const here = await chrome.tabs.get(tabId).catch(() => null);
+			await chrome.tabs.create({
+				url: chrome.runtime.getURL(`${CONSENT_PAGE}?tab=${tabId}`),
+				...here ? {
+					index: here.index + 1,
+					windowId: here.windowId
+				} : {}
+			}).catch(() => void 0);
+			return {
+				ok: true,
+				asked: true
+			};
+		}
 		case "open-tab": {
 			const here = await chrome.tabs.get(tabId).catch(() => null);
 			await chrome.tabs.create({
@@ -1200,7 +1344,23 @@ async function handle(msg, tabId, sender, respond) {
 		}
 	}
 }
+async function consentAnswer(msg, pageTabId) {
+	if (typeof msg !== "object" || msg === null) return;
+	const m = msg;
+	if (m.type !== "consent/granted" && m.type !== "consent/declined") return;
+	const tabId = m.tabId;
+	if (typeof tabId !== "number" || !Number.isInteger(tabId)) return;
+	const tracked = await entryFor(deps, tabId);
+	if (tracked && m.type === "consent/granted" && await hasDebugger()) await bypassAndReload(tabId);
+	if (tracked) await chrome.tabs.update(tabId, { active: true }).catch(() => void 0);
+	if (typeof pageTabId === "number") await chrome.tabs.remove(pageTabId).catch(() => void 0);
+}
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+	if (sender.id === chrome.runtime.id && sender.url?.startsWith(chrome.runtime.getURL("consent.html"))) {
+		sendResponse({ ok: true });
+		consentAnswer(msg, sender.tab?.id).catch(() => void 0);
+		return;
+	}
 	const tabId = sender.tab?.id;
 	if (sender.id !== chrome.runtime.id || typeof tabId !== "number") return;
 	if (typeof msg !== "object" || msg === null || typeof msg.type !== "string") return;

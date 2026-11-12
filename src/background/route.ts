@@ -1,5 +1,6 @@
 import type { ToFrame, ToOverlay } from '../shared/messages';
 import { canSimulate } from '../sim/url';
+import { clampLayoutWidth } from '../content/viewport';
 import { amISimReply, themeRelay, type TabEntry } from './lifecycle';
 
 // What the worker does with a message from a tab, decided without touching Chrome.
@@ -10,6 +11,7 @@ import { amISimReply, themeRelay, type TabEntry } from './lifecycle';
 //   go:           send this rebuilt message to every frame of the tab.
 //   capture:      capture the visible tab of this window (the sender's tab, checked active).
 //   open-tab:     open this http(s) page in a normal, unsimulated tab beside the sender's.
+//   request-bypass: turn the service worker bypass on for this tab, asking for the permission first.
 export type Route =
   | { kind: 'ignore' }
   | { kind: 'reply'; reply: unknown }
@@ -18,7 +20,8 @@ export type Route =
   | { kind: 'exit'; url?: string }
   | { kind: 'go'; message: ToFrame }
   | { kind: 'capture'; windowId: number }
-  | { kind: 'open-tab'; url: string };
+  | { kind: 'open-tab'; url: string }
+  | { kind: 'request-bypass' };
 
 // What the worker knows about the sender: its frame and, for a tab, whether it is the active tab.
 export interface RouteSender {
@@ -56,6 +59,12 @@ export function route(msg: unknown, sender: RouteSender, entry: TabEntry | null)
       case 'frame/scrolled':
         if (msg.dir !== 'up' && msg.dir !== 'down') return IGNORE;
         return { kind: 'relay-top', message: { type: 'frame/scrolled', dir: msg.dir, atTop: msg.atTop === true } };
+      case 'frame/viewport': {
+        if (msg.width !== null && typeof msg.width !== 'number') return IGNORE;
+        const width = msg.width === null ? null : clampLayoutWidth(msg.width);
+        if (msg.width !== null && width === null) return IGNORE;
+        return { kind: 'relay-top', message: { type: 'frame/viewport', width } };
+      }
       case 'frame/theme': {
         const relay = themeRelay(msg);
         return relay ? { kind: 'relay-top', message: relay } : IGNORE;
@@ -75,6 +84,8 @@ export function route(msg: unknown, sender: RouteSender, entry: TabEntry | null)
     case 'sim/go':
       if (msg.action !== 'back' && msg.action !== 'forward' && msg.action !== 'reload') return IGNORE;
       return { kind: 'go', message: { type: 'sim/go', action: msg.action } };
+    case 'sim/request-bypass':
+      return { kind: 'request-bypass' };
     case 'sim/open-tab':
       return typeof msg.url === 'string' && canSimulate(msg.url) ? { kind: 'open-tab', url: msg.url } : IGNORE;
     case 'sim/capture': {

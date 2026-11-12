@@ -1,27 +1,27 @@
 // MAIN-world content script. Acts only inside a simulated frame (device config in window.name,
 // or, for a same-origin child, in an ancestor frame's name).
 // Must not reference chrome.*: it runs in the page's own world.
-import { BRIDGE_MARKER, firstConfig, navigatorPlatformFor, parseFrameConfig } from './frameConfig';
+import { BRIDGE_MARKER, firstConfig, navigatorPlatformFor, parseFrameConfig, TOUCH_ON_KIND } from './frameConfig';
 import { keepLinksInFrame } from './links';
 import { installMediaOverride } from './media';
 import { installSchemeSwap, needsSwap } from './scheme';
 import { installScreen } from './screen';
-import { signalTouch } from './touch';
+import { blockMousePointers, signalTouch } from './touch';
 import { appVersionFor, installUaData, uaDataFor } from './uaData';
-import { installViewportFallback } from './viewport';
+import { installNameGuard, realNameOf } from './name';
 
 function ancestorNames(start: Window): unknown[] {
   const names: unknown[] = [];
   let current = start;
   for (let depth = 0; depth < 8; depth++) {
     try {
-      names.push(current.name);
+      names.push(realNameOf(current));
     } catch {
       break;
     }
     if (current === current.parent) break;
     try {
-      void current.parent.name;
+      void realNameOf(current.parent);
       current = current.parent;
     } catch {
       break;
@@ -36,6 +36,8 @@ function ancestorNames(start: Window): unknown[] {
     const cfg = firstConfig(ancestorNames(window));
     if (!cfg) return;
     const ownsConfig = parseFrameConfig(window.name) !== null;
+    // First, before any page script can assign window.name and lose the config for the next page.
+    if (ownsConfig) installNameGuard(window);
 
     const define = (prop: string, get: () => unknown): void => {
       try {
@@ -61,7 +63,17 @@ function ancestorNames(start: Window): unknown[] {
     });
 
     if (cfg.ffScreen) installScreen(window, cfg.ffPlatform, cfg.ffScreen);
-    if (cfg.ffTouch) signalTouch(window);
+    if (cfg.ffTouch) {
+      signalTouch(window);
+      // Only with a real mouse: the same check frame.ts makes before it emulates touch.
+      if (window.matchMedia('(hover: hover)').matches) {
+        let armed = false;
+        window.addEventListener('message', (e) => {
+          if (e.source === window && (e.data as Record<string, unknown> | null)?.[BRIDGE_MARKER] === TOUCH_ON_KIND) armed = true;
+        });
+        blockMousePointers(window, () => armed);
+      }
+    }
     // Read the computer's scheme before matchMedia is wrapped. If it changes while the frame is
     // open, reload, so the page is swapped (or not) from the start again.
     const computer = window.matchMedia('(prefers-color-scheme: dark)');
@@ -69,7 +81,6 @@ function ancestorNames(start: Window): unknown[] {
     installMediaOverride(window, cfg.ffTouch, swap);
     if (swap) installSchemeSwap(document);
     computer.addEventListener('change', () => location.reload());
-    installViewportFallback(document);
 
     if (!ownsConfig) return;
     keepLinksInFrame(document);

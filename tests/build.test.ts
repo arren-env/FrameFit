@@ -16,7 +16,7 @@ beforeAll(() => {
 }, 120000);
 
 describe('build output', () => {
-  it.each(['manifest.json', 'background.js', 'main-world.js', 'frame.js', 'overlay.js'])(
+  it.each(['manifest.json', 'background.js', 'main-world.js', 'frame.js', 'overlay.js', 'consent.html', 'consent.js'])(
     'emits dist/%s',
     (file) => {
       expect(existsSync(resolve(dist, file))).toBe(true);
@@ -54,5 +54,14 @@ describe('build output', () => {
     const manifest = JSON.parse(readFileSync(resolve(dist, 'manifest.json'), 'utf8'));
     expect(manifest.content_scripts).toBeUndefined();
     expect(manifest.permissions).toContain('scripting');
+  });
+
+  it('asks for the debugger only as an optional permission, granted from the consent page', () => {
+    const manifest = JSON.parse(readFileSync(resolve(dist, 'manifest.json'), 'utf8'));
+    expect(manifest.permissions).not.toContain('debugger');
+    expect(manifest.optional_permissions).toEqual(['debugger']);
+    const page = readFileSync(resolve(dist, 'consent.html'), 'utf8');
+    expect(page).toContain('src="consent.js"');
+    expect(page).not.toMatch(/<script>(?!<\/script>)/); // extension pages may not run inline script
   });
 });

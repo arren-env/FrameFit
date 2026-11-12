@@ -38,13 +38,14 @@ Known limits
 - chrome:// pages and the Chrome Web Store cannot be shown.
 - Hover and pointer media queries follow the device in the simulated frame. Pixel ratio still follows this monitor.
 - A site you reach by a link inside the frame may appear signed out.
-- Links that target the whole window (`target="_top"`) do not leave the simulator.
+- Links that target the whole window (`target="_top"`) or a new tab (`target="_blank"`, plain click) open inside the device, as a phone shows them on the same screen. Ctrl/Cmd/Shift-click, middle-click, downloads and PDFs still open a real tab, and `window.open` popups (sign-in flows) are left alone.
+- A page that names its own window (`window.name = 'main'`) and then targets that name opens a new tab.
 - The framed page is same-origin with the tab, so the frame is not a security boundary: the page's own scripts can still reach the tab's top document. FrameFit's controls sit in a closed shadow root, and the keyboard shortcuts ignore key presses that page scripts fake.
-- Sites that use a service worker may not display in the device view, or the original page may keep running briefly, until the page is refreshed.
+- Sites that use a service worker may not display in the device view, or may get their desktop version, until you click Fix and allow FrameFit's optional debugger permission. Navigating inside the device to another site with a service worker needs Fix again if the bypass was not already on.
 
 Permissions and privacy
 
-FrameFit needs access to all sites so it can show whichever page you choose. In the tab where you turn on the device view, it changes the User-Agent on requests, removes framing headers, and removes or replaces Content-Security-Policy headers on responses, and it restores them when you close the view. While the device view is on in any tab, its two page scripts load in every http(s) frame of every tab, and they do nothing outside the simulated frame. Screenshots capture only the tab you are looking at, and only when you click a screenshot option. It collects nothing and makes no network requests of its own.
+FrameFit needs access to all sites so it can show whichever page you choose. In the tab where you turn on the device view, it changes the User-Agent on requests, removes framing headers, and removes or replaces Content-Security-Policy headers on responses, and it restores them when you close the view. If a site's service worker keeps the page from showing, FrameFit can ask for Chrome's optional debugger permission, only when you click Fix, and then uses it to make that tab skip the service worker; Chrome shows a "started debugging this browser" bar while the view is on. It reads no page content or traffic through it. While the device view is on in any tab, its two page scripts load in every http(s) frame of every tab, and they do nothing outside the simulated frame. Screenshots capture only the tab you are looking at, and only when you click a screenshot option. It collects nothing and makes no network requests of its own.
 
 ## Category
 
@@ -52,4 +53,4 @@ Developer Tools
 
 ## Note for reviewers
 
-Framing restrictions are removed and Content-Security-Policy headers are removed (framed pages) or replaced with a stricter policy (the top-level page) with tab-scoped session rules, only in tabs where the user turned the device view on, and are removed again when it is closed. See permissions.md.
+Framing restrictions are removed and Content-Security-Policy headers are removed (framed pages) or replaced with a stricter policy (the top-level page) with tab-scoped session rules, only in tabs where the user turned the device view on, and are removed again when it is closed. See permissions.md. The debugger permission is optional and requested only from FrameFit's consent page after the user clicks Fix. It is used only to send Network.setBypassServiceWorker to the simulated tab while the device view is on, because a site's service worker answers requests outside declarativeNetRequest's tab-scoped rules; it detaches when the view closes.

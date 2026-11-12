@@ -83,7 +83,24 @@ async function main(): Promise<void> {
     void close(state.url);
   };
 
-  const stage = createStage(dispatch, (action) => void safeSend({ type: 'sim/go', action }), onClose);
+  // A page answered by its service worker skipped the tab's header rules (see background/swBypass.ts).
+  const swControlled = (): boolean => {
+    try {
+      return Boolean(navigator.serviceWorker?.controller);
+    } catch {
+      return false;
+    }
+  };
+  const requestBypass = (): void => {
+    void safeSend<{ ok?: boolean; asked?: boolean }>({ type: 'sim/request-bypass' }).then((r) => {
+      if (r?.asked) toast('Allow it in the FrameFit tab that just opened.', 6000);
+      else if (!r?.ok) toast('Could not turn it on in this tab.');
+    });
+  };
+  const stage = createStage(dispatch, (action) => void safeSend({ type: 'sim/go', action }), onClose, {
+    request: requestBypass,
+    controlled: swControlled,
+  });
   const navBar = createNavBar(dispatch, (action) => void safeSend({ type: 'sim/go', action }));
   const toolbar = createToolbar(
     dispatch,
@@ -119,13 +136,19 @@ async function main(): Promise<void> {
   root.adoptedStyleSheets = [sheet(CSS)];
   const toastEl = h('div', { class: 'toast', role: 'status' });
   let toastTimer = 0;
-  const toast = (text: string): void => {
+  const toast = (text: string, ms = 3200): void => {
     toastEl.textContent = text;
     toastEl.classList.add('show');
     window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), 3200);
+    toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), ms);
   };
-  root.append(stage.el, navBar.el, toolbar.el, panel.el, toastEl);
+  const swNotice = h('div', { class: 'sw-notice', role: 'status', hidden: true }, [
+    h('p', { text: 'This site’s service worker is answering its requests, so the page may load as desktop or not at all.' }),
+    h('button', { type: 'button', class: 'go', onclick: () => { swNotice.hidden = true; requestBypass(); } }, [document.createTextNode('Fix')]),
+    h('button', { type: 'button', class: 'x', 'aria-label': 'Dismiss', onclick: () => { swNotice.hidden = true; } }, [document.createTextNode('✕')]),
+  ]);
+  swNotice.hidden = !swControlled();
+  root.append(stage.el, navBar.el, toolbar.el, panel.el, toastEl, swNotice);
 
   // Screenshots: the page never sees the image, and the download anchor stays in the closed root.
   const shooter = createShooter({
@@ -177,6 +200,10 @@ async function main(): Promise<void> {
 
   try {
     chrome.runtime.onMessage.addListener((msg: ToOverlay) => {
+      if (msg?.type === 'sim/notice') {
+        if (typeof msg.text === 'string') toast(msg.text, 9000);
+        return;
+      }
       if (msg?.type === 'sim/command') {
         if (msg.command === 'rotate') dispatch({ type: 'rotate' });
         else if (msg.command === 'exit') onClose();
@@ -184,6 +211,10 @@ async function main(): Promise<void> {
       }
       if (msg?.type === 'frame/scrolled') {
         dispatch({ type: msg.dir === 'down' && !msg.atTop ? 'bars-collapse' : 'bars-expand' });
+        return;
+      }
+      if (msg?.type === 'frame/viewport') {
+        dispatch({ type: 'page-viewport', width: typeof msg.width === 'number' ? msg.width : null });
         return;
       }
       if (msg?.type === 'frame/theme') {
@@ -203,7 +234,11 @@ async function main(): Promise<void> {
 
   const takeOver = (): void => {
     const title = document.title;
-    document.documentElement.replaceChildren(document.createElement('head'), document.createElement('body'));
+    // Keep the site's tab icon: without its <link rel="icon"> Chrome falls back to /favicon.ico or none.
+    const icons = [...document.querySelectorAll('link[rel~="icon" i]')].map((l) => l.cloneNode(false));
+    const head = document.createElement('head');
+    head.append(...icons);
+    document.documentElement.replaceChildren(head, document.createElement('body'));
     document.title = title;
     document.documentElement.style.setProperty('visibility', 'visible', 'important');
     document.documentElement.style.setProperty('overflow', 'hidden', 'important');

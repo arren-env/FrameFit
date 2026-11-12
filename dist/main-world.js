@@ -1,5 +1,6 @@
 (function() {
 	// src/content/frameConfig.ts
+	var MAX_PAGE_NAME = 65536;
 	var BRIDGE_MARKER = "__framefit_bridge__";
 	var PLATFORMS = [
 		"ios",
@@ -10,6 +11,16 @@
 		"wearos",
 		"watchos"
 	];
+	function encodeFrameConfig(c) {
+		return JSON.stringify({
+			ffUA: c.ffUA,
+			ffPlatform: c.ffPlatform,
+			ffTouch: c.ffTouch,
+			ffScheme: c.ffScheme,
+			ffScreen: c.ffScreen,
+			ffPage: c.ffPage === void 0 || c.ffPage === "" ? void 0 : c.ffPage.slice(0, MAX_PAGE_NAME)
+		});
+	}
 	function firstConfig(names) {
 		for (const name of names) {
 			const cfg = parseFrameConfig(name);
@@ -39,6 +50,7 @@
 		};
 		const side = (n) => Number.isInteger(n) && n > 0 && n <= 1e4;
 		if (Array.isArray(o.ffScreen) && o.ffScreen.length === 2 && o.ffScreen.every(side)) cfg.ffScreen = [o.ffScreen[0], o.ffScreen[1]];
+		if (typeof o.ffPage === "string" && o.ffPage !== "") cfg.ffPage = o.ffPage.slice(0, MAX_PAGE_NAME);
 		return cfg;
 	}
 	function navigatorPlatformFor(p) {
@@ -54,18 +66,33 @@
 	}
 	// src/content/links.ts
 	var ESCAPES = /* @__PURE__ */ new Set(["_top", "_parent"]);
+	var NEW_TAB = "_blank";
+	var modified = (e) => e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0;
+	var opensFile = (link) => {
+		if (link.hasAttribute("download")) return true;
+		try {
+			return /\.pdf$/i.test(new URL(link.getAttribute("href") ?? "", link.ownerDocument.baseURI).pathname);
+		} catch {
+			return false;
+		}
+	};
 	function keepLinksInFrame(doc) {
-		const escapes = (target) => {
-			const t = target || doc.querySelector("base[target]")?.getAttribute("target") || "";
-			return ESCAPES.has(t.trim().toLowerCase());
-		};
+		const targetOf = (target) => (target || doc.querySelector("base[target]")?.getAttribute("target") || "").trim().toLowerCase();
 		doc.addEventListener("click", (e) => {
 			const link = e.target?.closest?.("a[href], area[href]");
-			if (link && escapes(link.getAttribute("target"))) link.setAttribute("target", "_self");
+			if (!link) return;
+			const t = targetOf(link.getAttribute("target"));
+			if (ESCAPES.has(t) || t === NEW_TAB && !modified(e) && !opensFile(link)) link.setAttribute("target", "_self");
 		}, true);
 		doc.addEventListener("submit", (e) => {
 			const form = e.target;
-			if (form?.getAttribute && escapes(form.getAttribute("target"))) form.setAttribute("target", "_self");
+			if (!form?.getAttribute) return;
+			const submitter = e.submitter;
+			const own = submitter?.getAttribute("formtarget");
+			const t = targetOf(own ?? form.getAttribute("target"));
+			if (!ESCAPES.has(t) && t !== NEW_TAB) return;
+			if (own !== null && own !== void 0) submitter.setAttribute("formtarget", "_self");
+			else form.setAttribute("target", "_self");
 		}, true);
 	}
 	// src/content/scheme.ts
@@ -246,6 +273,33 @@
 		} catch {}
 	}
 	// src/content/touch.ts
+	var EDITABLE = "input,textarea,select,[contenteditable]:not([contenteditable=\"false\" i])";
+	var MOUSE_POINTER_EVENTS = [
+		"pointerdown",
+		"pointermove",
+		"pointerup",
+		"pointercancel",
+		"pointerover",
+		"pointerout",
+		"pointerenter",
+		"pointerleave"
+	];
+	var isEditable = (el) => {
+		if (!el || !el.closest) return false;
+		return el.closest(EDITABLE) !== null || el.isContentEditable === true;
+	};
+	function blockMousePointers(win, active = () => true) {
+		const onMousePointer = (ev) => {
+			const p = ev;
+			if (!p.isTrusted || p.pointerType !== "mouse" || !active()) return;
+			if (isEditable(p.target)) return;
+			p.stopImmediatePropagation();
+		};
+		for (const type of MOUSE_POINTER_EVENTS) win.addEventListener(type, onMousePointer, true);
+		return () => {
+			for (const type of MOUSE_POINTER_EVENTS) win.removeEventListener(type, onMousePointer, true);
+		};
+	}
 	function signalTouch(win) {
 		try {
 			if (!("ontouchstart" in win)) win.ontouchstart = null;
@@ -356,38 +410,43 @@
 	function appVersionFor(ua) {
 		return ua.replace(/^Mozilla\//, "");
 	}
-	// src/content/viewport.ts
-	function installViewportFallback(doc) {
-		const named = "meta[name=\"viewport\" i]";
-		if (doc.querySelector(named)) return;
-		const meta = doc.createElement("meta");
-		meta.setAttribute("name", "viewport");
-		meta.setAttribute("content", "width=980");
-		meta.setAttribute("data-framefit", "viewport");
-		const parent = doc.head || doc.documentElement;
-		if (!parent) {
-			const wait = new ((doc.defaultView?.MutationObserver) ?? globalThis.MutationObserver)(() => {
-				if (!doc.documentElement) return;
-				wait.disconnect();
-				installViewportFallback(doc);
+	// src/content/name.ts
+	var REAL_NAME = Symbol.for("framefit.realName");
+	function realNameOf(w) {
+		const read = w[REAL_NAME];
+		return typeof read === "function" ? read() : w.name;
+	}
+	function installNameGuard(win) {
+		const desc = Object.getOwnPropertyDescriptor(win, "name");
+		const get = desc?.get;
+		const set = desc?.set;
+		if (!desc?.configurable || !get || !set) return false;
+		const real = () => String(get.call(win));
+		if (!parseFrameConfig(real())) return false;
+		try {
+			Object.defineProperty(win, REAL_NAME, { value: real });
+			Object.defineProperty(win, "name", {
+				configurable: true,
+				enumerable: desc.enumerable,
+				get() {
+					return parseFrameConfig(real())?.ffPage ?? "";
+				},
+				set(value) {
+					const cfg = parseFrameConfig(real());
+					if (!cfg) {
+						set.call(win, value);
+						return;
+					}
+					set.call(win, encodeFrameConfig({
+						...cfg,
+						ffPage: String(value)
+					}));
+				}
 			});
-			wait.observe(doc, { childList: true });
-			return;
+			return true;
+		} catch {
+			return false;
 		}
-		parent.insertBefore(meta, parent.firstChild);
-		const drop = () => {
-			if ([...doc.querySelectorAll(named)].some((m) => m !== meta)) meta.remove();
-		};
-		const Obs = doc.defaultView?.MutationObserver;
-		const obs = Obs ? new Obs(drop) : null;
-		if (obs && doc.documentElement) obs.observe(doc.documentElement, {
-			childList: true,
-			subtree: true
-		});
-		doc.addEventListener("DOMContentLoaded", () => {
-			drop();
-			obs?.disconnect();
-		}, { once: true });
 	}
 	// src/content/main-world.ts
 	function ancestorNames(start) {
@@ -395,13 +454,13 @@
 		let current = start;
 		for (let depth = 0; depth < 8; depth++) {
 			try {
-				names.push(current.name);
+				names.push(realNameOf(current));
 			} catch {
 				break;
 			}
 			if (current === current.parent) break;
 			try {
-				current.parent.name;
+				realNameOf(current.parent);
 				current = current.parent;
 			} catch {
 				break;
@@ -415,6 +474,7 @@
 			const cfg = firstConfig(ancestorNames(window));
 			if (!cfg) return;
 			const ownsConfig = parseFrameConfig(window.name) !== null;
+			if (ownsConfig) installNameGuard(window);
 			const define = (prop, get) => {
 				try {
 					Object.defineProperty(Navigator.prototype, prop, {
@@ -437,13 +497,21 @@
 				return cfg.ffTouch ? 5 : realTouchPoints ? realTouchPoints.call(this) : 0;
 			});
 			if (cfg.ffScreen) installScreen(window, cfg.ffPlatform, cfg.ffScreen);
-			if (cfg.ffTouch) signalTouch(window);
+			if (cfg.ffTouch) {
+				signalTouch(window);
+				if (window.matchMedia("(hover: hover)").matches) {
+					let armed = false;
+					window.addEventListener("message", (e) => {
+						if (e.source === window && e.data?.["__framefit_bridge__"] === "touch-on") armed = true;
+					});
+					blockMousePointers(window, () => armed);
+				}
+			}
 			const computer = window.matchMedia("(prefers-color-scheme: dark)");
 			const swap = needsSwap(cfg.ffScheme, computer.matches);
 			installMediaOverride(window, cfg.ffTouch, swap);
 			if (swap) installSchemeSwap(document);
 			computer.addEventListener("change", () => location.reload());
-			installViewportFallback(document);
 			if (!ownsConfig) return;
 			keepLinksInFrame(document);
 			const post = (kind) => {

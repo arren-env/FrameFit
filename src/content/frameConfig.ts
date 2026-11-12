@@ -7,14 +7,21 @@ export interface FrameConfig {
   ffTouch: boolean;
   ffScheme: Scheme; // the light or dark appearance chosen in the toolbar
   ffScreen?: [number, number]; // the device's screen, CSS px, portrait (desktops: as sold)
+  ffPage?: string; // what the page itself last assigned to window.name (see name.ts)
 }
+
+// Longer page values are cut: window.name is a string the page owns, not a store for megabytes.
+export const MAX_PAGE_NAME = 65536;
 
 export const BRIDGE_MARKER = '__framefit_bridge__';
 
 const PLATFORMS: readonly Platform[] = ['ios', 'ipados', 'android', 'macos', 'windows', 'wearos', 'watchos'];
 
 export function encodeFrameConfig(c: FrameConfig): string {
-  return JSON.stringify({ ffUA: c.ffUA, ffPlatform: c.ffPlatform, ffTouch: c.ffTouch, ffScheme: c.ffScheme, ffScreen: c.ffScreen });
+  return JSON.stringify({
+    ffUA: c.ffUA, ffPlatform: c.ffPlatform, ffTouch: c.ffTouch, ffScheme: c.ffScheme, ffScreen: c.ffScreen,
+    ffPage: c.ffPage === undefined || c.ffPage === '' ? undefined : c.ffPage.slice(0, MAX_PAGE_NAME),
+  });
 }
 
 export function firstConfig(names: readonly unknown[]): FrameConfig | null {
@@ -44,11 +51,14 @@ export function parseFrameConfig(name: unknown): FrameConfig | null {
   if (Array.isArray(o.ffScreen) && o.ffScreen.length === 2 && o.ffScreen.every(side)) {
     cfg.ffScreen = [o.ffScreen[0] as number, o.ffScreen[1] as number];
   }
+  if (typeof o.ffPage === 'string' && o.ffPage !== '') cfg.ffPage = o.ffPage.slice(0, MAX_PAGE_NAME);
   return cfg;
 }
 
 export const INHERIT_KIND = 'inherit';
 export const ASK_KIND = 'ask';
+// Isolated world -> MAIN world of the same frame: touch emulation is now on (touch.ts).
+export const TOUCH_ON_KIND = 'touch-on';
 
 export function encodeInherit(touch: boolean): Record<string, unknown> {
   return { [BRIDGE_MARKER]: INHERIT_KIND, touch };
